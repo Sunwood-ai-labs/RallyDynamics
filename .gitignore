@@ -1,0 +1,22 @@
+# Unreal Engine build & intermediate artifacts
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+*.sln
+*.vcxproj*
+*.opensdf
+*.sdf
+*.suo
+*.user
+*.pdb
+*.obj
+*.dll
+*.lib
+*.exp
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
