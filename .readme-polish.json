@@ -1,0 +1,26 @@
+{
+  "readmes": ["README.md", "README.ja.md"],
+  "header": "assets/readme/header.svg",
+  "badges": [
+    {
+      "image": "https://github.com/Sunwood-ai-labs/RallyDynamics/actions/workflows/ci.yml/badge.svg?branch=main",
+      "link": "https://github.com/Sunwood-ai-labs/RallyDynamics/actions/workflows/ci.yml"
+    },
+    {
+      "image": "https://github.com/Sunwood-ai-labs/RallyDynamics/actions/workflows/docs.yml/badge.svg?branch=main",
+      "link": "https://sunwood-ai-labs.github.io/RallyDynamics/"
+    },
+    {
+      "image": "https://img.shields.io/badge/Unreal_Engine-5.9-0E1128?logo=unrealengine&logoColor=white",
+      "link": "https://github.com/Sunwood-ai-labs/RallyDynamics/blob/main/RallyDynamics.uplugin"
+    },
+    {
+      "image": "https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white",
+      "link": "https://github.com/Sunwood-ai-labs/RallyDynamics/tree/main/Source/RallyDynamics"
+    },
+    {
+      "image": "https://img.shields.io/github/license/Sunwood-ai-labs/RallyDynamics?color=22C55E",
+      "link": "https://github.com/Sunwood-ai-labs/RallyDynamics/blob/main/LICENSE"
+    }
+  ]
+}

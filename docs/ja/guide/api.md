@@ -1,0 +1,47 @@
+# Blueprint / C++ API リファレンス
+
+Unreal Engine 向けの公開シンボルはすべて `Source/RallyDynamics/Public/RallySim.h` に定義されています。
+
+## `URallySim`（`UObject`, `BlueprintType`）
+
+| メソッド | 公開範囲 | 概要 |
+| --- | --- | --- |
+| `bool Load(const FString& Directory)` | `BlueprintCallable` | 指定ディレクトリから `cars.txt` と `track.bin` を読み込みます。 |
+| `void Start(int32 Seed, int32 PlayerCar = -1, float WearRate = 4)` | `BlueprintCallable` | 乱数シード `Seed` でレースを初期化。`PlayerCar = -1` で全車 AI 観戦モード、`WearRate` で摩耗倍率を指定します。 |
+| `void Advance(float Seconds)` | `BlueprintCallable` | `Seconds` を蓄積して固定刻みで物理を進行させ、端数をフレーム間補間に保持します。 |
+| `void SetPlayerInput(float Throttle, float Brake, float Steer, bool bHand)` | `BlueprintCallable` | `PlayerCar` に対するプレイヤー操作入力を更新します。 |
+| `void SetWetness(float FromM, float ToM, float Amount)` | `BlueprintCallable` | コース上の `FromM`〜`ToM`（m）区間にウェット量（`0..1`）を登録します。 |
+| `int32 NumCars() const` | `BlueprintPure` | 読み込まれている車両台数を返します。 |
+| `FRallyCar GetCar(int32 Index) const` | `BlueprintPure` | 指定車両の補間済み姿勢と全テレメトリを返します。 |
+| `bool IsOver() const` | `BlueprintPure` | レース終了時に `true` を返します。 |
+| `FTransform BodyPose(int32 Index) const` | C++ | UE 座標系での補間済み車体トランスフォームを返します。 |
+| `FTransform WheelPose(int32 Index, int32 Wheel, bool bSpin = true) const` | C++ | 車体相対の補間済みホイールトランスフォームを返します（`0=FL, 1=FR, 2=RL, 3=RR`）。 |
+
+## `FRallyCar`（`BlueprintType`）
+
+| プロパティ | 型 | 概要 |
+| --- | --- | --- |
+| `Body` | `FTransform` | 補間済み車体ワールドトランスフォーム |
+| `Wheels` | `TArray<FRallyWheel>` | 4輪分のホイールテレメトリ（`FL, FR, RL, RR`） |
+| `Name` | `FString` | `cars.txt` に定義された車両名 |
+| `G` | `FVector` | 前後・横・上下の加速度（G） |
+| `SpeedKmh` | `float` | 車速（km/h） |
+| `Rpm` / `Gear` | `float` / `int32` | エンジン回転数・現在ギア |
+| `Progress` / `Place` | `float` / `int32` | コース進行距離（m）・順位（1始まり） |
+| `Throttle` / `Brake` / `Steer` | `float` | 現在の操作入力 |
+| `WakeDrag` / `WakeFront` | `float` | 後流による空気抵抗低減・フロントダウンフォース変化 |
+| `DownFront` / `DownRear` | `float` | 前後ダウンフォース |
+| `State` | `FString` | 現在の AI 状態ラベル |
+
+## `FRallyWheel`（`BlueprintType`）
+
+| プロパティ | 型 | 概要 |
+| --- | --- | --- |
+| `Pose` | `FTransform` | 車体相対のホイールトランスフォーム |
+| `Load` | `float` | 接地垂直荷重（N） |
+| `Slip` | `float` | 複合スリップ使用率 |
+| `SurfaceTemp` / `CoreTemp` | `float` | 2層タイヤ表面温度・内部温度（°C） |
+| `Wear` | `float` | タイヤ摩耗状態 |
+| `Compression` | `float` | サスペンション伸縮量（m） |
+| `Grip` / `SlipPower` | `float` | 実効路面グリップ・スリップ発熱仕事率 |
+| `Contact` / `Normal` / `bGrounded` | `FVector` / `FVector` / `bool` | 接地点ワールド座標・路面法線・接地フラグ |

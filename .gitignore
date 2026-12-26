@@ -15,6 +15,11 @@ DerivedDataCache/
 *.lib
 *.exp
 
+# Docs (VitePress)
+docs/node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+
 # OS / Editor
 .DS_Store
 Thumbs.db

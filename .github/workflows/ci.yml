@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Plugin Metadata, C++17 Core & README Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate RallyDynamics.uplugin JSON
+        run: |
+          python3 -c '
+          import json
+          with open("RallyDynamics.uplugin", "r", encoding="utf-8") as f:
+              data = json.load(f)
+          assert data["FileVersion"] == 3
+          assert any(m["Name"] == "RallyDynamics" for m in data["Modules"])
+          print("uplugin OK:", data["FriendlyName"], data["VersionName"])
+          '
+
+      - name: Compile & smoke-test UE-independent C++17 physics core
+        run: |
+          cat << 'EOF' > /tmp/core_smoke.cpp
+          #include <cassert>
+          #include <iostream>
+          #include "Rally/race.h"
+          int main() {
+              ag::Race race;
+              assert(race.dt > 0.0);
+              assert(race.c.empty());
+              std::cout << "RallyDynamics C++17 core smoke test passed (dt=" << race.dt << ")\n";
+              return 0;
+          }
+          EOF
+          g++ -std=c++17 -O2 -Wall -Wextra -Wno-unused-parameter -I Source/RallyDynamics/Public /tmp/core_smoke.cpp -o /tmp/core_smoke
+          /tmp/core_smoke
+
+      - name: Lint bilingual README polish
+        run: python3 scripts/lint_readme_polish.py --repo .
+
+  docs-build:
+    name: Build VitePress Docs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+
+      - name: Install docs dependencies
+        run: npm --prefix docs ci
+
+      - name: Build docs
+        run: npm --prefix docs run docs:build

@@ -1,0 +1,47 @@
+# Blueprint & C++ API Reference
+
+All Unreal-facing symbols are declared in `Source/RallyDynamics/Public/RallySim.h`.
+
+## `URallySim` (`UObject`, `BlueprintType`)
+
+| Method | Exposure | Description |
+| --- | --- | --- |
+| `bool Load(const FString& Directory)` | `BlueprintCallable` | Loads `cars.txt` and `track.bin` from `Directory`. |
+| `void Start(int32 Seed, int32 PlayerCar = -1, float WearRate = 4)` | `BlueprintCallable` | Resets the race with random seed `Seed`. Set `PlayerCar = -1` for an all-AI race. `WearRate` scales tyre wear speed. |
+| `void Advance(float Seconds)` | `BlueprintCallable` | Accumulates `Seconds` and advances fixed-timestep physics steps; keeps remainder for smooth pose interpolation. |
+| `void SetPlayerInput(float Throttle, float Brake, float Steer, bool bHand)` | `BlueprintCallable` | Updates human driver inputs for the active `PlayerCar`. |
+| `void SetWetness(float FromM, float ToM, float Amount)` | `BlueprintCallable` | Registers a wet road zone between `FromM` and `ToM` meters along the track (`Amount` in `0..1`). |
+| `int32 NumCars() const` | `BlueprintPure` | Returns total number of loaded cars. |
+| `FRallyCar GetCar(int32 Index) const` | `BlueprintPure` | Returns interpolated pose and full telemetry for car `Index`. |
+| `bool IsOver() const` | `BlueprintPure` | Returns `true` when the race has finished. |
+| `FTransform BodyPose(int32 Index) const` | C++ | Returns interpolated body transform in UE coordinates. |
+| `FTransform WheelPose(int32 Index, int32 Wheel, bool bSpin = true) const` | C++ | Returns interpolated wheel transform relative to body (`0=FL, 1=FR, 2=RL, 3=RR`). |
+
+## `FRallyCar` (`BlueprintType`)
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `Body` | `FTransform` | Interpolated world transform of the car body |
+| `Wheels` | `TArray<FRallyWheel>` | 4-element wheel telemetry array (`FL, FR, RL, RR`) |
+| `Name` | `FString` | Car identifier from `cars.txt` |
+| `G` | `FVector` | Longitudinal, lateral, and vertical acceleration in G |
+| `SpeedKmh` | `float` | Vehicle speed in km/h |
+| `Rpm` / `Gear` | `float` / `int32` | Engine RPM and current gear |
+| `Progress` / `Place` | `float` / `int32` | Distance along track (m) and 1-based race rank |
+| `Throttle` / `Brake` / `Steer` | `float` | Active control inputs |
+| `WakeDrag` / `WakeFront` | `float` | Slipstream drag reduction and front downforce wake factor |
+| `DownFront` / `DownRear` | `float` | Front and rear aerodynamic downforce |
+| `State` | `FString` | Current AI state label |
+
+## `FRallyWheel` (`BlueprintType`)
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `Pose` | `FTransform` | Wheel transform relative to car body |
+| `Load` | `float` | Vertical tyre load (N) |
+| `Slip` | `float` | Combined slip utilization |
+| `SurfaceTemp` / `CoreTemp` | `float` | Two-layer tyre surface and core temperatures (°C) |
+| `Wear` | `float` | Tyre wear state |
+| `Compression` | `float` | Suspension compression (m) |
+| `Grip` / `SlipPower` | `float` | Effective surface grip and slip heat generation |
+| `Contact` / `Normal` / `bGrounded` | `FVector` / `FVector` / `bool` | World contact point, surface normal, and ground contact flag |

@@ -1,0 +1,24 @@
+# Architecture & Physics
+
+`RallyDynamics` separates its physics and AI simulation core from Unreal Engine so the simulation remains deterministic, easy to test headlessly, and portable across engine versions.
+
+## Two-Layer Design
+
+| Layer | Location | Responsibility |
+| --- | --- | --- |
+| **Standard C++17 Core** | `Source/RallyDynamics/Public/Rally/*.h` | 6-DOF vehicle body, 4-wheel suspension, 2-layer tyre thermal/wear, aero/wake, track queries, LiDAR, racing AI, fixed-step race loop. Zero UE types. |
+| **UE Runtime Wrapper** | `RallySim.h`, `RallySim.cpp` | `URallySim` (`UObject`), Blueprint structs (`FRallyCar`, `FRallyWheel`), coordinate conversion (meters right-handed to UE centimeters left-handed), and sub-step pose interpolation. |
+
+## Core Headers
+
+- **`vehicle.h`**: 6-DOF rigid body integration, 4 unsprung wheel assemblies, spring/damper/ARB/camber forces, combined-slip friction circle, two-layer tyre heat (`ts` surface / `tc` core) & wear, aerodynamic downforce & slipstream wake.
+- **`track.h`**: Loads `track.bin` (`ATK1`), provides spline projection `(s, lat)`, bilinear height with sharp curb-step handling (> 8 cm), surface normal, friction grip map, shade map, and dynamic wetness zones.
+- **`spec.h`**: Parses `cars.txt` into `ag::Spec` (vehicle physical parameters) and `ag::Persona` (AI traits).
+- **`lidar.h`**: Computes forward/side clearance and opponent relative positions for each car.
+- **`plan.inl`**: Computes racing line offsets and corner speed targets from track curvature and vertical crest/dip curvature.
+- **`driver.h`**: Persona-driven racing AI controller managing pace, overtaking, defending, and recovery states.
+- **`race.h`**: Orchestrates multi-car fixed-timestep simulation (`ag::Race`), starting grid generation, race ordering, and finish detection.
+
+## Coordinate Conversion & Interpolation
+
+The C++17 core operates in meters (`+Z` up, left-positive lateral). `RallySim.cpp` converts positions to Unreal Engine centimeters with flipped `Y` (`V(p) = FVector(p.x, -p.y, p.z) * 100`) and interpolates between the previous physics step (`A`) and current step (`B`) using the leftover accumulator fraction `Acc / dt`, ensuring jitter-free rendering at arbitrary display frame rates.

@@ -1,0 +1,88 @@
+import { defineConfig } from 'vitepress'
+
+export default defineConfig({
+  base: '/RallyDynamics/',
+  title: 'RallyDynamics',
+  description: '6-DOF vehicle dynamics, two-layer tyre thermal/wear, aero slipstream, and LiDAR racing AI plugin for Unreal Engine.',
+  lastUpdated: true,
+  cleanUrls: true,
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/RallyDynamics/logo.svg' }],
+  ],
+  themeConfig: {
+    logo: '/logo.svg',
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/Sunwood-ai-labs/RallyDynamics' },
+    ],
+    search: {
+      provider: 'local',
+    },
+  },
+  locales: {
+    root: {
+      label: 'English',
+      lang: 'en-US',
+      themeConfig: {
+        nav: [
+          { text: 'Getting Started', link: '/guide/getting-started' },
+          { text: 'Architecture', link: '/guide/architecture' },
+          { text: 'API Reference', link: '/guide/api' },
+          { text: 'Data Formats', link: '/guide/data-formats' },
+          { text: 'Showcase', link: '/guide/showcase' },
+        ],
+        sidebar: [
+          {
+            text: 'Guide',
+            items: [
+              { text: 'Getting Started', link: '/guide/getting-started' },
+              { text: 'Architecture & Physics', link: '/guide/architecture' },
+              { text: 'Blueprint & C++ API', link: '/guide/api' },
+              { text: 'Data Formats (cars.txt / track.bin)', link: '/guide/data-formats' },
+              { text: 'UE 5.9 Showcase', link: '/guide/showcase' },
+            ],
+          },
+        ],
+        footer: {
+          message: 'Released under the MIT License.',
+          copyright: 'Copyright © 2026 Sunwood-ai-labs',
+        },
+      },
+    },
+    ja: {
+      label: '日本語',
+      lang: 'ja-JP',
+      title: 'RallyDynamics',
+      description: 'Unreal Engine 向け 6自由度車両物理・2層タイヤ熱摩耗・空力スリップストリーム・LiDAR レーシング AI プラグイン。',
+      themeConfig: {
+        nav: [
+          { text: '導入ガイド', link: '/ja/guide/getting-started' },
+          { text: 'アーキテクチャ', link: '/ja/guide/architecture' },
+          { text: 'APIリファレンス', link: '/ja/guide/api' },
+          { text: 'データ形式', link: '/ja/guide/data-formats' },
+          { text: 'ショーケース', link: '/ja/guide/showcase' },
+        ],
+        sidebar: [
+          {
+            text: 'ガイド',
+            items: [
+              { text: '導入ガイド', link: '/ja/guide/getting-started' },
+              { text: 'アーキテクチャ＆物理モデル', link: '/ja/guide/architecture' },
+              { text: 'Blueprint / C++ API', link: '/ja/guide/api' },
+              { text: 'データ形式 (cars.txt / track.bin)', link: '/ja/guide/data-formats' },
+              { text: 'UE 5.9 ショーケース', link: '/ja/guide/showcase' },
+            ],
+          },
+        ],
+        outlineTitle: '目次',
+        docFooter: {
+          prev: '前のページ',
+          next: '次のページ',
+        },
+        footer: {
+          message: 'MIT License のもとで公開されています。',
+          copyright: 'Copyright © 2026 Sunwood-ai-labs',
+        },
+      },
+    },
+  },
+})
