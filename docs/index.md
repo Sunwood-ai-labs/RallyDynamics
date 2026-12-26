@@ -33,3 +33,8 @@ features:
     title: Unscripted LiDAR Racing AI
     details: Autonomous line planning, opponent sensing via LiDAR rays, and persona-driven overtaking and defending state transitions.
 ---
+
+<div style="margin: 2rem auto 0; max-width: 1152px;">
+  <img src="/header.png" alt="RallyDynamics — 6-DOF vehicle physics & racing AI for Unreal Engine 5.9" style="width: 100%; border-radius: 14px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);" />
+</div>
+

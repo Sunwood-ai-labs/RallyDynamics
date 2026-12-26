@@ -8,6 +8,9 @@ export default defineConfig({
   cleanUrls: true,
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/RallyDynamics/logo.svg' }],
+    ['meta', { property: 'og:image', content: 'https://sunwood-ai-labs.github.io/RallyDynamics/header.png' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:image', content: 'https://sunwood-ai-labs.github.io/RallyDynamics/header.png' }],
   ],
   themeConfig: {
     logo: '/logo.svg',

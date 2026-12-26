@@ -33,3 +33,8 @@ features:
     title: 台本なし LiDAR レーシング AI
     details: 走行ライン計画・LiDAR 周辺認識・性格パラメータ（Persona）に基づく追い越し/ブロック状態遷移で自律走行します。
 ---
+
+<div style="margin: 2rem auto 0; max-width: 1152px;">
+  <img src="/header.png" alt="RallyDynamics — Unreal Engine 5.9 向け 6自由度車両物理 & レーシング AI プラグイン" style="width: 100%; border-radius: 14px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);" />
+</div>
+
