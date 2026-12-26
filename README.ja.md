@@ -1,6 +1,6 @@
 <div align="center">
 
-![RallyDynamics — Unreal Engine 向け 6自由度車両物理・タイヤ熱摩耗・AIレースプラグイン](assets/readme/header.svg)
+![RallyDynamics — Unreal Engine 向け 6自由度車両物理・タイヤ熱摩耗・AIレースプラグイン](assets/readme/header.png)
 
 **6自由度車両物理・2層タイヤ温度＆摩耗・空力スリップストリーム・LiDAR レーシング AI を備えた、Unreal Engine 用データ駆動 C++ プラグイン。**
 

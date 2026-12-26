@@ -1,6 +1,6 @@
 {
   "readmes": ["README.md", "README.ja.md"],
-  "header": "assets/readme/header.svg",
+  "header": "assets/readme/header.png",
   "badges": [
     {
       "image": "https://github.com/Sunwood-ai-labs/RallyDynamics/actions/workflows/ci.yml/badge.svg?branch=main",

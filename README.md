@@ -1,6 +1,6 @@
 <div align="center">
 
-![RallyDynamics — 6-DOF Vehicle Physics, Tyre Thermal/Wear & Racing AI Plugin for Unreal Engine](assets/readme/header.svg)
+![RallyDynamics — 6-DOF Vehicle Physics, Tyre Thermal/Wear & Racing AI Plugin for Unreal Engine](assets/readme/header.png)
 
 **Data-driven 6-DOF vehicle dynamics, two-layer tyre thermal/wear simulation, aero slipstream, and LiDAR racing AI as a drop-in Unreal Engine C++ plugin.**
 
