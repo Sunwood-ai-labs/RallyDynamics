@@ -20,6 +20,9 @@ docs/node_modules/
 docs/.vitepress/cache/
 docs/.vitepress/dist/
 
+# Local temporary & QA artifacts
+tmp/
+
 # OS / Editor
 .DS_Store
 Thumbs.db

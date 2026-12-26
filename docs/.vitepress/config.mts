@@ -44,6 +44,13 @@ export default defineConfig({
               { text: 'UE 5.9 Showcase', link: '/guide/showcase' },
             ],
           },
+          {
+            text: 'Releases & Articles',
+            items: [
+              { text: 'v1.0.0 Release Notes', link: '/guide/releases/v1.0.0' },
+              { text: 'Introducing RallyDynamics v1.0.0', link: '/guide/articles/v1.0.0-rally-dynamics' },
+            ],
+          },
         ],
         footer: {
           message: 'Released under the MIT License.',
@@ -73,6 +80,13 @@ export default defineConfig({
               { text: 'Blueprint / C++ API', link: '/ja/guide/api' },
               { text: 'データ形式 (cars.txt / track.bin)', link: '/ja/guide/data-formats' },
               { text: 'UE 5.9 ショーケース', link: '/ja/guide/showcase' },
+            ],
+          },
+          {
+            text: 'リリース・解説記事',
+            items: [
+              { text: 'v1.0.0 リリースノート', link: '/ja/guide/releases/v1.0.0' },
+              { text: 'RallyDynamics v1.0.0 紹介記事', link: '/ja/guide/articles/v1.0.0-rally-dynamics' },
             ],
           },
         ],
