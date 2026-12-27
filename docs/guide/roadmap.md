@@ -10,6 +10,17 @@ Select a commit in the [CI runs](https://github.com/Sunwood-ai-labs/RallyDynamic
 
 These values come from the standalone C++17 simulation. The acceptance issue for each version records the UE run and the downloaded ZIP check separately.
 
+## Verify the recording against the measurements
+
+Starting with v1.5.0, run the previous release and the candidate under the same conditions for each change. Use matching scales and label the version, units, and time or distance. Play the start, the point where the behaviour changes, and the end. Check each against the source data. Identify unavailable baseline measurements and untested conditions.
+
+- **v1.5.0** Compare forces and slip at all four wheels during straight driving, braking and steady steering. Inspect steering reversal and loss of contact.
+- **v1.6.0** Compare left and right circles, then plot combined tyre force against the friction limit at five slip levels.
+- **v1.7.0** Check velocity and force signs as the vehicle stops and reverses on level ground and on both slopes.
+- **v1.8.0** Compare the distance to 63% of steady lateral force at 10 and 20 m/s.
+
+Use the [validation issue template](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/new?template=validation.md) to record the implementation issue, inputs, CI run, measurements and video time ranges. Keep the recordings internal. Publish the plugin reproduction steps and results on GitHub. [Tracker #15](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/15) indexes a later recording made with the v1.4.0 ZIP covering the four features introduced in v1.1.0 through v1.4.0.
+
 ## Release sequence
 
 [v1.0.0](https://github.com/Sunwood-ai-labs/RallyDynamics/releases/tag/v1.0.0) is the baseline. The first two increments have retrospective test records. From v1.3.0 onward, implementation and acceptance each have a dedicated issue. Version numbers show intended order. Check Releases for availability and the linked issues for evidence.
