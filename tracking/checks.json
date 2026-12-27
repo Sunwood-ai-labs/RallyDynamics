@@ -1,0 +1,162 @@
+{
+  "planning_milestone": 9,
+  "group_issues": {
+    "1": 16,
+    "2": 17,
+    "3": 18,
+    "4": 19,
+    "5": 20,
+    "6": 21,
+    "7": 22,
+    "8": 23
+  },
+  "feature_ids": [
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F12",
+    "F14",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F21",
+    "F22",
+    "F25",
+    "F26",
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F33",
+    "F34",
+    "F36",
+    "F40",
+    "F41",
+    "F43",
+    "F44",
+    "F45",
+    "F46",
+    "F47",
+    "F48",
+    "F50",
+    "F51",
+    "F52",
+    "F54",
+    "F82",
+    "F83",
+    "F117",
+    "F118",
+    "F119",
+    "F120",
+    "F121",
+    "F122",
+    "F123"
+  ],
+  "planned": {
+    "v1.6.0": {
+      "milestone": 6,
+      "implementation": 9,
+      "validation": 10,
+      "ids": [
+        "P01",
+        "P06",
+        "P08"
+      ]
+    },
+    "v1.7.0": {
+      "milestone": 7,
+      "implementation": 11,
+      "validation": 12,
+      "ids": [
+        "P09"
+      ]
+    },
+    "v1.8.0": {
+      "milestone": 8,
+      "implementation": 13,
+      "validation": 14,
+      "ids": [
+        "P07"
+      ]
+    }
+  },
+  "evidence": {
+    "F26": {
+      "state": "verified",
+      "result_ci": 52040180739,
+      "result_tag": "v1.4.0",
+      "zip_sha256": "55dcfc60483d2a6aa7abf8aa028e411e2ec453864466cbfc2507365194c0b232",
+      "since": "v1.1.0",
+      "tests": 1,
+      "source": "tests/wet_strips.cpp",
+      "span": "0–10 s",
+      "ja": "左右を入れ替えると濡れた2輪が交替。90 → 1.8 km/hの制動で左濡れは右へ2.58 m、右濡れは左へ2.58 m。水深と排水は対象外。",
+      "en": "The two wet wheels swap sides. Braking from 90 to 1.8 km/h pulls 2.58 m right with the left side wet and 2.58 m left with the right side wet. This check excludes water depth and drainage.",
+      "criterion_sha256": "2075604f7cfb3505ba29171177336b916c4b21c5ba40c51bd2d899425365c6c4",
+      "simulation_tag": "v1.4.0",
+      "simulation_run": 52040180739
+    },
+    "F16": {
+      "state": "partial",
+      "since": "v1.2.0",
+      "tests": 2,
+      "source": "tests/tyre_pressure.cpp",
+      "span": "10–21 s (L)",
+      "ja": "左前140 kPaで左前の摩擦倍率0.85、右前1.00を確認。左前だけを変えた前後2走行で四輪の開始圧を照合する。",
+      "en": "At 140 kPa front left, the front scalars were 0.85 and 1.00. Compare all four starting pressures across two runs changing the front left only.",
+      "criterion_sha256": "1c7e086f7bb8a2707d4ac3c1addd9d5426e71ad4504eb066050a047973b8f5e1",
+      "simulation_tag": "v1.4.0",
+      "simulation_run": 52040180739
+    },
+    "P18": {
+      "state": "partial",
+      "since": "v1.2.0",
+      "tests": 2,
+      "source": "tests/tyre_pressure.cpp",
+      "span": "10–21 s (L)",
+      "ja": "輪別の内圧設定を確認。後輪だけ変更したときの前輪圧と、一定操舵時のヨーレートの時系列が必要。",
+      "en": "Wheel-specific pressure settings were tested. Check front pressures after changing the rears only and log yaw rate over time at constant steering.",
+      "criterion_sha256": "47797dd9e8d7642163f01b1f35afa1769deb46e36d9df77243bd8655dbaf5a8d",
+      "simulation_tag": "v1.4.0",
+      "simulation_run": 52040180739
+    },
+    "P10": {
+      "state": "partial",
+      "since": "v1.1.0",
+      "tests": 1,
+      "source": "tests/wet_strips.cpp",
+      "span": "0–10 s",
+      "ja": "輪別の濡れ、摩擦倍率と横ずれの反転を確認。ヨーの符号と、同じ試験で乾燥に戻した後の停止距離を照合する。",
+      "en": "Wheel wetness, grip scaling and reversal of lateral drift were checked. Compare yaw signs and the stopping distance after restoring dry conditions in the same test.",
+      "criterion_sha256": "d831bc2f9bddbb190dd3d9aad0e294ffad6ac16bb3d9d9e28b81ab1dbe5a9836",
+      "simulation_tag": "v1.4.0",
+      "simulation_run": 52040180739
+    },
+    "P46": {
+      "state": "related",
+      "since": "v1.3.0",
+      "tests": 4,
+      "source": "tests/brake_thermal.cpp",
+      "span": "10–21 s (R)",
+      "ja": "関連記録はディスクの走行冷却。ダクト開度を変えたときのリムとの熱収支は未検証。",
+      "en": "The reference covers disc cooling at speed. Heat flow into the rim at different duct openings remains untested.",
+      "criterion_sha256": "4c6a3729e406843ef075e76930949df838ea795081fe5af877c14aa745ea6422",
+      "simulation_tag": "v1.4.0",
+      "simulation_run": 52040180739
+    },
+    "P51": {
+      "state": "related",
+      "since": "v1.4.0",
+      "tests": 6,
+      "source": "tests/wind.cpp",
+      "span": "21–29 s",
+      "ja": "関連記録は抗力と後流の横移動。吸気圧によるトルク差と電動車の除外条件は未検証。",
+      "en": "The reference covers drag and lateral wake drift. Intake torque changes and the electric vehicle exclusion remain untested.",
+      "criterion_sha256": "296a424e6bd6d158bd61571662ff5ef2111e18f171969d8bb63ad2b77efc0683",
+      "simulation_tag": "v1.4.0",
+      "simulation_run": 52040180739
+    }
+  }
+}

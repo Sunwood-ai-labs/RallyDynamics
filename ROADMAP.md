@@ -1,6 +1,6 @@
 # RallyDynamics ロードマップ
 
-[English](docs/guide/roadmap.md) · [日本語の解説](docs/ja/guide/roadmap.md)
+[English](docs/guide/roadmap.md) · [日本語の解説](docs/ja/guide/roadmap.md) · [全106項目の試験状況](docs/ja/guide/tracking.md) · [CSV](docs/public/tracking-ja.csv)
 
 毎回、変更する挙動を一つに絞り、前の公開版と同じ条件で走らせます。実装と検証の両方に合格した版から配布します。
 

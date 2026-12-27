@@ -1,6 +1,6 @@
 # 64 physics experiments
 
-[Roadmap](/guide/roadmap) · [Live progress](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/15)
+[Roadmap](/guide/roadmap) · [Live progress](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/15) · [Track a check by ID](/guide/tracking)
 
 These are proposed experiments and regression checks. A listed test does not imply that the feature has shipped or passed. IDs identify checks, independent of release order. Numbers describe target conditions for the test configuration and do not establish real-world limits or recommended settings.
 

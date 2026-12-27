@@ -38,6 +38,7 @@ export default defineConfig({
             text: 'Guide',
             items: [
               { text: 'Roadmap', link: '/guide/roadmap' },
+              { text: 'Track a check by ID', link: '/guide/tracking' },
               { text: 'Physics checks', link: '/guide/physics-checks' },
               { text: 'Feature and API checks', link: '/guide/feature-checks' },
               { text: 'Getting Started', link: '/guide/getting-started' },
@@ -87,6 +88,7 @@ export default defineConfig({
             text: 'ガイド',
             items: [
               { text: 'ロードマップ', link: '/ja/guide/roadmap' },
+              { text: 'IDから試験状況を見る', link: '/ja/guide/tracking' },
               { text: '物理モデルの試験条件', link: '/ja/guide/physics-checks' },
               { text: '機能・APIの試験条件', link: '/ja/guide/feature-checks' },
               { text: '導入ガイド', link: '/ja/guide/getting-started' },

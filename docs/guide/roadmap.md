@@ -2,7 +2,7 @@
 
 Each release isolates one change in behaviour and compares it with the previous public build under the same conditions. Implementation and acceptance checks are tracked separately.
 
-[Live progress #15](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/15) · [Milestones](https://github.com/Sunwood-ai-labs/RallyDynamics/milestones) · [Open acceptance tests](https://github.com/Sunwood-ai-labs/RallyDynamics/issues?q=is%3Aissue+is%3Aopen+label%3Avalidation) · [Releases and ZIPs](https://github.com/Sunwood-ai-labs/RallyDynamics/releases)
+[Live progress #15](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/15) · [Milestones](https://github.com/Sunwood-ai-labs/RallyDynamics/milestones) · [Open acceptance tests](https://github.com/Sunwood-ai-labs/RallyDynamics/issues?q=is%3Aissue+is%3Aopen+label%3Avalidation) · [Releases and ZIPs](https://github.com/Sunwood-ai-labs/RallyDynamics/releases) · [Track a check by ID](/guide/tracking)
 
 ## Read the measurements
 

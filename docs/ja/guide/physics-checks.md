@@ -1,6 +1,6 @@
 # 物理モデルの64観点と試験条件
 
-[ロードマップ](/ja/guide/roadmap) · [現在の進捗](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/15)
+[ロードマップ](/ja/guide/roadmap) · [現在の進捗](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/15) · [IDから試験状況を見る](/ja/guide/tracking)
 
 以下は今後の比較や再検証に使う試験案です。合格済みの機能一覧ではありません。番号は観点を追跡するためのもので、実装順を示しません。 数値は試験対象の設定に対する目標値です。実車の限界値や製品の推奨設定を示しません。
 

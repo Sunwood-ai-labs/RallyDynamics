@@ -2,7 +2,7 @@
 
 毎回、変更する挙動を一つに絞り、前の公開版と同じ条件で走らせます。実装と検証の両方に合格した版から配布します。
 
-[現在の進捗 #15](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/15) · [Milestones](https://github.com/Sunwood-ai-labs/RallyDynamics/milestones) · [検証待ち](https://github.com/Sunwood-ai-labs/RallyDynamics/issues?q=is%3Aissue+is%3Aopen+label%3Avalidation) · [公開版とZIP](https://github.com/Sunwood-ai-labs/RallyDynamics/releases)
+[現在の進捗 #15](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/15) · [Milestones](https://github.com/Sunwood-ai-labs/RallyDynamics/milestones) · [検証待ち](https://github.com/Sunwood-ai-labs/RallyDynamics/issues?q=is%3Aissue+is%3Aopen+label%3Avalidation) · [公開版とZIP](https://github.com/Sunwood-ai-labs/RallyDynamics/releases) · [IDから試験状況を見る](/ja/guide/tracking)
 
 ## 試験の数値を見る
 

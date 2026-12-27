@@ -1,6 +1,6 @@
 # 42 feature and API checks
 
-[Roadmap](/guide/roadmap) · [Live progress](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/15)
+[Roadmap](/guide/roadmap) · [Live progress](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/15) · [Track a check by ID](/guide/tracking)
 
 These are proposed experiments and regression checks. A listed test does not imply that the feature has shipped or passed. IDs identify checks, independent of release order. The list covers 26 core behaviours and 16 interfaces to host applications.
 
