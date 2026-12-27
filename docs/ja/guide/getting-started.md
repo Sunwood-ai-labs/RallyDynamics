@@ -2,6 +2,8 @@
 
 `RallyDynamics` は単体の Unreal Engine Runtime プラグインとして構成されており、任意の UE C++ プロジェクトの `Plugins/` フォルダへそのまま配置できます。
 
+GitHub Releases の `RallyDynamics-vX.Y.Z.zip` をプロジェクトの `Plugins/` に展開し、C++プロジェクトを再ビルドします。車両とコースの入力データは別途用意します。 [GitHub Releases](https://github.com/Sunwood-ai-labs/RallyDynamics/releases)
+
 ## 1. プラグインの配置
 
 対象の UE プロジェクトの `Plugins/` 配下に `git clone`（または `git submodule add`）します：

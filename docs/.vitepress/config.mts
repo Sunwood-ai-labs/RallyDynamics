@@ -47,6 +47,8 @@ export default defineConfig({
           {
             text: 'Releases & Articles',
             items: [
+              { text: 'v1.1.0 Split-grip braking', link: '/guide/releases/v1.1.0' },
+              { text: 'Measure braking on a half-wet straight', link: '/guide/articles/v1.1.0-split-grip' },
               { text: 'v1.0.0 Release Notes', link: '/guide/releases/v1.0.0' },
               { text: 'Introducing RallyDynamics v1.0.0', link: '/guide/articles/v1.0.0-rally-dynamics' },
             ],
@@ -85,6 +87,8 @@ export default defineConfig({
           {
             text: 'リリース・解説記事',
             items: [
+              { text: 'v1.1.0 左右で異なる路面グリップ', link: '/ja/guide/releases/v1.1.0' },
+              { text: '片側だけ濡れた路面で制動距離を比較する', link: '/ja/guide/articles/v1.1.0-split-grip' },
               { text: 'v1.0.0 リリースノート', link: '/ja/guide/releases/v1.0.0' },
               { text: 'RallyDynamics v1.0.0 紹介記事', link: '/ja/guide/articles/v1.0.0-rally-dynamics' },
             ],

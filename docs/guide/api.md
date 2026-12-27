@@ -11,6 +11,8 @@ All Unreal-facing symbols are declared in `Source/RallyDynamics/Public/RallySim.
 | `void Advance(float Seconds)` | `BlueprintCallable` | Accumulates `Seconds` and advances fixed-timestep physics steps; keeps remainder for smooth pose interpolation. |
 | `void SetPlayerInput(float Throttle, float Brake, float Steer, bool bHand)` | `BlueprintCallable` | Updates human driver inputs for the active `PlayerCar`. |
 | `void SetWetness(float FromM, float ToM, float Amount)` | `BlueprintCallable` | Registers a wet road zone between `FromM` and `ToM` meters along the track (`Amount` in `0..1`). |
+| `bool AddWetStrip(float FromM, float ToM, float CenterM, float HalfWidthM, float Amount)` | `BlueprintCallable` | Left-positive centre and half-width in metres. Requires finite inputs, increasing distances, positive half-width and an amount in 0–1. Returns false without changes for invalid input. |
+| `void ClearWetness()` | `BlueprintCallable` | Clears full-width and partial zones. Wheel readings update on the next physics step. |
 | `int32 NumCars() const` | `BlueprintPure` | Returns total number of loaded cars. |
 | `FRallyCar GetCar(int32 Index) const` | `BlueprintPure` | Returns interpolated pose and full telemetry for car `Index`. |
 | `bool IsOver() const` | `BlueprintPure` | Returns `true` when the race has finished. |
@@ -41,6 +43,7 @@ All Unreal-facing symbols are declared in `Source/RallyDynamics/Public/RallySim.
 | `Load` | `float` | Vertical tyre load (N) |
 | `Slip` | `float` | Combined slip utilization |
 | `SurfaceTemp` / `CoreTemp` | `float` | Two-layer tyre surface and core temperatures (°C) |
+| `Wetness` | `float` | Wetness at the wheel sample, 0–1. Overlaps take the maximum. |
 | `Wear` | `float` | Tyre wear state |
 | `Compression` | `float` | Suspension compression (m) |
 | `Grip` / `SlipPower` | `float` | Effective surface grip and slip heat generation |

@@ -22,3 +22,9 @@
 ## Coordinate Conversion & Interpolation
 
 The C++17 core operates in meters (`+Z` up, left-positive lateral). `RallySim.cpp` converts positions to Unreal Engine centimeters with flipped `Y` (`V(p) = FVector(p.x, -p.y, p.z) * 100`) and interpolates between the previous physics step (`A`) and current step (`B`) using the leftover accumulator fraction `Acc / dt`, ensuring jitter-free rendering at arbitrary display frame rates.
+
+## Split-grip braking
+
+Local road grip is multiplied by `1 − 0.36 × Wetness` at each tyre. AI speed planning uses the lower grip at offsets of ±0.7 m from each candidate line.
+
+[Measure braking on a half-wet straight](/guide/articles/v1.1.0-split-grip)

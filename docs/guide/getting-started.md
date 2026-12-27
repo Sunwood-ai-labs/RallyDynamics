@@ -2,6 +2,8 @@
 
 `RallyDynamics` is structured as a standalone Unreal Engine runtime plugin so you can drop it directly into any UE C++ project's `Plugins/` directory.
 
+Extract the source ZIP named `RallyDynamics-vX.Y.Z.zip` from GitHub Releases into `Plugins/` and rebuild the C++ project. Supply your own vehicle and track inputs. [GitHub Releases](https://github.com/Sunwood-ai-labs/RallyDynamics/releases)
+
 ## 1. Install the Plugin
 
 Clone or add as a Git submodule under `<YourUEProject>/Plugins`:

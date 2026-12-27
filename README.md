@@ -10,6 +10,12 @@
 
 </div>
 
+## Releases and experiments
+
+Extract the source ZIP named `RallyDynamics-vX.Y.Z.zip` from GitHub Releases into `Plugins/` and rebuild the C++ project. Supply your own vehicle and track inputs. [GitHub Releases](https://github.com/Sunwood-ai-labs/RallyDynamics/releases)
+
+- [v1.1.0 · Split-grip braking](https://sunwood-ai-labs.github.io/RallyDynamics/guide/releases/v1.1.0) — [Measure braking on a half-wet straight](https://sunwood-ai-labs.github.io/RallyDynamics/guide/articles/v1.1.0-split-grip)
+
 ## 📸 Showcase (Unreal Engine 5.9)
 
 Extracted from the **Atami Ghost 6-Car AI Rally** project (13.44 km public-road circuit in Unreal Engine 5.9), `RallyDynamics` drives all six cars with unscripted physics, thermal/wear telemetry, slipstream wake effects, and LiDAR-based racing AI.
@@ -167,6 +173,9 @@ Because the physics core has no Unreal Engine dependencies, CI compiles and smok
 
 ```bash
 python scripts/lint_readme_polish.py --repo .
+python scripts/package_source.py
+g++ -std=c++17 -O2 -I Source/RallyDynamics/Public tests/wet_strips.cpp -o wet_strips
+./wet_strips
 ```
 
 ## 📄 License

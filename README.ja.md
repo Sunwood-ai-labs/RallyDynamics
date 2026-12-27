@@ -10,6 +10,12 @@
 
 </div>
 
+## リリースと試験手順
+
+GitHub Releases の `RallyDynamics-vX.Y.Z.zip` をプロジェクトの `Plugins/` に展開し、C++プロジェクトを再ビルドします。車両とコースの入力データは別途用意します。 [GitHub Releases](https://github.com/Sunwood-ai-labs/RallyDynamics/releases)
+
+- [v1.1.0 · 左右で異なる路面グリップ](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/releases/v1.1.0) — [片側だけ濡れた路面で制動距離を比較する](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/articles/v1.1.0-split-grip)
+
 ## 📸 ショーケース（Unreal Engine 5.9 実機画面）
 
 **「熱海ゴースト 6台AIラリーレース（Unreal Engine 5.9 / 全長 13.44 km）」** プロジェクトから、他プロジェクトの `Plugins/RallyDynamics` にそのまま組み込める単体プラグインとして切り出しました。全6台が台本なしの物理・熱摩耗・後流・LiDAR AI で走行します。
@@ -167,6 +173,9 @@ for (int32 i = 0; i < Sim->NumCars(); ++i)
 
 ```bash
 python scripts/lint_readme_polish.py --repo .
+python scripts/package_source.py
+g++ -std=c++17 -O2 -I Source/RallyDynamics/Public tests/wet_strips.cpp -o wet_strips
+./wet_strips
 ```
 
 ## 📄 ライセンス
