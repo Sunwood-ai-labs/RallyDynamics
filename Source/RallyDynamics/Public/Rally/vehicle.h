@@ -2,6 +2,7 @@
 // 車体座標 +X前 +Y左 +Z上、SI。物理の式に基づく計算で、係数には仮定を含む（実車・実タイヤの測定には合わせていない）
 #pragma once
 #include "track.h"
+#include "tyre_pressure.h"
 namespace ag{
 struct Quat{double w=1,x=0,y=0,z=0;
  V3 rot(V3 v)const{V3 q(x,y,z),t=q.cross(v)*2;return v+t*w+q.cross(t);}V3 inv(V3 v)const{V3 q(-x,-y,-z),t=q.cross(v)*2;return v+t*w+q.cross(t);}
@@ -27,6 +28,7 @@ struct Wheel{double om=0,x=0,vw=0,fz=0,fs=0,kap=0,alp=0,use=0,spin=0,steer=0,ts=
 struct Input{double throttle=0,brake=0,steer=0;bool reverse=false,hand=false;};
 struct WakeIn{double drag=0,front=0,rear=0,cool=0;};   // 前の車の後ろで減る割合
 struct Car{
+ TyrePressure pressure[4]; // Setup survives placement and wheel state resets.
  Spec sp;TyreModel ty;V3 p,v,w,acc;Quat q;Wheel wh[4];Input in;WakeIn wk;int gear=1;double rpm=1200,shiftT=0,steer=0,thr=0,brk=0,boost=0,gripScale=1,ts0=70,gx=0,gy=0,gz=1,dfF=0,dfR=0,dragN=0,hF=0,hR=0;
  Loc loc;double hint[4]={};int wallHits=0;double wallT=-9,wallPower=0;
  V3 fwd()const{return q.rot({1,0,0});}V3 left()const{return q.rot({0,1,0});}V3 up()const{return q.rot({0,0,1});}double speed()const{return v.dot(fwd());}
@@ -67,7 +69,9 @@ struct Car{
   // --- タイヤ
   const double Fb=brk*sp.brakeG*g*sp.mass;
   for(int i=0;i<4;i++){Wheel&a=wh[i];bool f=i<2;double r=f?sp.rF:sp.rR,fz=a.fz;V3 n=a.nrm,fw=q.rot({std::cos(a.steer),std::sin(a.steer),0});fw=(fw-n*fw.dot(n)).unit();V3 sd=n.cross(fw);double ux=vc[i].dot(fw),uy=vc[i].dot(sd),vr=std::max(std::fabs(ux),2.5);
-   a.thermal=ty.thermal(a.ts,a.tc)*ty.worn(a.wear);double ce=clampd(1-2.2*std::pow(a.camber+.035,2)*10,.80,1),mu=sp.mu*(f?sp.muF:sp.muR)*ty.load(fz)*a.grip*gripScale*a.thermal*ce;a.mu=mu;const double kp=ty.kPeak,ap=ty.aPeak;
+   a.thermal=ty.thermal(a.ts,a.tc)*ty.worn(a.wear);double ce=clampd(1-2.2*std::pow(a.camber+.035,2)*10,.80,1),mu=sp.mu*(f?sp.muF:sp.muR)*ty.load(fz)*a.grip*gripScale*a.thermal*ce;
+   if(pressure[i].enabled) mu*=pressure[i].gripScale(a.tc);
+   a.mu=mu;const double kp=ty.kPeak,ap=ty.aPeak;
    auto tyre=[&](double om,double&fx,double&fy,double&S){double k=(om*r-ux)/vr,al=-uy/vr;S=std::sqrt(k*k/kp/kp+al*al/ap/ap);if(S<1e-9||fz<=0){fx=fy=0;return;}double c=mu*fz*ty.curve(S)/S;fx=c*k/kp;fy=c*al/ap;};
    double fx,fy,S,fx2,fy2,S2,de=.02*vr/r;tyre(a.om,fx,fy,S);tyre(a.om+de,fx2,fy2,S2);double dF=std::max((fx2-fx)/de,0.),sh=f?df*.5:(1-df)*.5,I=sp.mus*.55*r*r*.6+.4+(shiftT<=0?.16*R*R*sh*sh*2:0);
    a.om+=dt*(Ta[i]-r*fx-fz*.011*r*sgn(a.om)*clampd(std::fabs(a.om),0,1))/(I+dt*r*dF);

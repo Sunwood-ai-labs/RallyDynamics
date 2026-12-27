@@ -8,6 +8,11 @@ USTRUCT(BlueprintType) struct FRallyWheel{GENERATED_BODY()
  UPROPERTY(BlueprintReadOnly,Category=Rally)FTransform Pose;          // 車体からの相対
  UPROPERTY(BlueprintReadOnly,Category=Rally)float Load=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Slip=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float SurfaceTemp=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float CoreTemp=0;
  UPROPERTY(BlueprintReadOnly,Category=Rally)float Wetness=0;
+ UPROPERTY(BlueprintReadOnly,Category=Rally)bool bPressureEnabled=false;
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float ColdGaugeKPa=0;
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float ReferenceTempC=0;
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float GaugeKPa=0;
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float PressureGripScale=1;
  UPROPERTY(BlueprintReadOnly,Category=Rally)float Wear=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Compression=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Grip=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float SlipPower=0;UPROPERTY(BlueprintReadOnly,Category=Rally)FVector Contact=FVector::ZeroVector;UPROPERTY(BlueprintReadOnly,Category=Rally)FVector Normal=FVector::UpVector;UPROPERTY(BlueprintReadOnly,Category=Rally)bool bGrounded=false;};
 USTRUCT(BlueprintType) struct FRallyCar{GENERATED_BODY()
  UPROPERTY(BlueprintReadOnly,Category=Rally)FTransform Body;UPROPERTY(BlueprintReadOnly,Category=Rally)TArray<FRallyWheel> Wheels;UPROPERTY(BlueprintReadOnly,Category=Rally)FString Name;UPROPERTY(BlueprintReadOnly,Category=Rally)FVector G=FVector::ZeroVector;
@@ -18,6 +23,9 @@ public:
  URallySim();virtual ~URallySim();
  UFUNCTION(BlueprintCallable,Category=Rally)bool Load(const FString&Directory);                 // cars.txt と track.bin のフォルダ
  UFUNCTION(BlueprintCallable,Category=Rally)void Start(int32 Seed,int32 PlayerCar=-1,float WearRate=4);
+ /** Call after Start. Wheel indices are FL, FR, RL, RR. Invalid settings leave the wheel unchanged. */
+ UFUNCTION(BlueprintCallable,Category=Rally)
+ bool SetTyrePressure(int32 CarIndex,int32 WheelIndex,bool bEnabled,float ColdGaugeKPa=200.f,float ReferenceTempC=20.f);
  UFUNCTION(BlueprintCallable,Category=Rally)void Advance(float Seconds);                         // 固定刻み。余りは次へ持ち越す
  UFUNCTION(BlueprintCallable,Category=Rally)void SetPlayerInput(float Throttle,float Brake,float Steer,bool bHand);
  UFUNCTION(BlueprintCallable,Category=Rally)void SetWetness(float FromM,float ToM,float Amount);
