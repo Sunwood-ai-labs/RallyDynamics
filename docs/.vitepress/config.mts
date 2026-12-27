@@ -51,6 +51,8 @@ export default defineConfig({
           {
             text: 'Releases & Articles',
             items: [
+              { text: 'v1.6.0 Cornering and braking tests', link: '/guide/releases/v1.6.0' },
+              { text: 'Measure lateral force under braking', link: '/guide/articles/v1.6.0-combined-grip' },
               { text: 'v1.5.0 Wheel forces and slip', link: '/guide/releases/v1.5.0' },
               { text: 'Read individual tyre forces under braking and steering', link: '/guide/articles/v1.5.0-wheel-forces' },
               { text: 'v1.4.0 Wind and wake drift', link: '/guide/releases/v1.4.0' },
@@ -103,6 +105,8 @@ export default defineConfig({
           {
             text: 'リリース・解説記事',
             items: [
+              { text: 'v1.6.0 旋回と制動の回帰試験', link: '/ja/guide/releases/v1.6.0' },
+              { text: '旋回中の制動でタイヤの横力を測る', link: '/ja/guide/articles/v1.6.0-combined-grip' },
               { text: 'v1.5.0 四輪の力と滑り', link: '/ja/guide/releases/v1.5.0' },
               { text: '制動と旋回で四輪の力を読み分ける', link: '/ja/guide/articles/v1.5.0-wheel-forces' },
               { text: 'v1.4.0 風向と後流の移動', link: '/ja/guide/releases/v1.4.0' },

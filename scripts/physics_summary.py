@@ -17,6 +17,30 @@ def series(text, pattern):
     return values
 
 
+def circle_table(text):
+    low, high, ratio, slope_low, slope_high = series(
+        text, r"^P06 4/8 kN peak {}/{} N ratio {}, slope {}/{} N/rad$")
+    if not (0 < low < high < 2 * low and 0 < slope_low < slope_high and
+            math.isclose(high / low, ratio, rel_tol=1e-5)):
+        raise ValueError("Inconsistent load sensitivity")
+    rows = ["**50 m circle / 半径50 mの定常円** · 6 synthetic specifications / 合成6仕様", "",
+            f"- Peak / ピーク 4 / 8 kN　{low:.3f} / {high:.3f} N",
+            f"- Slope / 初期勾配 4 / 8 kN　{slope_low:.3f} / {slope_high:.3f} N/rad",
+            "- |Fy| at 4 kN / 横力の大きさ　κ = 0 → −0.16", "",
+            "| ID | m/s | Left / Right 左右 m/s² | Worst 差 | Max F / μFz | \\|Fy\\| N |",
+            "|---:|---:|---:|---:|---:|---:|"]
+    for case in range(1, 7):
+        count, speed, left, right, error, cap = series(
+            text, f"^P01 ID {case} " + r"held {} stages to {} m/s, ay {}/{} m/s2, worst {}%, max force/cap {}$")
+        start, end = series(text, f"^P08 ID {case} " + r"5 points \|Fy\| {} -> {} N$")
+        if not (count >= 1 and count.is_integer() and speed > 0 and left > 0 > right and
+                0 <= error <= 1 and 0 < cap <= 1.000000001 and start >= end >= 0):
+            raise ValueError(f"Invalid circle or combined grip result for ID {case}")
+        rows.append(f"| {case} | {speed:g} | {left:+.3f} / {right:+.3f} | {error:.6f}% | "
+                    f"{cap:.9f} | {start:.2f} → {end:.2f} |")
+    return rows + [""]
+
+
 def report(text, commit):
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise ValueError("Expected a full Git commit")
@@ -51,6 +75,7 @@ def report(text, commit):
             count = round(18 * value / max(values))
             out.append(f"| {name} | {value:.3f} | `{'█' * count}{'░' * (18 - count)}` |")
         out.append("")
+    out += circle_table(text)
     out += ["**Four wheels / 四輪の接地力** · 15 m/s · 0.240 s", "",
             f"- Forward force / 直進・制動の縦力　{wheel[0]:+.2f} N / {wheel[3]:+.2f} N",
             f"- Lateral force / 左旋回・右旋回の横力　{wheel[4]:+.2f} N / {wheel[5]:+.2f} N",

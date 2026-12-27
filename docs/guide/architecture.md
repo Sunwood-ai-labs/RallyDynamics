@@ -52,3 +52,9 @@ Horizontal wind is uniform. The wake model projects velocity onto the local tang
 GetCar casts the last solved fx, fy, kap and alp to float alongside normal load. The speed reference is the larger of absolute forward speed and 2.5 m/s. Forces use each wheel’s projected forward and left directions.
 
 [Read individual tyre forces under braking and steering](/guide/articles/v1.5.0-wheel-forces)
+
+## Cornering and braking tests
+
+The standalone test drives six synthetic setups on a flat surface and separately samples one tyre at a fixed load. Optional CSV capture runs entirely inside the test executable.
+
+[Measure lateral force under braking](/guide/articles/v1.6.0-combined-grip)

@@ -10,6 +10,10 @@ cooling 10s idle=574.479 moving=497.246
 PASS 120 steps @ 2 ms, wheel sums N: straight Fx/Fy/Fz 3264.07/0.02/11880.85, brake Fx -9530.37, turn Fy L/R 5340.78/-5341.02; airborne 4x50 zero; read/control 1000 identical
 PASS drag N (head/calm/tail) 782.04 439.898 195.51; lateral m/s2 0.296 -0.296; shift m 3 -3; wake fraction (peak/edge) 1 0; invalid 3/3
 """
+LOG += "P06 4/8 kN peak 5537.618/9746.208 N ratio 1.76000000, slope 61527.986/108289.256 N/rad\n"
+for case in range(1, 7):
+    LOG += f"P01 ID {case} held 8 stages to 24 m/s, ay 11.50/-11.50 m/s2, worst 0.000343%, max force/cap 1.000000000\n"
+    LOG += f"P08 ID {case} 5 points |Fy| 5218.71 -> 2997.54 N\n"
 COMMIT = "c" * 40
 
 
@@ -35,6 +39,17 @@ class Measurements(unittest.TestCase):
                         LOG.replace("airborne 4x50 zero", "airborne failure")):
             with self.subTest(data=invalid), self.assertRaises(ValueError):
                 report(invalid, COMMIT)
+
+    def test_curve_measurements(self):
+        result = report(LOG.replace("11.50/", "11.49/"), COMMIT)
+        self.assertIn("5537.618 / 9746.208 N", result)
+        self.assertIn("61527.986 / 108289.256 N/rad", result)
+        self.assertEqual(result.count("+11.490 / -11.500"), 6)
+        self.assertEqual(result.count("5218.71 → 2997.54"), 6)
+        for old, new in (("P01 ID 2", "P01 ID 1"), ("P08 ID 6", "P08 ID 7"),
+                         ("2997.54", "5300"), ("-11.50", "11.50"), ("1.76000000", "2")):
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                report(LOG.replace(old, new), COMMIT)
 
     def test_unknown_revision(self):
         with self.assertRaises(ValueError):
