@@ -40,3 +40,9 @@ The constant-volume gas estimate uses 101.325 kPa atmospheric pressure. Core tem
 Braking work uses the torque and angular displacement until lock. Assumptions include 4,000 J/K per rotor, 20°C ambient and cooling conductance `18 + 2 × min(|forward speed|, 100)` W/K for speed in m/s. The torque multiplier drops linearly from 1 to 0.5 between 450 and 750°C.
 
 [Test brake heating and cooling independently](/guide/articles/v1.3.0-brake-heat)
+
+## Wind and wake drift
+
+Horizontal wind is uniform. The wake model projects velocity onto the local tangent. No downstream wake contributes at a leader air-relative speed of 6 m/s or less along the track. Offset equals crosswind times the nonnegative gap divided by the along-track air speed. Aerodynamic forces update at 500 Hz and wakes at 100 Hz.
+
+[Measure where the wake moves in a crosswind](/guide/articles/v1.4.0-wind-and-wake)

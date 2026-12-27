@@ -16,6 +16,7 @@
 
 Extract the source ZIP named `RallyDynamics-vX.Y.Z.zip` from GitHub Releases into `Plugins/` and rebuild the C++ project. Supply your own vehicle and track inputs. [GitHub Releases](https://github.com/Sunwood-ai-labs/RallyDynamics/releases)
 
+- [v1.4.0 · Wind and wake drift](https://sunwood-ai-labs.github.io/RallyDynamics/guide/releases/v1.4.0) — [Measure where the wake moves in a crosswind](https://sunwood-ai-labs.github.io/RallyDynamics/guide/articles/v1.4.0-wind-and-wake)
 - [v1.3.0 · Brake heat and fade](https://sunwood-ai-labs.github.io/RallyDynamics/guide/releases/v1.3.0) — [Test brake heating and cooling independently](https://sunwood-ai-labs.github.io/RallyDynamics/guide/articles/v1.3.0-brake-heat)
 - [v1.2.0 · Tyre pressure](https://sunwood-ai-labs.github.io/RallyDynamics/guide/releases/v1.2.0) — [Separate temperature effects from pressure effects](https://sunwood-ai-labs.github.io/RallyDynamics/guide/articles/v1.2.0-tyre-pressure)
 - [v1.1.0 · Split-grip braking](https://sunwood-ai-labs.github.io/RallyDynamics/guide/releases/v1.1.0) — [Measure braking on a half-wet straight](https://sunwood-ai-labs.github.io/RallyDynamics/guide/articles/v1.1.0-split-grip)

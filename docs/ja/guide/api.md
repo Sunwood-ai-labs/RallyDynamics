@@ -15,6 +15,8 @@ Unreal Engine 向けの公開シンボルはすべて `Source/RallyDynamics/Publ
 | `void ClearWetness()` | `BlueprintCallable` | 全幅と部分幅の両方の設定を消します。接地点の値は次の物理計算で更新されます。 |
 | `bool SetTyrePressure(int32 CarIndex, int32 WheelIndex, bool bEnabled, float ColdGaugeKPa = 200, float ReferenceTempC = 20)` | `BlueprintCallable` | Start後に1輪を選択。左前、右前、左後、右後の順に0〜3。オンにする場合は80〜350 kPa、−40〜80°C。オフにしても値を保持。再スタートでリセット。 |
 | `void SetBrakeThermalsEnabled(bool bEnabled)` | `BlueprintCallable` | 全車に適用。既定はオフ。Startの前後で変更でき、再スタート時も有効状態を維持します。オフにするか再スタートすると20°Cに戻ります。 |
+| `bool SetWindMps(FVector2D WindMps)` | `BlueprintCallable` | 空気が向かうUEワールドXY方向をm/sで指定。非有限値、長さが100 m/sを超えるベクトルは拒否します。初期値はゼロで、Start後も保持します。 |
+| `FVector2D GetWindMps() const` | `BlueprintPure` | 設定した水平風を同じ軸・単位で返します。 |
 | `int32 NumCars() const` | `BlueprintPure` | 読み込まれている車両台数を返します。 |
 | `FRallyCar GetCar(int32 Index) const` | `BlueprintPure` | 指定車両の補間済み姿勢と全テレメトリを返します。 |
 | `bool IsOver() const` | `BlueprintPure` | レース終了時に `true` を返します。 |
@@ -27,6 +29,9 @@ Unreal Engine 向けの公開シンボルはすべて `Source/RallyDynamics/Publ
 | --- | --- | --- |
 | `Body` | `FTransform` | 補間済み車体ワールドトランスフォーム |
 | `Wheels` | `TArray<FRallyWheel>` | 4輪分のホイールテレメトリ（`FL, FR, RL, RR`） |
+| `RelativeAirVelocityMps` | `FVector` | 直近の物理計算時の車両速度から風速を引いたベクトル。UEワールド軸、m/s。 |
+| `DragNewtons` | `float` | 直近の物理計算時の抗力の大きさ（N）。 |
+| `WakeShiftRightM` | `float` | 直近の後流計算で最も強く作用した後流の横ずれ。コース右が正、単位はm。影響がなければ0。 |
 | `Name` | `FString` | `cars.txt` に定義された車両名 |
 | `G` | `FVector` | 前後・横・上下の加速度（G） |
 | `SpeedKmh` | `float` | 車速（km/h） |

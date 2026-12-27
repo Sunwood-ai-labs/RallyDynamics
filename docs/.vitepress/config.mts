@@ -50,6 +50,8 @@ export default defineConfig({
           {
             text: 'Releases & Articles',
             items: [
+              { text: 'v1.4.0 Wind and wake drift', link: '/guide/releases/v1.4.0' },
+              { text: 'Measure where the wake moves in a crosswind', link: '/guide/articles/v1.4.0-wind-and-wake' },
               { text: 'v1.3.0 Brake heat and fade', link: '/guide/releases/v1.3.0' },
               { text: 'Test brake heating and cooling independently', link: '/guide/articles/v1.3.0-brake-heat' },
               { text: 'v1.2.0 Tyre pressure', link: '/guide/releases/v1.2.0' },
@@ -97,6 +99,8 @@ export default defineConfig({
           {
             text: 'リリース・解説記事',
             items: [
+              { text: 'v1.4.0 風向と後流の移動', link: '/ja/guide/releases/v1.4.0' },
+              { text: '横風で後流の中心がどこに移るかを測る', link: '/ja/guide/articles/v1.4.0-wind-and-wake' },
               { text: 'v1.3.0 制動熱とブレーキフェード', link: '/ja/guide/releases/v1.3.0' },
               { text: 'ブレーキの発熱と冷却を切り分ける', link: '/ja/guide/articles/v1.3.0-brake-heat' },
               { text: 'v1.2.0 タイヤ内圧とグリップ', link: '/ja/guide/releases/v1.2.0' },

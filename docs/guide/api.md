@@ -15,6 +15,8 @@ All Unreal-facing symbols are declared in `Source/RallyDynamics/Public/RallySim.
 | `void ClearWetness()` | `BlueprintCallable` | Clears full-width and partial zones. Wheel readings update on the next physics step. |
 | `bool SetTyrePressure(int32 CarIndex, int32 WheelIndex, bool bEnabled, float ColdGaugeKPa = 200, float ReferenceTempC = 20)` | `BlueprintCallable` | Call after Start. Wheels 0–3 are FL, FR, RL, RR. Enable with 80–350 kPa and −40 to 80°C. Disabling preserves settings until restart. |
 | `void SetBrakeThermalsEnabled(bool bEnabled)` | `BlueprintCallable` | All cars, off by default. Call before or after Start. Restart retains the switch. Disabling or restarting resets rotors to 20°C. |
+| `bool SetWindMps(FVector2D WindMps)` | `BlueprintCallable` | Wind towards UE world XY, m/s. Rejects nonfinite values and magnitudes over 100 m/s. Defaults to zero and persists across Start. |
+| `FVector2D GetWindMps() const` | `BlueprintPure` | Returns the configured horizontal wind in the same axes and units. |
 | `int32 NumCars() const` | `BlueprintPure` | Returns total number of loaded cars. |
 | `FRallyCar GetCar(int32 Index) const` | `BlueprintPure` | Returns interpolated pose and full telemetry for car `Index`. |
 | `bool IsOver() const` | `BlueprintPure` | Returns `true` when the race has finished. |
@@ -27,6 +29,9 @@ All Unreal-facing symbols are declared in `Source/RallyDynamics/Public/RallySim.
 | --- | --- | --- |
 | `Body` | `FTransform` | Interpolated world transform of the car body |
 | `Wheels` | `TArray<FRallyWheel>` | 4-element wheel telemetry array (`FL, FR, RL, RR`) |
+| `RelativeAirVelocityMps` | `FVector` | Last physics sample of ground velocity minus wind, world axes, m/s. |
+| `DragNewtons` | `float` | Drag magnitude in N at the last physics step. |
+| `WakeShiftRightM` | `float` | Offset of the strongest contributing wake at the last wake update, positive to track right in m. Zero if none. |
 | `Name` | `FString` | Car identifier from `cars.txt` |
 | `G` | `FVector` | Longitudinal, lateral, and vertical acceleration in G |
 | `SpeedKmh` | `float` | Vehicle speed in km/h |
