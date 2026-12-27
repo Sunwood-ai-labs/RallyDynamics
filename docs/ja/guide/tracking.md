@@ -9,7 +9,7 @@ IDで検索すると、合格条件、試験予定の版、記録と未確認点
 
 各記録の動画時刻はv1.4.0の配布ZIPから再計算した29秒のシミュレーションを指します。Lは左図、Rは右図です。動画は内部保管で、数値とグラフは公開しています。「関連記録のみ」は条件そのものを試していません。
 
-四輪計測の準備はv1.5.0の[#7](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/7) / [#8](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/8)で追跡します。
+四輪の力と滑りの計測はv1.5.0の[#7](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/7) / [#8](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/8)で追跡します。
 
 | 分野 | 項目数 | 条件確認済み | Issue |
 |---|---:|---:|---|

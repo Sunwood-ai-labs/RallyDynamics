@@ -14,6 +14,8 @@ These values come from the standalone C++17 simulation. The acceptance issue for
 
 Starting with v1.5.0, run the previous release and the candidate under the same conditions for each change. Use matching scales and label the version, units, and time or distance. Play the start, the point where the behaviour changes, and the end. Check each against the source data. Identify unavailable baseline measurements and untested conditions.
 
+[Read wheel forces and slip](https://sunwood-ai-labs.github.io/RallyDynamics/guide/articles/v1.5.0-wheel-forces) · [v1.5.0 results](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/8)
+
 - **v1.5.0** Compare forces and slip at all four wheels during straight driving, braking and steady steering. Inspect steering reversal and loss of contact.
 - **v1.6.0** Compare left and right circles, then plot combined tyre force against the friction limit at five slip levels.
 - **v1.7.0** Check velocity and force signs as the vehicle stops and reverses on level ground and on both slopes.

@@ -144,7 +144,7 @@ def issue_body(group, ja, status, cfg):
              "条件をすべて満たす記録がある場合に限ってチェックします。"
              "未チェックの中には部分的に試験した項目もあります。", ""]
     if group == "1":
-        intro += ["四輪の計測は v1.5.0 の #7 と #8 で準備します。外部計器への配信は別に判定します。", ""]
+        intro += ["四輪の計測は v1.5.0 の #7 と #8 で追跡します。外部計器への配信は別に判定します。", ""]
     lines += ["## 更新手順", "",
               "対象版が決まったらIDと実装・検証のIssueを相互にリンクします。"
               "検証Issueには前版との比較、単位付きの数値、グラフ、動画の版と該当秒、未確認点を残します。"
@@ -228,7 +228,7 @@ def make_page(lang, chart, cfg, states):
            "L and R identify the left and right plots. Values and charts are public. "
            "Related records test a different behaviour and do not count as passes."),
         "",
-        tr("四輪計測の準備はv1.5.0の", "Wheel telemetry is preparatory work for v1.5.0 in ")
+        tr("四輪の力と滑りの計測はv1.5.0の", "Follow wheel telemetry for v1.5.0 in ")
         + f"{issue(7)} / {issue(8)}" + tr("で追跡します。", "."),
         "",
         tr("| 分野 | 項目数 | 条件確認済み | Issue |", "| Area | Checks | Criterion met | Issue |"),

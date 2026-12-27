@@ -16,6 +16,7 @@
 
 GitHub Releases の `RallyDynamics-vX.Y.Z.zip` をプロジェクトの `Plugins/` に展開し、C++プロジェクトを再ビルドします。車両とコースの入力データは別途用意します。 [GitHub Releases](https://github.com/Sunwood-ai-labs/RallyDynamics/releases)
 
+- [v1.5.0 · 四輪の力と滑り](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/releases/v1.5.0) — [制動と旋回で四輪の力を読み分ける](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/articles/v1.5.0-wheel-forces)
 - [v1.4.0 · 風向と後流の移動](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/releases/v1.4.0) — [横風で後流の中心がどこに移るかを測る](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/articles/v1.4.0-wind-and-wake)
 - [v1.3.0 · 制動熱とブレーキフェード](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/releases/v1.3.0) — [ブレーキの発熱と冷却を切り分ける](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/articles/v1.3.0-brake-heat)
 - [v1.2.0 · タイヤ内圧とグリップ](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/releases/v1.2.0) — [温度と空気圧の影響を分けて調べる](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/articles/v1.2.0-tyre-pressure)

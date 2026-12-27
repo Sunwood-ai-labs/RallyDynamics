@@ -46,3 +46,9 @@ Braking work uses the torque and angular displacement until lock. Assumptions in
 Horizontal wind is uniform. The wake model projects velocity onto the local tangent. No downstream wake contributes at a leader air-relative speed of 6 m/s or less along the track. Offset equals crosswind times the nonnegative gap divided by the along-track air speed. Aerodynamic forces update at 500 Hz and wakes at 100 Hz.
 
 [Measure where the wake moves in a crosswind](/guide/articles/v1.4.0-wind-and-wake)
+
+## Wheel forces and slip
+
+GetCar casts the last solved fx, fy, kap and alp to float alongside normal load. The speed reference is the larger of absolute forward speed and 2.5 m/s. Forces use each wheel’s projected forward and left directions.
+
+[Read individual tyre forces under braking and steering](/guide/articles/v1.5.0-wheel-forces)

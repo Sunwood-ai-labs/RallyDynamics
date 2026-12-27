@@ -58,6 +58,10 @@ All Unreal-facing symbols are declared in `Source/RallyDynamics/Public/RallySim.
 | `PressureGripScale` | `float` | Tyre friction multiplier. Equals 1 when disabled. |
 | `BrakeTempC` | `float` | Rotor temperature in °C. |
 | `BrakeTorqueScale` | `float` | Next-step brake torque multiplier, 0.5–1. Equals 1 when off. |
+| `LongitudinalForceN` | `float` | Tyre force in N along the wheel heading projected onto the road. Forward positive. |
+| `LateralForceN` | `float` | Contact-plane lateral tyre force in N. Left positive. |
+| `LongitudinalSlipRatio` | `float` | Tread speed minus forward speed, divided by the speed reference. Dimensionless. |
+| `LateralSlipRatio` | `float` | Negative leftward speed divided by the speed reference. Dimensionless. |
 | `Wear` | `float` | Tyre wear state |
 | `Compression` | `float` | Suspension compression (m) |
 | `Grip` / `SlipPower` | `float` | Effective surface grip and slip heat generation |

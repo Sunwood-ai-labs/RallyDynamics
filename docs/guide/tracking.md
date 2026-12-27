@@ -9,7 +9,7 @@ Search for an ID to find its criterion, target, results and gaps. The area issue
 
 Time ranges refer to an internal 29-second simulation from the v1.4.0 distribution ZIP. L and R identify the left and right plots. Values and charts are public. Related records test a different behaviour and do not count as passes.
 
-Wheel telemetry is preparatory work for v1.5.0 in [#7](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/7) / [#8](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/8).
+Follow wheel telemetry for v1.5.0 in [#7](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/7) / [#8](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/8).
 
 | Area | Checks | Criterion met | Issue |
 |---|---:|---:|---|

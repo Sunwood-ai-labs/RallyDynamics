@@ -58,6 +58,10 @@ Unreal Engine 向けの公開シンボルはすべて `Source/RallyDynamics/Publ
 | `PressureGripScale` | `float` | タイヤ摩擦係数の補正倍率。無効時は1。 |
 | `BrakeTempC` | `float` | 各ローターの温度（°C）。 |
 | `BrakeTorqueScale` | `float` | 次の制動計算に使うトルク倍率。0.5〜1、無効時は1。 |
+| `LongitudinalForceN` | `float` | 接地面のタイヤ縦力（N）。車輪の前方が正。 |
+| `LateralForceN` | `float` | 接地面のタイヤ横力（N）。車輪の左方が正。 |
+| `LongitudinalSlipRatio` | `float` | 周速と前進速度の差を速度基準で割った値。無次元。 |
+| `LateralSlipRatio` | `float` | 左向き速度の符号を反転し、速度基準で割った値。無次元。 |
 | `Wear` | `float` | タイヤ摩耗状態 |
 | `Compression` | `float` | サスペンション伸縮量（m） |
 | `Grip` / `SlipPower` | `float` | 実効路面グリップ・スリップ発熱仕事率 |
