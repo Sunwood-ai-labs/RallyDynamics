@@ -5,15 +5,15 @@
 
 Search for an ID to find its criterion, target, results and gaps. The area issues also track checks without a target version. A check mark applies only to the stated criterion. Unchecked entries may have working code.
 
-**Criterion met** 5 · **Partial** 3 · **Related test only** 2 · **Test planned** 1 · **Proposed** 95
+**Criterion met** 6 · **Partial** 3 · **Related test only** 2 · **Test planned** 0 · **Proposed** 95
 
-Time ranges are relative to each internal recording (29 s for v1.4.0, 36 s for v1.6.0, 51 s for v1.7.0). L and R identify the left and right plots. Values and charts are public. Related records test a different behaviour and do not count as passes.
+Time ranges are relative to each internal recording (29 s for v1.4.0, 36 s for v1.6.0, 51 s for v1.7.0, 28 s for v1.8.0). L and R identify the left and right plots. Values and charts are public. Related records test a different behaviour and do not count as passes.
 
 Follow wheel telemetry for v1.5.0 in [#7](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/7) / [#8](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/8).
 
 | Area | Checks | Criterion met | Issue |
 |---|---:|---:|---|
-| [Wheel telemetry and friction](#group-1) | 12 | 5 | [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) |
+| [Wheel telemetry and friction](#group-1) | 12 | 6 | [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) |
 | [Contact patch and tyre structure](#group-2) | 9 | 0 | [#17](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/17) |
 | [Tyre heat, wear and damage](#group-3) | 14 | 0 | [#18](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/18) |
 | [Water and surface evolution](#group-4) | 16 | 0 | [#19](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/19) |
@@ -56,9 +56,15 @@ v1.6.0 [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10) · [Sou
 
 ### P07 Longitudinal and lateral relaxation lengths {#p07}
 
-**Test planned** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [Test table](/guide/physics-checks#group-1) · [v1.8.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/8) · Implementation [#13](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/13) · Validation [#14](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/14)
+**Criterion met** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [Test table](/guide/physics-checks#group-1)
 
 **Criterion** Measure both response distances on the same tire and verify that doubling speed changes the distance to 63% of steady lateral force by at most 5%.
+
+**Record** At 10 and 20 m/s the lateral response reached 63% at 0.596599 and 0.596655 m. The 0.0095% difference met the 5% limit. Longitudinal distances were 0.348126 and 0.348465 m.
+
+v1.8.0 [#14](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/14) · [Source](https://github.com/Sunwood-ai-labs/RallyDynamics/blob/v1.8.0/tests/relaxation.cpp) · [CI charts](https://github.com/Sunwood-ai-labs/RallyDynamics/actions/runs/52061124715) · Video v1.8.0 0–28 s
+
+[v1.8.0](https://github.com/Sunwood-ai-labs/RallyDynamics/releases/tag/v1.8.0) · ZIP SHA-256 `0724b15ba83bb7fee7a7daaf5b4901d1e10dedd18f6657bdd14fd956a46640bc`
 
 ### P08 Combined braking and steering slip {#p08}
 

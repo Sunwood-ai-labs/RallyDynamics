@@ -54,16 +54,7 @@
     "F122",
     "F123"
   ],
-  "planned": {
-    "v1.8.0": {
-      "milestone": 8,
-      "implementation": 13,
-      "validation": 14,
-      "ids": [
-        "P07"
-      ]
-    }
-  },
+  "planned": {},
   "evidence": {
     "F26": {
       "state": "verified",
@@ -199,6 +190,21 @@
       "criterion_sha256": "0d2446214d7fff6233c2922997ea75820037ff2f9532bc7d0cf19568f4915083",
       "simulation_tag": "v1.7.0",
       "simulation_run": 52056717138
+    },
+    "P07": {
+      "state": "verified",
+      "result_ci": 52061124715,
+      "result_tag": "v1.8.0",
+      "zip_sha256": "0724b15ba83bb7fee7a7daaf5b4901d1e10dedd18f6657bdd14fd956a46640bc",
+      "since": "v1.8.0",
+      "tests": 14,
+      "source": "tests/relaxation.cpp",
+      "span": "0–28 s",
+      "ja": "10・20 m/sで横力の63%到達距離は0.596599・0.596655 m。差0.0095%で基準5%以内。縦力は0.348126・0.348465 m。",
+      "en": "At 10 and 20 m/s the lateral response reached 63% at 0.596599 and 0.596655 m. The 0.0095% difference met the 5% limit. Longitudinal distances were 0.348126 and 0.348465 m.",
+      "criterion_sha256": "f28916372b9132a7c4344740bed88d124af74e6655a5df7ae194fcf663e5e13f",
+      "simulation_tag": "v1.8.0",
+      "simulation_run": 52061124715
     }
   }
 }

@@ -40,10 +40,10 @@ class TestTracking(unittest.TestCase):
     def test_duplicate_milestone_assignment(self):
         # The fixture must still check for duplicates after all scheduled IDs ship.
         self.cfg["planned"] = {
-            "v9.0.0": dict(milestone=11, implementation=99, validation=100, ids=["P07"]),
-            "v9.1.0": dict(milestone=12, implementation=101, validation=102, ids=["P07"]),
+            "v9.0.0": dict(milestone=11, implementation=99, validation=100, ids=["P02"]),
+            "v9.1.0": dict(milestone=12, implementation=101, validation=102, ids=["P02"]),
         }
-        with self.assertRaisesRegex(ValueError, "Duplicate plan P07"):
+        with self.assertRaisesRegex(ValueError, "Duplicate plan P02"):
             self.build()
 
     def test_cannot_promote_a_partial_result(self):
