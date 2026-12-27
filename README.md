@@ -16,6 +16,9 @@
 
 Extract the source ZIP named `RallyDynamics-vX.Y.Z.zip` from GitHub Releases into `Plugins/` and rebuild the C++ project. Supply your own vehicle and track inputs. [GitHub Releases](https://github.com/Sunwood-ai-labs/RallyDynamics/releases)
 
+In v1.9.0, open `GetCar → Wheels[0]` in Blueprint. Compare `Slip` with `ForceUtilization` as the tyre slides.
+
+- [v1.9.0 · Wheel grip limits](https://sunwood-ai-labs.github.io/RallyDynamics/guide/releases/v1.9.0) — [Measure how tyre force recovers after sliding](https://sunwood-ai-labs.github.io/RallyDynamics/guide/articles/v1.9.0-wheel-grip-limits)
 - [v1.8.0 · Tyre response by distance](https://sunwood-ai-labs.github.io/RallyDynamics/guide/releases/v1.8.0) — [Measure the distance that tyre force takes to build at two speeds](https://sunwood-ai-labs.github.io/RallyDynamics/guide/articles/v1.8.0-tyre-response-distance)
 - [v1.7.0 · Stopping and reversing on slopes](https://sunwood-ai-labs.github.io/RallyDynamics/guide/releases/v1.7.0) — [Measuring slip at rest and movement after brake release](https://sunwood-ai-labs.github.io/RallyDynamics/guide/articles/v1.7.0-braking-to-rest)
 - [v1.6.0 · Cornering and braking tests](https://sunwood-ai-labs.github.io/RallyDynamics/guide/releases/v1.6.0) — [Measure lateral force under braking](https://sunwood-ai-labs.github.io/RallyDynamics/guide/articles/v1.6.0-combined-grip)

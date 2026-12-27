@@ -71,6 +71,46 @@ def transient_tables(text):
     return rows + [""]
 
 
+def grip_table(text):
+    lines = [line for line in text.splitlines() if line.lstrip().startswith("P05")]
+    if len(lines) != 129 or lines[-1] != "P05 128/128 sweeps passed":
+        raise ValueError("Expected 128 P05 sweeps and a successful total")
+    pattern = re.compile(
+        r"P05 (FL|FR|RL|RR) (20|90)C lag=([01]) dir=(-1|0|1)/(-1|0|1) "
+        + ("peak_N={} limit_N={} return_N={} zero_N={} reapply_N={} cap_ratio={}").replace("{}", VALUE))
+    sweeps = {}
+    for line in lines[:-1]:
+        match = pattern.fullmatch(line)
+        if not match:
+            raise ValueError("Malformed P05 measurement")
+        key = match.groups()[:5]
+        if key in sweeps or key[-2:] == ("0", "0"):
+            raise ValueError("Duplicate or invalid P05 sweep")
+        force = tuple(map(float, match.groups()[5:]))
+        peak, limit, back, zero, again, ratio = force
+        if not (all(map(math.isfinite, force)) and peak > 0 and .83 < limit / peak < .85
+                and abs(back / peak - 1) < .001 and abs(again / peak - 1) < .001
+                and 0 <= zero < min(.1, limit) and 0 < ratio <= 1.000000001):
+            raise ValueError("Inconsistent P05 forces")
+        sweeps[key] = force
+    # The 128 unique keys exhaust the 4 × 2 × 2 × 8 valid combinations.
+    columns = [list(zip(*(v for k, v in sweeps.items() if k[1] == temp))) for temp in ("20", "90")]
+    scale = max(min(col[i]) for col in columns for i in (0, 1, 2, 4))
+
+    def bar(value):
+        n = round(12 * value / scale)
+        return f"{value:.2f} `{'█' * n}{'░' * (12 - n)}`"
+
+    rows = ["**P05 · Grip recovery / 滑りと回復** · 4 kN per wheel / 各輪 4 kN", "",
+            "64 sweeps per temperature / 各温度64条件（4輪 × 8方向 × 緩和の有無）", "",
+            "| Force / 合力 | 20 °C (N) | 90 °C (N) |", "|---|---:|---:|"]
+    for i, label in [(0, "Peak / ピーク"), (1, "Post-limit / 限界後"),
+                     (2, "Return / 戻し"), (4, "Reapply / 再負荷")]:
+        rows.append(f"| {label} | " + " | ".join(bar(min(col[i])) for col in columns) + " |")
+    rows.append("| Zero slip / 滑り解消後 | " + " | ".join(f"{max(col[3]):.5f}" for col in columns) + " |")
+    return rows + ["", "Minimum forces, maximum residual / 合力は最小値、滑り解消後の残留力は最大値。", ""]
+
+
 def report(text, commit):
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise ValueError("Expected a full Git commit")
@@ -107,6 +147,7 @@ def report(text, commit):
         out.append("")
     out += transient_tables(text)
     out += circle_table(text)
+    out += grip_table(text)
     out += ["**Four wheels / 四輪の接地力** · 15 m/s · 0.240 s", "",
             f"- Forward force / 直進・制動の縦力　{wheel[0]:+.2f} N / {wheel[3]:+.2f} N",
             f"- Lateral force / 左旋回・右旋回の横力　{wheel[4]:+.2f} N / {wheel[5]:+.2f} N",

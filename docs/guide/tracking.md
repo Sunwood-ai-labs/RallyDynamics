@@ -5,7 +5,7 @@
 
 Search for an ID to find its criterion, target, results and gaps. The area issues also track checks without a target version. A check mark applies only to the stated criterion. Unchecked entries may have working code.
 
-**Criterion met** 6 · **Partial** 3 · **Related test only** 2 · **Test planned** 0 · **Proposed** 95
+**Criterion met** 6 · **Partial** 3 · **Related test only** 2 · **Test planned** 1 · **Proposed** 94
 
 Time ranges are relative to each internal recording (29 s for v1.4.0, 36 s for v1.6.0, 51 s for v1.7.0, 28 s for v1.8.0). L and R identify the left and right plots. Values and charts are public. Related records test a different behaviour and do not count as passes.
 
@@ -38,7 +38,7 @@ v1.6.0 [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10) · [Sou
 
 ### P05 Slip onset and grip recovery {#p05}
 
-**Proposed** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [Test table](/guide/physics-checks#group-1) · Target unassigned
+**Test planned** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [Test table](/guide/physics-checks#group-1) · [v1.9.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/10) · Implementation [#24](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/24) · Validation [#25](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/25)
 
 **Criterion** Sweep slip ratio up and down and verify that each wheel reports peak force, post-peak decline and recovery after slip ends.
 

@@ -16,6 +16,9 @@
 
 GitHub Releases の `RallyDynamics-vX.Y.Z.zip` をプロジェクトの `Plugins/` に展開し、C++プロジェクトを再ビルドします。車両とコースの入力データは別途用意します。 [GitHub Releases](https://github.com/Sunwood-ai-labs/RallyDynamics/releases)
 
+v1.9.0ではBlueprintで `GetCar → Wheels[0]` を開くと、滑りの大きさ `Slip` と、力が上限にどれだけ近いかを示す `ForceUtilization` を見比べられます。
+
+- [v1.9.0 · 四輪の摩擦限界](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/releases/v1.9.0) — [タイヤが滑り始めてから力が戻るまでを測る](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/articles/v1.9.0-wheel-grip-limits)
 - [v1.8.0 · タイヤの力が立ち上がる距離](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/releases/v1.8.0) — [速度を倍にして、同じ距離でタイヤの力が立ち上がるかを測る](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/articles/v1.8.0-tyre-response-distance)
 - [v1.7.0 · 坂道での停止保持と後退](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/releases/v1.7.0) — [停止中の滑りとブレーキ解除後の動きを分けて測る](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/articles/v1.7.0-braking-to-rest)
 - [v1.6.0 · 旋回と制動の回帰試験](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/releases/v1.6.0) — [旋回中の制動でタイヤの横力を測る](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/articles/v1.6.0-combined-grip)

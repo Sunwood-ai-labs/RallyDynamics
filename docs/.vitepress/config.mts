@@ -51,6 +51,8 @@ export default defineConfig({
           {
             text: 'Releases & Articles',
             items: [
+              { text: 'v1.9.0 Wheel grip limits', link: '/guide/releases/v1.9.0' },
+              { text: 'Measure how tyre force recovers after sliding', link: '/guide/articles/v1.9.0-wheel-grip-limits' },
               { text: 'v1.8.0 Tyre response by distance', link: '/guide/releases/v1.8.0' },
               { text: 'Measure the distance that tyre force takes to build at two speeds', link: '/guide/articles/v1.8.0-tyre-response-distance' },
               { text: 'v1.7.0 Stopping and reversing on slopes', link: '/guide/releases/v1.7.0' },
@@ -109,6 +111,8 @@ export default defineConfig({
           {
             text: 'リリース・解説記事',
             items: [
+              { text: 'v1.9.0 四輪の摩擦限界', link: '/ja/guide/releases/v1.9.0' },
+              { text: 'タイヤが滑り始めてから力が戻るまでを測る', link: '/ja/guide/articles/v1.9.0-wheel-grip-limits' },
               { text: 'v1.8.0 タイヤの力が立ち上がる距離', link: '/ja/guide/releases/v1.8.0' },
               { text: '速度を倍にして、同じ距離でタイヤの力が立ち上がるかを測る', link: '/ja/guide/articles/v1.8.0-tyre-response-distance' },
               { text: 'v1.7.0 坂道での停止保持と後退', link: '/ja/guide/releases/v1.7.0' },

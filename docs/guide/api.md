@@ -66,6 +66,10 @@ All Unreal-facing symbols are declared in `Source/RallyDynamics/Public/RallySim.
 | `LateralForceN` | `float` | Contact-plane lateral tyre force in N. Left positive. |
 | `LongitudinalSlipRatio` | `float` | Tread speed minus forward speed, divided by the speed reference. Dimensionless. |
 | `LateralSlipRatio` | `float` | Negative leftward speed divided by the speed reference. Dimensionless. |
+| `FrictionCoefficient` | `float` | Effective friction coefficient at the contact. |
+| `ForceLimitN` | `float` | Coefficient times wheel load, in N. |
+| `CombinedForceN` | `float` | Magnitude of the longitudinal and lateral forces, in N. |
+| `ForceUtilization` | `float` | Force magnitude divided by the limit. Zero for a zero limit. Values above one remain visible. |
 | `Wear` | `float` | Tyre wear state |
 | `Compression` | `float` | Suspension compression (m) |
 | `Grip` / `SlipPower` | `float` | Effective surface grip and slip heat generation |

@@ -54,7 +54,16 @@
     "F122",
     "F123"
   ],
-  "planned": {},
+  "planned": {
+    "v1.9.0": {
+      "ids": [
+        "P05"
+      ],
+      "implementation": 24,
+      "validation": 25,
+      "milestone": 10
+    }
+  },
   "evidence": {
     "F26": {
       "state": "verified",

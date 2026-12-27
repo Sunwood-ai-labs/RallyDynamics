@@ -21,6 +21,25 @@ for kind, start, end in [("steer", 0.596598755, 0.596655437), ("brake", 0.348125
 for grade, delta in [("+0", 497.981), ("+5", 527.406), ("-5", 452.528)]:
     LOG += (f"PASS {grade}% reverse min=-1e-11 hold=2.46e-11 drift=3.7e-12 wheel=0 kap=1.03e-9 "
             f"flips(v/k/w)=0/0/0 end=-4.758\n  lock=564 stop=606 deltaFx_below_0.1mps_N={delta} rebound_N=1.8\n")
+
+
+def grip_log(cold=4600):
+    lines = []
+    for temp, peak in [(20, cold), (90, 5600)]:
+        for wheel in ("FL", "FR", "RL", "RR"):
+            for lag in (0, 1):
+                for x in (-1, 0, 1):
+                    for y in (-1, 0, 1):
+                        if x or y:
+                            lines.append(
+                                f"P05 {wheel} {temp}C lag={lag} dir={x}/{y} peak_N={peak} "
+                                f"limit_N={peak * .84:g} return_N={peak} zero_N={lag * .0123:g} "
+                                f"reapply_N={peak} cap_ratio=1")
+    return "\n".join(lines + ["P05 128/128 sweeps passed", ""])
+
+
+OTHER = LOG
+LOG += grip_log()
 COMMIT = "c" * 40
 
 
@@ -67,6 +86,31 @@ class Measurements(unittest.TestCase):
                               ("452.528", "-4.2"), ("5.01e-06", "2400")):
             with self.subTest(change=before), self.assertRaises(ValueError):
                 report(LOG.replace(before, after), COMMIT)
+
+    def test_grip_sweeps(self):
+        result = report(OTHER + grip_log(4500), COMMIT)
+        self.assertIn("P05", result)
+        for value in ("4500.00", "3780.00", "5600.00", "4704.00", "0.01230"):
+            self.assertIn(value, result)
+        self.assertIn("Return / 戻し", result)
+        self.assertIn("Reapply / 再負荷", result)
+
+    def test_bad_grip_coverage_and_values(self):
+        data = grip_log()
+        bad = [("", ""), ("RR 90C", "RL 90C"), ("20C", "21C"), ("FL", "XX"),
+               ("lag=0", "lag=2"), ("dir=-1/-1", "dir=0/0"), ("128/128", "127/128"),
+               ("peak_N=4600", "peak_N=nan"), ("peak_N=4600", "peak_N=1e999"),
+               ("limit_N=3864", "limit_N=4600"), ("limit_N=3864", "limit_N=-1"),
+               ("return_N=4600", "return_N=4000"), ("zero_N=0", "zero_N=-1"),
+               ("zero_N=0", "zero_N=0.1"), ("reapply_N=4600", "reapply_N=0"),
+               ("cap_ratio=1", "cap_ratio=1.1"), ("cap_ratio=1", "cap_ratio=1 extra")]
+        for old, new in bad:
+            with self.subTest(old=old, new=new), self.assertRaises(ValueError):
+                report(OTHER + (data.replace(old, new, 1) if old else ""), COMMIT)
+        for broken in (data.partition("\n")[2], data + data, data.split("P05 128")[0],
+                       data + "P05 unexpected\n", data.splitlines(True)[0] + data):
+            with self.assertRaises(ValueError):
+                report(OTHER + broken, COMMIT)
 
     def test_unknown_revision(self):
         with self.assertRaises(ValueError):

@@ -70,3 +70,9 @@ Below 0.5 m/s under braking the solver progressively discounts pitch and roll in
 Each wheel retains its previous longitudinal and lateral forces in wheel coordinates. For contact travel Δs and relaxation length L, each component closes the fraction `1 − exp(−Δs/L)` of its gap to the steady target. Distance is positive in both directions. The resultant is capped at the current friction budget. Intermediate torque evaluations do not advance the saved state. Losing contact, reaching an absolute body speed of 0.5 m/s or less along the forward axis, re-placement, changing settings or disabling relaxation clears history. A new `Start` restores the disabled default.
 
 [Measure the distance that tyre force takes to build at two speeds](/guide/articles/v1.8.0-tyre-response-distance)
+
+## Wheel grip limits
+
+`GetCar` derives the magnitude from the final force sample after tyre relaxation and static hold. The limit is the coefficient times wheel load. All four values default to zero for absent contact, nonpositive load or invalid input. A zero limit gives a zero fraction. The fraction remains unclamped so an overrun is visible.
+
+[Measure how tyre force recovers after sliding](/guide/articles/v1.9.0-wheel-grip-limits)

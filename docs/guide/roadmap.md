@@ -20,6 +20,7 @@ Starting with v1.5.0, run the previous release and the candidate under the same 
 - **v1.6.0** Compare left and right circles, then plot combined tyre force against the friction limit at five slip levels.
 - **v1.7.0** Check velocity and force signs as the vehicle stops and reverses on level ground and on both slopes.
 - **v1.8.0** Compare the distance to 63% of steady lateral force at 10 and 20 m/s.
+- **v1.9.0** Compare peak force, sliding force and recovery for all four wheels.
 
 Use the [validation issue template](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/new?template=validation.md) to record the implementation issue, inputs, CI run, measurements and video time ranges. Keep the recordings internal. Publish the plugin reproduction steps and results on GitHub. [Tracker #15](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/15) indexes a later recording made with the v1.4.0 ZIP covering the four features introduced in v1.1.0 through v1.4.0.
 
@@ -37,6 +38,7 @@ Use the [validation issue template](https://github.com/Sunwood-ai-labs/RallyDyna
 | [v1.6.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/6) | Combined-slip checks | [#9](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/9) | [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10) | Mirror a 50 m circle within 1% and test the combined force limit at five brake inputs. |
 | [v1.7.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/7) | Stops and reversing | [#11](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/11) | [#12](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/12) | Hold, brake and reverse on 0% and ±5% grades without divergence or unintended oscillation. |
 | [v1.8.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/8) | Transient tyre response | [#13](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/13) | [#14](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/14) | Double speed. Distance to 63% of steady lateral force should agree within 5%. |
+| [v1.9.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/10) | Wheel grip limits | [#24](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/24) | [#25](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/25) | All 128 sweeps must lose 15–17% beyond peak, then recover within 0.1% of peak. |
 
 ## How a release closes
 

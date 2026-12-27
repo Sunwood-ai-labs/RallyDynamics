@@ -20,6 +20,7 @@ v1.5.0以降は変更ごとに、同じ条件で走らせた前版と候補版�
 - **v1.6.0**　左右の定常円と5段階の複合滑りで、縦力・横力の合力と摩擦上限を比べます。
 - **v1.7.0**　平坦路・上り・下りで停止から後退に切り替え、速度と力の符号を確認します。
 - **v1.8.0**　10 m/sと20 m/sで横力が定常値の63%に達する距離を比べます。
+- **v1.9.0**　四輪の合力をピーク時、滑走中、滑りを解消して再負荷した後で比べます。
 
 [検証Issueのひな形](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/new?template=validation.md) に実装先、比較条件、CI、測定値と動画の該当秒数を残します。動画は検証用に保管し、GitHubにはプラグインの再現手順と結果を載せます。v1.1.0〜v1.4.0の機能はv1.4.0の配布ZIPから再計測し、[管理Issue #15](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/15) に動画の対応箇所を記録しました。
 
@@ -37,6 +38,7 @@ v1.5.0以降は変更ごとに、同じ条件で走らせた前版と候補版�
 | [v1.6.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/6) | 複合スリップの基準試験 | [#9](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/9) | [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10) | 半径50 mの左右旋回差1%以内。制動5段階で合力上限を守る。 |
 | [v1.7.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/7) | 停止と後退のつながり | [#11](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/11) | [#12](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/12) | 平坦・上り下り5%で停止保持と後退を試し、発散や意図しない反転がない。 |
 | [v1.8.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/8) | 過渡的なタイヤ応答 | [#13](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/13) | [#14](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/14) | 車速を倍にして横力が定常値の63%に達する距離の差が5%以内。 |
+| [v1.9.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/10) | 四輪の摩擦限界 | [#24](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/24) | [#25](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/25) | 128条件すべてで限界後に15〜17%低下し、再負荷時の力がピークの0.1%以内に戻る。 |
 
 ## 一つの版を閉じるまで
 

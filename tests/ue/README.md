@@ -12,3 +12,9 @@ The two slip ratios are dimensionless. Contact force is in N, forward and left p
 ## Check distance-based tyre response in v1.8.0
 
 With the same flat two-car fixture, include `RelaxationProbe.inl` after `RallySim.h` in the test module. Call `CheckTyreRelaxation(AbsoluteFixtureDirectory)` after engine initialization. Treat a false return as a failed test. The probe checks the Blueprint flags, per-car settings, invalid input, different lateral forces with the option on, disabling it and the default after a new start. The distance measurements use the separate constrained C++17 test in `tests/relaxation.cpp`. The UE probe does not impose a fixed wheel load.
+
+## Check wheel force limits in v1.9.0
+
+Include `GripProbe.inl` after `RallySim.h` in the Windows test module. Call `CheckWheelGrip(AbsoluteFixtureDirectory)` after engine initialization and fail if it returns false. The fixture above supplies the synthetic road and two cars. The probe checks all four read-only properties, compares each value with the physics state with relaxation off and on, then exercises unloaded, invalid and over-limit readouts without advancing those injected states.
+
+Run the wheel logger with v1.8.0 and v1.9.0 against the same fixture and compare the existing columns byte for byte. The separate constrained force sweep in `tests/grip.cpp` supplies the peak and recovery figures. The UE probe allows wheel loads to vary.

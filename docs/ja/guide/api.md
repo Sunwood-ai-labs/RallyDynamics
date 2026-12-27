@@ -66,6 +66,10 @@ Unreal Engine 向けの公開シンボルはすべて `Source/RallyDynamics/Publ
 | `LateralForceN` | `float` | 接地面のタイヤ横力（N）。車輪の左方が正。 |
 | `LongitudinalSlipRatio` | `float` | 周速と前進速度の差を速度基準で割った値。無次元。 |
 | `LateralSlipRatio` | `float` | 左向き速度の符号を反転し、速度基準で割った値。無次元。 |
+| `FrictionCoefficient` | `float` | 接地中の実効摩擦係数。 |
+| `ForceLimitN` | `float` | 摩擦係数と荷重の積（N）。 |
+| `CombinedForceN` | `float` | 前後力と横力の合力の大きさ（N）。 |
+| `ForceUtilization` | `float` | 合力を上限で割った比。上限ゼロでは0。1を超えた値もそのまま返します。 |
 | `Wear` | `float` | タイヤ摩耗状態 |
 | `Compression` | `float` | サスペンション伸縮量（m） |
 | `Grip` / `SlipPower` | `float` | 実効路面グリップ・スリップ発熱仕事率 |

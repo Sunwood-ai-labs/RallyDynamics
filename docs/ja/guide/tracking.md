@@ -5,7 +5,7 @@
 
 IDで検索すると、合格条件、試験予定の版、記録と未確認点を確認できます。対象版が決まっていない項目も分野別のIssueで追跡します。チェックはこの条件に限った判定です。未確認の項目にもすでに実装された機能があります。
 
-**条件確認済み** 6 · **一部確認** 3 · **関連記録のみ** 2 · **試験予定** 0 · **候補** 95
+**条件確認済み** 6 · **一部確認** 3 · **関連記録のみ** 2 · **試験予定** 1 · **候補** 94
 
 動画時刻は各記録に記した版の映像に対応します。v1.4.0は29秒、v1.6.0は36秒、v1.7.0は51秒、v1.8.0は28秒です。Lは左図、Rは右図です。動画は内部保管で、数値とグラフは公開しています。「関連記録のみ」は条件そのものを試していません。
 
@@ -38,7 +38,7 @@ v1.6.0 [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10) · [試
 
 ### P05 滑り始めとグリップ回復 {#p05}
 
-**候補** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [元の試験表](/ja/guide/physics-checks#group-1) · 対象版未定
+**試験予定** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [元の試験表](/ja/guide/physics-checks#group-1) · [v1.9.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/10) · 実装 [#24](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/24) · 検証 [#25](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/25)
 
 **合格条件**　滑り率を上げてから戻し、各輪で最大力、限界後の低下、滑り解消後の回復を測定できるか確認する。
 

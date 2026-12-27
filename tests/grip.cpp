@@ -82,6 +82,9 @@ bool sweep(Logs& logs,const Track&t,int i,int C,bool lag,int sx,int sy){
  ok&=std::abs(peakS-1)<.001&&highest>0&&end/highest>.83&&end/highest<.85;
  ok&=std::abs(back/highest-1)<.001&&zero<.1&&std::abs(recheck/highest-1)<.001;
  if(logs.summary.is_open())logs.summary<<labels[i]<<','<<C<<','<<lag<<','<<sx<<','<<sy<<','<<peakS<<','<<highest<<','<<end<<','<<100*(1-end/highest)<<','<<back<<','<<zero<<','<<recheck<<','<<maxUse<<','<<ok<<'\n';
+ std::printf("P05 %s %dC lag=%d dir=%d/%d peak_N=%.17g limit_N=%.17g return_N=%.17g "
+             "zero_N=%.17g reapply_N=%.17g cap_ratio=%.17g\n",
+             labels[i],C,int(lag),sx,sy,highest,end,back,zero,recheck,maxUse);
  if(!ok)std::fprintf(stderr,"FAIL %s %d C lag=%d x=%d y=%d S=%g peak=%g end=%g back=%g zero=%g recheck=%g\n",labels[i],C,int(lag),sx,sy,peakS,highest,end,back,zero,recheck);
  return ok;
 }
