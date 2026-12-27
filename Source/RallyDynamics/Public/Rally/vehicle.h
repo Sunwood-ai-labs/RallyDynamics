@@ -77,7 +77,17 @@ struct Car{
   if(df>0&&df<1){double b=clampd(((wh[0].om+wh[1].om)-(wh[2].om+wh[3].om))*30,-500,500);Ta[0]-=b;Ta[1]-=b;Ta[2]+=b;Ta[3]+=b;}
   // --- タイヤ
   const double Fb=brk*sp.brakeG*g*sp.mass;
-  for(int i=0;i<4;i++){Wheel&a=wh[i];bool f=i<2;double r=f?sp.rF:sp.rR,fz=a.fz;V3 n=a.nrm,fw=q.rot({std::cos(a.steer),std::sin(a.steer),0});fw=(fw-n*fw.dot(n)).unit();V3 sd=n.cross(fw);double ux=vc[i].dot(fw),uy=vc[i].dot(sd),vr=std::max(std::fabs(ux),2.5);
+  // A braked wheel follows the road as the suspension unloads. Fade out
+  // body pitch/roll at walking speed, retaining yaw about the road normal.
+  // Fade static support with pedal release, before the residual
+  // brake torque runs out and a driven wheel starts rolling.
+  const double release=in.brake>0?1.:smooth01((brk-.5)/.5);
+  const double settle=smooth01((.5-av)/.3)*smooth01(brk/.1)*release;
+  double hold[4]={};V3 holdForce,holdMoment,rollingForce,rollingMoment;
+  const bool stopping=dt>0&&brk>0&&av<.1&&release>0;
+  for(int i=0;i<4;i++){Wheel&a=wh[i];bool f=i<2;double r=f?sp.rF:sp.rR,fz=a.fz;V3 n=a.nrm,fw=q.rot({std::cos(a.steer),std::sin(a.steer),0});fw=(fw-n*fw.dot(n)).unit();V3 sd=n.cross(fw);double ux=vc[i].dot(fw);
+   if(settle>0)ux=lerpd(ux,(v+n.cross(cp[i]-p)*w.dot(n)).dot(fw),settle);
+   const double uy=vc[i].dot(sd),vr=std::max(std::fabs(ux),2.5);
    a.thermal=ty.thermal(a.ts,a.tc)*ty.worn(a.wear);double ce=clampd(1-2.2*std::pow(a.camber+.035,2)*10,.80,1),mu=sp.mu*(f?sp.muF:sp.muR)*ty.load(fz)*a.grip*gripScale*a.thermal*ce;
    if(pressure[i].enabled) mu*=pressure[i].gripScale(a.tc);
    a.mu=mu;const double kp=ty.kPeak,ap=ty.aPeak;
@@ -89,8 +99,16 @@ struct Car{
    else {double dw=dt*Tb/(I+dt*r*dF);if(std::fabs(a.om)<=dw)a.om=0;else a.om-=dw*sgn(a.om);}
    tyre(a.om,fx,fy,S);if(std::fabs(ux)<1.2)fy*=lerpd(.65,1,std::fabs(ux)/1.2);
    a.kap=(a.om*r-ux)/vr;a.alp=-uy/vr;a.use=S;a.fx=fx;a.fy=fy;a.slipP=fz>0?std::fabs(fx*(a.om*r-ux)-fy*uy):0;
-   double qd=ty.Gsc*(a.ts-a.tc),rt=a.shade?ty.roadShade:ty.roadSun;a.ts+=dt*(a.slipP-qd-(ty.h0+ty.hv*av*(1-wk.cool))*(a.ts-ty.air)-ty.road*fz/4000*(a.ts-rt)-a.wetness*220*(a.ts-ty.air)*(fz>0))/ty.Cs;a.tc+=dt*(qd+.0075*fz*av-9*(a.tc-ty.air))/ty.Cc;a.ts=clampd(a.ts,10,260);a.wear=std::min(1.,a.wear+dt*a.slipP*ty.wearRate/ty.life*(1+clampd((a.ts-ty.highT)/40,0,2)));
    a.spin+=a.om*dt;if(std::fabs(a.spin)>6283.185307)a.spin-=6283.185307*sgn(a.spin);
+   if(stopping&&a.hit&&a.om==0&&std::fabs(ux)<.1){
+    const double brake=Tb*(brakeThermalsEnabled?rotors[i].torqueScale():1.);
+    const double grip=std::sqrt(std::max(0.,mu*mu*fz*fz-fy*fy));
+    hold[i]=std::min(grip,std::max(0.,brake-std::abs(Ta[i]))/r);
+    if(hold[i]>0){
+     holdForce+=fw*hold[i];holdMoment+=(cp[i]-p).cross(fw*hold[i]);
+     rollingForce+=fw*fx;rollingMoment+=(cp[i]-p).cross(fw*fx);
+    }
+   }
    V3 X=fw*fx+sd*fy;F+=X;M+=(cp[i]-p).cross(X);}
   // --- 空力。車高は前後の車軸の下の床で測る
   {double xF=sp.wb/2-sp.cgx,xR=-sp.wb/2-sp.cgx;V3 cF=p+q.rot({xF,0,-sp.cgz}),cR=p+q.rot({xR,0,-sp.cgz});hF=sp.ride+(cF-(wh[0].cp+wh[1].cp)*.5).dot(U);hR=sp.ride+(cR-(wh[2].cp+wh[3].cp)*.5).dot(U);
@@ -100,6 +118,33 @@ struct Car{
    if(V2>.01){V3 D=airVelocity.unit()*-dragN;F+=D;M+=q.rot({-.05,0,sp.hcp-sp.cgz}).cross(D);V3 S=LF*(-qs*1.1*std::sqrt(sb)*sgn(vy));F+=S;V3 a=U*-dfF,b=U*-dfR;F+=a+b;M+=q.rot({xF,0,0}).cross(a)+q.rot({xR,0,0}).cross(b);}}
   // --- 車体の角が路面へ入ったとき
   for(int i=0;i<8;i++){double x=(i&1?sp.front:-sp.rear)-sp.cgx,y=(i&2?1:-1)*sp.half*.92,z=(i&4?sp.top:std::min(.14,sp.ride*.75))-sp.cgz;V3 c=q.rot({x,y,z}),P0=p+c;Loc l=t.locate(P0.x,P0.y,loc.s+(i&1?1.8:-1.8));double e=t.height(l.s,l.lat)-P0.z;if(e>0){V3 vp=v+w.cross(c);double fn=clampd(sp.mass*(260*e-7*vp.z),0,sp.mass*90);V3 X(0,0,fn),h(vp.x,vp.y,0);double hl=h.len();if(hl>.05)X-=h*(1/hl)*fn*.35;F+=X;M+=c.cross(X);}}
+  // Wheel lock can precede rest. Keep the tyre's rolling deceleration
+  // and blend in the static reaction to gravity and suspension. Limit
+  // the impulse to the remaining road speed so braking cannot reverse it.
+  if(stopping&&holdForce.len()>1e-9){
+   const V3 axis=holdForce.unit();
+   auto along=[&](V3 force){
+    const V3 vertical=U*force.dot(U);
+    return ((force-vertical)*(1/sp.mass)+vertical*(1/(sp.mass-4*sp.mus))).dot(axis);
+   };
+   const double speed=v.dot(axis),stop=-speed/dt;
+   const double rolling=along(rollingForce);
+   const double decel=std::fabs(speed)<1e-5?stop:clampd(rolling,std::min(0.,stop),std::max(0.,stop));
+   const double demand=(g*axis.z+decel-along(F-rollingForce))/along(holdForce);
+   if(std::fabs(demand)<=1){
+    const double blend=smooth01((.1-std::fabs(speed))/.08)*release;
+    F+=(holdForce*demand-rollingForce)*blend;
+    M+=(holdMoment*demand-rollingMoment)*blend;
+    for(int i=0;i<4;i++)if(hold[i]>0){
+     Wheel& a=wh[i];a.fx=lerpd(a.fx,hold[i]*demand,blend);
+     a.slipP=2.5*std::fabs(a.fx*a.kap+a.fy*a.alp);
+    }
+   }
+  }
+  for(auto& a:wh){
+   const double fz=a.fz;
+   double qd=ty.Gsc*(a.ts-a.tc),rt=a.shade?ty.roadShade:ty.roadSun;a.ts+=dt*(a.slipP-qd-(ty.h0+ty.hv*av*(1-wk.cool))*(a.ts-ty.air)-ty.road*fz/4000*(a.ts-rt)-a.wetness*220*(a.ts-ty.air)*(fz>0))/ty.Cs;a.tc+=dt*(qd+.0075*fz*av-9*(a.tc-ty.air))/ty.Cc;a.ts=clampd(a.ts,10,260);a.wear=std::min(1.,a.wear+dt*a.slipP*ty.wearRate/ty.life*(1+clampd((a.ts-ty.highT)/40,0,2)));
+  }
   double trk=.5*(sp.trF+sp.trR),Iz=sp.Iz,Iy=sp.Iz*.93,Ix=sp.mass*(trk*trk*.15+sp.cgz*sp.cgz*.2);V3 Mb=q.inv(M),wb=q.inv(w),Lw(Ix*wb.x,Iy*wb.y,Iz*wb.z),gy0=wb.cross(Lw);wb+=V3((Mb.x-gy0.x)/Ix,(Mb.y-gy0.y)/Iy,(Mb.z-gy0.z)/Iz)*dt;w=q.rot(wb);
   double fu=F.dot(U),Ms=sp.mass-4*sp.mus;V3 nog=(F-U*fu)*(1/sp.mass)+U*(fu/Ms);acc=nog+V3(0,0,-g);{V3 A=q.inv(nog)*(1/g);double k=dt*12;gx+=(A.x-gx)*k;gy+=(A.y-gy)*k;gz+=(A.z*Ms/sp.mass-gz)*k;}
   v+=acc*dt;p+=v*dt;q.add(w,dt);loc=t.locate(p.x,p.y,loc.s);}
