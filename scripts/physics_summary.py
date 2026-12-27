@@ -41,6 +41,36 @@ def circle_table(text):
     return rows + [""]
 
 
+def transient_tables(text):
+    rows = ["**Tyre response / 63%応答距離** · 2 ms · Lx = 0.35 m · Ly = 0.60 m", "",
+            "| Input / 入力 | 10 m/s (m) | 20 m/s (m) | Difference / 差 | Max residual / 最大残差 (N) |",
+            "|---|---:|---:|---:|---:|"]
+    for mode, title in (("steer", "Steering / 操舵"), ("brake", "Braking / 制動")):
+        samples = []
+        for speed in (10, 20):
+            d63, peak, residual = series(text, f"^{mode} speed={speed} " +
+                                        r"Lx=0\.350 Ly=0\.600 D63={} steady_delta={} residual_delta={}$")
+            if not (0 < d63 < 12 and peak > 0 and 0 <= residual < peak * 1e-4):
+                raise ValueError(f"Invalid step response for {mode} at {speed} m/s")
+            samples.append((d63, residual))
+        (d10, r10), (d20, r20) = samples
+        error = abs(d20 / d10 - 1) * 100
+        if error > 5:
+            raise ValueError("Speed affects response distance by more than 5%")
+        rows.append(f"| {title} | {d10:.6f} | {d20:.6f} | {error:.4f}% | {max(r10, r20):.4g} |")
+    rows += ["", "Residual after 12 m with the input removed / 解除後12 mでの残差", "",
+             "**Stopping / 停止直前** · 2 ms · |v| < 0.1 m/s", "",
+             "| Grade / 勾配 | Max per-wheel change in Fx (N) / 各輪の縦力変化の最大値 |",
+             "|---:|---:|"]
+    for grade in ("+0", "+5", "-5"):
+        delta, _ = series(text, "^PASS " + re.escape(grade) +
+                          r"% reverse [^\n]*\n +lock=\d+ stop=\d+ deltaFx_below_0\.1mps_N={} rebound_N={}\b")
+        if delta < 0:
+            raise ValueError("Negative maximum force change")
+        rows.append(f"| {grade}% | {delta:.3f} |")
+    return rows + [""]
+
+
 def report(text, commit):
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise ValueError("Expected a full Git commit")
@@ -75,6 +105,7 @@ def report(text, commit):
             count = round(18 * value / max(values))
             out.append(f"| {name} | {value:.3f} | `{'█' * count}{'░' * (18 - count)}` |")
         out.append("")
+    out += transient_tables(text)
     out += circle_table(text)
     out += ["**Four wheels / 四輪の接地力** · 15 m/s · 0.240 s", "",
             f"- Forward force / 直進・制動の縦力　{wheel[0]:+.2f} N / {wheel[3]:+.2f} N",

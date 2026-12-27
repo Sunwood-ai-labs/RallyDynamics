@@ -14,6 +14,13 @@ LOG += "P06 4/8 kN peak 5537.618/9746.208 N ratio 1.76000000, slope 61527.986/10
 for case in range(1, 7):
     LOG += f"P01 ID {case} held 8 stages to 24 m/s, ay 11.50/-11.50 m/s2, worst 0.000343%, max force/cap 1.000000000\n"
     LOG += f"P08 ID {case} 5 points |Fy| 5218.71 -> 2997.54 N\n"
+for kind, start, end in [("steer", 0.596598755, 0.596655437), ("brake", 0.348125625, 0.348464801)]:
+    for speed, distance in [(10, start), (20, end)]:
+        LOG += (f"{kind} speed={speed} Lx=0.350 Ly=0.600 D63={distance} "
+                "steady_delta=2428.84316 residual_delta=5.01e-06\n")
+for grade, delta in [("+0", 497.981), ("+5", 527.406), ("-5", 452.528)]:
+    LOG += (f"PASS {grade}% reverse min=-1e-11 hold=2.46e-11 drift=3.7e-12 wheel=0 kap=1.03e-9 "
+            f"flips(v/k/w)=0/0/0 end=-4.758\n  lock=564 stop=606 deltaFx_below_0.1mps_N={delta} rebound_N=1.8\n")
 COMMIT = "c" * 40
 
 
@@ -50,6 +57,16 @@ class Measurements(unittest.TestCase):
                          ("2997.54", "5300"), ("-11.50", "11.50"), ("1.76000000", "2")):
             with self.subTest(old=old), self.assertRaises(ValueError):
                 report(LOG.replace(old, new), COMMIT)
+
+    def test_response_and_stopping_tables(self):
+        result = report(LOG, COMMIT)
+        for reading in ("0.596599", "0.596655", "0.0095%", "0.348126", "0.348465", "527.406", "452.528"):
+            self.assertIn(reading, result)
+        for before, after in (("steer speed=20", "steer speed=10"), ("0.596655437", "0.75"),
+                              ("0.348464801", "nan"), ("+5% reverse", "+1% reverse"),
+                              ("452.528", "-4.2"), ("5.01e-06", "2400")):
+            with self.subTest(change=before), self.assertRaises(ValueError):
+                report(LOG.replace(before, after), COMMIT)
 
     def test_unknown_revision(self):
         with self.assertRaises(ValueError):

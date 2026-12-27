@@ -25,10 +25,34 @@ struct TyreModel{double fz0=4000,loadSens=.12,kPeak=.105,aPeak=.135,slide=.16;  
  double worn(double w)const{return 1-.09*w-.16*smooth01((w-.72)/.28);}
  double load(double fz)const{return clampd(1-loadSens*(fz/fz0-1),.55,1.12);}
  double curve(double S)const{return S<1?S*(1.5-.5*S*S):1-slide*smooth01((S-1)/3.5);}};
-struct Wheel{double om=0,x=0,vw=0,fz=0,fs=0,kap=0,alp=0,use=0,spin=0,steer=0,ts=70,tc=64,wear=0,mu=0,thermal=1,slipP=0,fx=0,fy=0,grip=1,wetness=0,camber=0,ground=0;bool hit=false,shade=false;V3 cp,nrm;};
+// Per-contact memory in the wheel plane, in newtons. Wheel() clears it on placement.
+struct TyreForceMemory {
+ double x=0,y=0;
+ void approach(double& fx,double& fy,double gainX,double gainY,double budget)const{
+  fx=x+(fx-x)*gainX;
+  fy=y+(fy-y)*gainY;
+  // Unequal gains or a reduction in normal load can violate the current friction circle.
+  const double magnitude=std::hypot(fx,fy);
+  if(magnitude>budget&&magnitude>0){
+   const double scale=budget/magnitude;
+   fx*=scale;fy*=scale;
+  }
+ }
+};
+struct Wheel{TyreForceMemory memory;double om=0,x=0,vw=0,fz=0,fs=0,kap=0,alp=0,use=0,spin=0,steer=0,ts=70,tc=64,wear=0,mu=0,thermal=1,slipP=0,fx=0,fy=0,grip=1,wetness=0,camber=0,ground=0;bool hit=false,shade=false;V3 cp,nrm;};
 struct Input{double throttle=0,brake=0,steer=0;bool reverse=false,hand=false;};
 struct WakeIn{double drag=0,front=0,rear=0,cool=0;};   // 前の車の後ろで減る割合
 struct Car{
+ bool relaxationEnabled=false;
+ double longitudinalM=.35,lateralM=.60;
+ bool setTyreRelaxation(bool enabled,double longitudinal,double lateral){
+  if(!(std::isfinite(longitudinal)&&std::isfinite(lateral)&&longitudinal>0&&lateral>0))return false;
+  if(enabled!=relaxationEnabled||longitudinal!=longitudinalM||lateral!=lateralM)
+   for(auto& wheel:wh)wheel.memory={};
+  relaxationEnabled=enabled;
+  longitudinalM=longitudinal;lateralM=lateral;
+  return true;
+ }
  bool brakeThermalsEnabled=false;
  BrakeRotor rotors[4];
  void setBrakeThermals(bool enabled){
@@ -91,13 +115,32 @@ struct Car{
    a.thermal=ty.thermal(a.ts,a.tc)*ty.worn(a.wear);double ce=clampd(1-2.2*std::pow(a.camber+.035,2)*10,.80,1),mu=sp.mu*(f?sp.muF:sp.muR)*ty.load(fz)*a.grip*gripScale*a.thermal*ce;
    if(pressure[i].enabled) mu*=pressure[i].gripScale(a.tc);
    a.mu=mu;const double kp=ty.kPeak,ap=ty.aPeak;
+   // Use contact travel, including reverse, never the slip denominator's speed floor.
+   // At walking speed let the original stop/hold solver act without residual force.
+   const bool transient=relaxationEnabled&&a.hit&&av>.5&&dt>0;
+   double gainX=1,gainY=1;
+   if(transient){
+    const double distance=dt*std::hypot(ux,uy);
+    gainX=-std::expm1(-distance/longitudinalM);
+    gainY=-std::expm1(-distance/lateralM);
+   }else a.memory={};
    auto tyre=[&](double om,double&fx,double&fy,double&S){double k=(om*r-ux)/vr,al=-uy/vr;S=std::sqrt(k*k/kp/kp+al*al/ap/ap);if(S<1e-9||fz<=0){fx=fy=0;return;}double c=mu*fz*ty.curve(S)/S;fx=c*k/kp;fy=c*al/ap;};
-   double fx,fy,S,fx2,fy2,S2,de=.02*vr/r;tyre(a.om,fx,fy,S);tyre(a.om+de,fx2,fy2,S2);double dF=std::max((fx2-fx)/de,0.),sh=f?df*.5:(1-df)*.5,I=sp.mus*.55*r*r*.6+.4+(shiftT<=0?.16*R*R*sh*sh*2:0);
+   double fx,fy,S,fx2,fy2,S2,de=.02*vr/r;tyre(a.om,fx,fy,S);tyre(a.om+de,fx2,fy2,S2);
+   // Both wheel-torque probes use the same previous state. Commit only the final sample.
+   if(transient){
+    a.memory.approach(fx,fy,gainX,gainY,mu*fz);
+    a.memory.approach(fx2,fy2,gainX,gainY,mu*fz);
+   }
+   double dF=std::max((fx2-fx)/de,0.),sh=f?df*.5:(1-df)*.5,I=sp.mus*.55*r*r*.6+.4+(shiftT<=0?.16*R*R*sh*sh*2:0);
    a.om+=dt*(Ta[i]-r*fx-fz*.011*r*sgn(a.om)*clampd(std::fabs(a.om),0,1))/(I+dt*r*dF);
    double Tb=Fb*(f?sp.brakeF:1-sp.brakeF)*.5*r,kn=(a.om*r-ux)/vr*sgn(ux);if(av>2.5&&kn<-.085)Tb*=clampd(1-(-kn-.085)/.05,.05,1);if(!f&&av>2.5&&S>.80)Tb*=clampd(1-(S-.80)/.35,.05,1);if(in.hand&&!f)Tb+=sR*1.6*r;
    if(brakeThermalsEnabled) a.om=rotors[i].apply(a.om,Tb,I+dt*r*dF,av,dt);
    else {double dw=dt*Tb/(I+dt*r*dF);if(std::fabs(a.om)<=dw)a.om=0;else a.om-=dw*sgn(a.om);}
    tyre(a.om,fx,fy,S);if(std::fabs(ux)<1.2)fy*=lerpd(.65,1,std::fabs(ux)/1.2);
+   if(transient){
+    a.memory.approach(fx,fy,gainX,gainY,mu*fz);
+    a.memory={fx,fy};
+   }
    a.kap=(a.om*r-ux)/vr;a.alp=-uy/vr;a.use=S;a.fx=fx;a.fy=fy;a.slipP=fz>0?std::fabs(fx*(a.om*r-ux)-fy*uy):0;
    a.spin+=a.om*dt;if(std::fabs(a.spin)>6283.185307)a.spin-=6283.185307*sgn(a.spin);
    if(stopping&&a.hit&&a.om==0&&std::fabs(ux)<.1){

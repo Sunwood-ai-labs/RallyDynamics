@@ -8,3 +8,7 @@ Use a Windows C++ host with the RallyDynamics module in its dependencies. Use th
 4. The first test advances two independent races with the same player input for 1,000 ticks after countdown. Only one race calls GetCar. The five isolated tyre cases directly step the first car in the loaded race to bypass driver steering assistance and use fixed steering targets. GetCar reads the wheel data after each step. Ignore interpolated body poses in these isolated tests.
 
 The two slip ratios are dimensionless. Contact force is in N, forward and left positive, with each tyre's own heading projected onto the road. A forced 20 cm body lift tests separation, not jump dynamics. Use the standalone test in `tests/wheel_forces.cpp` for a separate 15 m/s check.
+
+## Check distance-based tyre response in v1.8.0
+
+With the same flat two-car fixture, include `RelaxationProbe.inl` after `RallySim.h` in the test module. Call `CheckTyreRelaxation(AbsoluteFixtureDirectory)` after engine initialization. Treat a false return as a failed test. The probe checks the Blueprint flags, per-car settings, invalid input, different lateral forces with the option on, disabling it and the default after a new start. The distance measurements use the separate constrained C++17 test in `tests/relaxation.cpp`. The UE probe does not impose a fixed wheel load.

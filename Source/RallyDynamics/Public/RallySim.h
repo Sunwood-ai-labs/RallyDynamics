@@ -29,6 +29,10 @@ USTRUCT(BlueprintType) struct FRallyWheel{GENERATED_BODY()
  UPROPERTY(BlueprintReadOnly,Category=Rally)float PressureGripScale=1;
  UPROPERTY(BlueprintReadOnly,Category=Rally)float Wear=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Compression=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Grip=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float SlipPower=0;UPROPERTY(BlueprintReadOnly,Category=Rally)FVector Contact=FVector::ZeroVector;UPROPERTY(BlueprintReadOnly,Category=Rally)FVector Normal=FVector::UpVector;UPROPERTY(BlueprintReadOnly,Category=Rally)bool bGrounded=false;};
 USTRUCT(BlueprintType) struct FRallyCar{GENERATED_BODY()
+ /** Optional per-car tyre response, in metres of contact travel. */
+ UPROPERTY(BlueprintReadOnly,Category=Rally)bool bTyreRelaxationEnabled=false;
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float LongitudinalRelaxationM=.35f;
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float LateralRelaxationM=.60f;
  /** World velocity relative to air, in UE axes and metres per second. */
  UPROPERTY(BlueprintReadOnly,Category=Rally)FVector RelativeAirVelocityMps=FVector::ZeroVector;
  UPROPERTY(BlueprintReadOnly,Category=Rally)float DragNewtons=0;
@@ -53,6 +57,10 @@ public:
  /** Call after Start. Wheel indices are FL, FR, RL, RR. Invalid settings leave the wheel unchanged. */
  UFUNCTION(BlueprintCallable,Category=Rally)
  bool SetTyrePressure(int32 CarIndex,int32 WheelIndex,bool bEnabled,float ColdGaugeKPa=200.f,float ReferenceTempC=20.f);
+ /** After Start, configure all four tyres of one car. Both lengths must be finite and positive.
+  * Repositioning clears force history. A new Start restores the disabled default. */
+ UFUNCTION(BlueprintCallable,Category=Rally)
+ bool SetTyreRelaxation(int32 CarIndex,bool bEnabled,float LongitudinalM=0.35f,float LateralM=0.60f);
  UFUNCTION(BlueprintCallable,Category=Rally)void Advance(float Seconds);                         // 固定刻み。余りは次へ持ち越す
  UFUNCTION(BlueprintCallable,Category=Rally)void SetPlayerInput(float Throttle,float Brake,float Steer,bool bHand);
  UFUNCTION(BlueprintCallable,Category=Rally)void SetWetness(float FromM,float ToM,float Amount);

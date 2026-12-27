@@ -29,6 +29,10 @@ bool URallySim::SetTyrePressure(int32 CarIndex,int32 WheelIndex,bool bEnabled,fl
  if(CarIndex<0 || CarIndex>=NumCars() || WheelIndex<0 || WheelIndex>=4) return false;
  return R->c[CarIndex].pressure[WheelIndex].configure(bEnabled,ColdGaugeKPa,ReferenceTempC);
 }
+bool URallySim::SetTyreRelaxation(int32 CarIndex,bool bEnabled,float LongitudinalM,float LateralM){
+ if(CarIndex<0||CarIndex>=NumCars())return false;
+ return R->c[CarIndex].setTyreRelaxation(bEnabled,LongitudinalM,LateralM);
+}
 void URallySim::SetWetness(float a,float b,float w){
  if(R&&ag::Track::validZone(a,b,w))R->t.wet.push_back({double(a),double(b),double(w)});
 }
@@ -42,6 +46,9 @@ FTransform URallySim::WheelPose(int32 i,int32 w,bool bSpin)const{double u=FMath:
  FVector o((w<2?1:-1)*s.wb/2*100,-(w%2?-1:1)*(w<2?s.trF:s.trR)/2*100,((w<2?s.rF:s.rR)+x)*100);double cam=(s.cam0-s.camGain*x*.9)*(w%2?-1:1);
  return FTransform(FQuat(FVector(0,0,1),-st)*FQuat(FVector(1,0,0),-cam)*FQuat(FVector(0,1,0),-sp),o);}
 FRallyCar URallySim::GetCar(int32 i)const{const auto&c=R->c[i];FRallyCar o;o.Body=BodyPose(i);
+ o.bTyreRelaxationEnabled=c.relaxationEnabled;
+ o.LongitudinalRelaxationM=static_cast<float>(c.longitudinalM);
+ o.LateralRelaxationM=static_cast<float>(c.lateralM);
  o.RelativeAirVelocityMps=D(c.airVelocity);
  o.DragNewtons=c.dragN;
  o.WakeShiftRightM=-c.wakeShift;
