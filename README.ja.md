@@ -16,6 +16,7 @@
 
 GitHub Releases の `RallyDynamics-vX.Y.Z.zip` をプロジェクトの `Plugins/` に展開し、C++プロジェクトを再ビルドします。車両とコースの入力データは別途用意します。 [GitHub Releases](https://github.com/Sunwood-ai-labs/RallyDynamics/releases)
 
+- [v1.7.0 · 坂道での停止保持と後退](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/releases/v1.7.0) — [停止中の滑りとブレーキ解除後の動きを分けて測る](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/articles/v1.7.0-braking-to-rest)
 - [v1.6.0 · 旋回と制動の回帰試験](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/releases/v1.6.0) — [旋回中の制動でタイヤの横力を測る](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/articles/v1.6.0-combined-grip)
 - [v1.5.0 · 四輪の力と滑り](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/releases/v1.5.0) — [制動と旋回で四輪の力を読み分ける](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/articles/v1.5.0-wheel-forces)
 - [v1.4.0 · 風向と後流の移動](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/releases/v1.4.0) — [横風で後流の中心がどこに移るかを測る](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/articles/v1.4.0-wind-and-wake)

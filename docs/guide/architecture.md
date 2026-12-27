@@ -58,3 +58,9 @@ GetCar casts the last solved fx, fy, kap and alp to float alongside normal load.
 The standalone test drives six synthetic setups on a flat surface and separately samples one tyre at a fixed load. Optional CSV capture runs entirely inside the test executable.
 
 [Measure lateral force under braking](/guide/articles/v1.6.0-combined-grip)
+
+## Stopping and reversing on slopes
+
+Below 0.5 m/s under braking the solver progressively discounts pitch and roll in the longitudinal contact velocity. Below 0.1 m/s it estimates the spare capacity of each grounded, locked wheel and blends a longitudinal reaction within grip and brake limits to balance gravity along the slope.
+
+[Measuring slip at rest and movement after brake release](/guide/articles/v1.7.0-braking-to-rest)

@@ -51,6 +51,8 @@ export default defineConfig({
           {
             text: 'Releases & Articles',
             items: [
+              { text: 'v1.7.0 Stopping and reversing on slopes', link: '/guide/releases/v1.7.0' },
+              { text: 'Measuring slip at rest and movement after brake release', link: '/guide/articles/v1.7.0-braking-to-rest' },
               { text: 'v1.6.0 Cornering and braking tests', link: '/guide/releases/v1.6.0' },
               { text: 'Measure lateral force under braking', link: '/guide/articles/v1.6.0-combined-grip' },
               { text: 'v1.5.0 Wheel forces and slip', link: '/guide/releases/v1.5.0' },
@@ -105,6 +107,8 @@ export default defineConfig({
           {
             text: 'リリース・解説記事',
             items: [
+              { text: 'v1.7.0 坂道での停止保持と後退', link: '/ja/guide/releases/v1.7.0' },
+              { text: '停止中の滑りとブレーキ解除後の動きを分けて測る', link: '/ja/guide/articles/v1.7.0-braking-to-rest' },
               { text: 'v1.6.0 旋回と制動の回帰試験', link: '/ja/guide/releases/v1.6.0' },
               { text: '旋回中の制動でタイヤの横力を測る', link: '/ja/guide/articles/v1.6.0-combined-grip' },
               { text: 'v1.5.0 四輪の力と滑り', link: '/ja/guide/releases/v1.5.0' },
