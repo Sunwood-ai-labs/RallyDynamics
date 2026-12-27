@@ -37,6 +37,9 @@ export default defineConfig({
           {
             text: 'Guide',
             items: [
+              { text: 'Roadmap', link: '/guide/roadmap' },
+              { text: 'Physics checks', link: '/guide/physics-checks' },
+              { text: 'Feature and API checks', link: '/guide/feature-checks' },
               { text: 'Getting Started', link: '/guide/getting-started' },
               { text: 'Architecture & Physics', link: '/guide/architecture' },
               { text: 'Blueprint & C++ API', link: '/guide/api' },
@@ -79,6 +82,9 @@ export default defineConfig({
           {
             text: 'ガイド',
             items: [
+              { text: 'ロードマップ', link: '/ja/guide/roadmap' },
+              { text: '物理モデルの試験条件', link: '/ja/guide/physics-checks' },
+              { text: '機能・APIの試験条件', link: '/ja/guide/feature-checks' },
               { text: '導入ガイド', link: '/ja/guide/getting-started' },
               { text: 'アーキテクチャ＆物理モデル', link: '/ja/guide/architecture' },
               { text: 'Blueprint / C++ API', link: '/ja/guide/api' },
