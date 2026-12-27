@@ -47,6 +47,10 @@ FRallyCar URallySim::GetCar(int32 i)const{const auto&c=R->c[i];FRallyCar o;o.Bod
  o.WakeShiftRightM=-c.wakeShift;
  o.Name=UTF8_TO_TCHAR(c.sp.name.c_str());o.G=FVector(c.gx,c.gy,c.gz);o.SpeedKmh=c.speed()*3.6;o.Rpm=c.rpm;o.Gear=c.gear;o.Progress=c.loc.s;o.Place=int32(std::find(R->order.begin(),R->order.end(),i)-R->order.begin())+1;o.Throttle=c.thr;o.Brake=c.brk;o.Steer=c.steer;o.WakeDrag=c.wk.drag;o.WakeFront=c.wk.front;o.DownFront=c.dfF;o.DownRear=c.dfR;o.State=ag::StateName[R->d[i].state];
  for(int w=0;w<4;w++){const auto&a=c.wh[w];FRallyWheel q;
+ q.LongitudinalForceN=static_cast<float>(a.fx);
+ q.LateralForceN=static_cast<float>(a.fy);
+ q.LongitudinalSlipRatio=static_cast<float>(a.kap);
+ q.LateralSlipRatio=static_cast<float>(a.alp);
  q.BrakeTempC=static_cast<float>(c.rotors[w].tempC);
  q.BrakeTorqueScale=static_cast<float>(c.rotors[w].torqueScale());
  const auto& pressure=c.pressure[w];

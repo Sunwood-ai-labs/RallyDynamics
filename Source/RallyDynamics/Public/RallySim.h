@@ -6,7 +6,19 @@
 namespace ag{struct Race;}
 USTRUCT(BlueprintType) struct FRallyWheel{GENERATED_BODY()
  UPROPERTY(BlueprintReadOnly,Category=Rally)FTransform Pose;          // 車体からの相対
- UPROPERTY(BlueprintReadOnly,Category=Rally)float Load=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Slip=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float SurfaceTemp=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float CoreTemp=0;
+ /** Normal load in newtons at the last physics step. */
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float Load=0;
+ /** Combined slip normalized by the peak ratios. Not a fraction of available force. */
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float Slip=0;
+ /** Contact-plane tyre force in newtons, positive along the projected wheel heading. Zero when airborne. */
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float LongitudinalForceN=0;
+ /** Contact-plane tyre force in newtons, positive to wheel left (normal cross forward in the core). Zero when airborne. */
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float LateralForceN=0;
+ /** (Tread speed - forward speed) / max(abs(forward speed), 2.5 m/s). Dimensionless. */
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float LongitudinalSlipRatio=0;
+ /** Negative leftward speed / max(abs(forward speed), 2.5 m/s). Dimensionless, not an angle. */
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float LateralSlipRatio=0;
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float SurfaceTemp=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float CoreTemp=0;
  UPROPERTY(BlueprintReadOnly,Category=Rally)float BrakeTempC=20;
  UPROPERTY(BlueprintReadOnly,Category=Rally)float BrakeTorqueScale=1;
  UPROPERTY(BlueprintReadOnly,Category=Rally)float Wetness=0;
@@ -22,7 +34,10 @@ USTRUCT(BlueprintType) struct FRallyCar{GENERATED_BODY()
  UPROPERTY(BlueprintReadOnly,Category=Rally)float DragNewtons=0;
  /** Positive towards track right, measured at the most recent wake update. */
  UPROPERTY(BlueprintReadOnly,Category=Rally)float WakeShiftRightM=0;
- UPROPERTY(BlueprintReadOnly,Category=Rally)FTransform Body;UPROPERTY(BlueprintReadOnly,Category=Rally)TArray<FRallyWheel> Wheels;UPROPERTY(BlueprintReadOnly,Category=Rally)FString Name;UPROPERTY(BlueprintReadOnly,Category=Rally)FVector G=FVector::ZeroVector;
+ UPROPERTY(BlueprintReadOnly,Category=Rally)FTransform Body;
+ /** FL, FR, RL, RR. Forces and slip are sampled together, independent of render interpolation. */
+ UPROPERTY(BlueprintReadOnly,Category=Rally)TArray<FRallyWheel> Wheels;
+ UPROPERTY(BlueprintReadOnly,Category=Rally)FString Name;UPROPERTY(BlueprintReadOnly,Category=Rally)FVector G=FVector::ZeroVector;
  UPROPERTY(BlueprintReadOnly,Category=Rally)float SpeedKmh=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Rpm=0;UPROPERTY(BlueprintReadOnly,Category=Rally)int32 Gear=1;UPROPERTY(BlueprintReadOnly,Category=Rally)float Progress=0;UPROPERTY(BlueprintReadOnly,Category=Rally)int32 Place=0;
  UPROPERTY(BlueprintReadOnly,Category=Rally)float Throttle=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Brake=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Steer=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float WakeDrag=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float WakeFront=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float DownFront=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float DownRear=0;UPROPERTY(BlueprintReadOnly,Category=Rally)FString State;};
 UCLASS(BlueprintType) class RALLYDYNAMICS_API URallySim:public UObject{GENERATED_BODY()
