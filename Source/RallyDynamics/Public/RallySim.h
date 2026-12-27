@@ -7,6 +7,8 @@ namespace ag{struct Race;}
 USTRUCT(BlueprintType) struct FRallyWheel{GENERATED_BODY()
  UPROPERTY(BlueprintReadOnly,Category=Rally)FTransform Pose;          // 車体からの相対
  UPROPERTY(BlueprintReadOnly,Category=Rally)float Load=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Slip=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float SurfaceTemp=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float CoreTemp=0;
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float BrakeTempC=20;
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float BrakeTorqueScale=1;
  UPROPERTY(BlueprintReadOnly,Category=Rally)float Wetness=0;
  UPROPERTY(BlueprintReadOnly,Category=Rally)bool bPressureEnabled=false;
  UPROPERTY(BlueprintReadOnly,Category=Rally)float ColdGaugeKPa=0;
@@ -23,6 +25,8 @@ public:
  URallySim();virtual ~URallySim();
  UFUNCTION(BlueprintCallable,Category=Rally)bool Load(const FString&Directory);                 // cars.txt と track.bin のフォルダ
  UFUNCTION(BlueprintCallable,Category=Rally)void Start(int32 Seed,int32 PlayerCar=-1,float WearRate=4);
+ /** Off by default. Disabling resets all rotor temperatures to 20 degrees C. */
+ UFUNCTION(BlueprintCallable,Category=Rally)void SetBrakeThermalsEnabled(bool bEnabled);
  /** Call after Start. Wheel indices are FL, FR, RL, RR. Invalid settings leave the wheel unchanged. */
  UFUNCTION(BlueprintCallable,Category=Rally)
  bool SetTyrePressure(int32 CarIndex,int32 WheelIndex,bool bEnabled,float ColdGaugeKPa=200.f,float ReferenceTempC=20.f);
@@ -36,5 +40,7 @@ public:
  void Snap();              // 1刻み前の姿勢を残す（描画は2つの間をつなぐ）
  FTransform BodyPose(int32 i)const;FTransform WheelPose(int32 i,int32 w,bool bSpin=true)const;   // 描画用（補間済み、UEの単位）
  ag::Race*R=nullptr;double Acc=0;
-private:struct FPose{FVector P;FQuat Q;double x[4],spin[4],steer;};TArray<FPose>A,B;FPose Take(int32 i)const;
+private:
+ bool bBrakeThermalsEnabled=false;
+ struct FPose{FVector P;FQuat Q;double x[4],spin[4],steer;};TArray<FPose>A,B;FPose Take(int32 i)const;
 };

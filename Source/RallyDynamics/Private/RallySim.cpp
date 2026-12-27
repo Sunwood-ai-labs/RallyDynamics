@@ -11,7 +11,11 @@ static FVector V(ag::V3 p){return FVector(p.x,-p.y,p.z)*100;}static FVector D(ag
 static FQuat Q(const ag::Quat&q){return FQuat(-q.x,q.y,-q.z,q.w);}      // y を反転した座標系へ
 URallySim::URallySim(){if(!HasAnyFlags(RF_ClassDefaultObject))R=new ag::Race;}URallySim::~URallySim(){delete R;}
 bool URallySim::Load(const FString&Dir){return R&&R->load(TCHAR_TO_UTF8(*Dir));}
-void URallySim::Start(int32 Seed,int32 P,float W){R->player=P;R->wearRate=W;R->reset(Seed,R->gridFor(Seed));Acc=0;A.SetNum(NumCars());B.SetNum(NumCars());for(int32 i=0;i<NumCars();i++)A[i]=B[i]=Take(i);}
+void URallySim::SetBrakeThermalsEnabled(bool bEnabled){
+ bBrakeThermalsEnabled=bEnabled;
+ if(R) for(auto& car:R->c) car.setBrakeThermals(bEnabled);
+}
+void URallySim::Start(int32 Seed,int32 P,float W){R->player=P;R->wearRate=W;R->reset(Seed,R->gridFor(Seed));SetBrakeThermalsEnabled(bBrakeThermalsEnabled);Acc=0;A.SetNum(NumCars());B.SetNum(NumCars());for(int32 i=0;i<NumCars();i++)A[i]=B[i]=Take(i);}
 URallySim::FPose URallySim::Take(int32 i)const{const auto&c=R->c[i];FPose p;p.P=V(c.origin());p.Q=Q(c.q);for(int w=0;w<4;w++){p.x[w]=c.wh[w].x;p.spin[w]=c.wh[w].spin;}p.steer=c.steer;return p;}
 void URallySim::Snap(){for(int32 i=0;i<NumCars();i++)A[i]=Take(i);}
 void URallySim::Advance(float S){Acc+=S;int n=int(Acc/R->dt);for(int k=0;k<n&&!R->over;k++){if(k==n-1)Snap();R->step();}if(n>0){Acc-=n*R->dt;for(int32 i=0;i<NumCars();i++)B[i]=Take(i);}}
@@ -34,6 +38,8 @@ FTransform URallySim::WheelPose(int32 i,int32 w,bool bSpin)const{double u=FMath:
  return FTransform(FQuat(FVector(0,0,1),-st)*FQuat(FVector(1,0,0),-cam)*FQuat(FVector(0,1,0),-sp),o);}
 FRallyCar URallySim::GetCar(int32 i)const{const auto&c=R->c[i];FRallyCar o;o.Body=BodyPose(i);o.Name=UTF8_TO_TCHAR(c.sp.name.c_str());o.G=FVector(c.gx,c.gy,c.gz);o.SpeedKmh=c.speed()*3.6;o.Rpm=c.rpm;o.Gear=c.gear;o.Progress=c.loc.s;o.Place=int32(std::find(R->order.begin(),R->order.end(),i)-R->order.begin())+1;o.Throttle=c.thr;o.Brake=c.brk;o.Steer=c.steer;o.WakeDrag=c.wk.drag;o.WakeFront=c.wk.front;o.DownFront=c.dfF;o.DownRear=c.dfR;o.State=ag::StateName[R->d[i].state];
  for(int w=0;w<4;w++){const auto&a=c.wh[w];FRallyWheel q;
+ q.BrakeTempC=static_cast<float>(c.rotors[w].tempC);
+ q.BrakeTorqueScale=static_cast<float>(c.rotors[w].torqueScale());
  const auto& pressure=c.pressure[w];
  q.bPressureEnabled=pressure.enabled;
  q.ColdGaugeKPa=float(pressure.coldGaugeKPa);

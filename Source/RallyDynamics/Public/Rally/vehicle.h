@@ -3,6 +3,7 @@
 #pragma once
 #include "track.h"
 #include "tyre_pressure.h"
+#include "BrakeRotor.h"
 namespace ag{
 struct Quat{double w=1,x=0,y=0,z=0;
  V3 rot(V3 v)const{V3 q(x,y,z),t=q.cross(v)*2;return v+t*w+q.cross(t);}V3 inv(V3 v)const{V3 q(-x,-y,-z),t=q.cross(v)*2;return v+t*w+q.cross(t);}
@@ -28,6 +29,12 @@ struct Wheel{double om=0,x=0,vw=0,fz=0,fs=0,kap=0,alp=0,use=0,spin=0,steer=0,ts=
 struct Input{double throttle=0,brake=0,steer=0;bool reverse=false,hand=false;};
 struct WakeIn{double drag=0,front=0,rear=0,cool=0;};   // 前の車の後ろで減る割合
 struct Car{
+ bool brakeThermalsEnabled=false;
+ BrakeRotor rotors[4];
+ void setBrakeThermals(bool enabled){
+  brakeThermalsEnabled=enabled;
+  if(!enabled) for(auto& rotor:rotors) rotor=BrakeRotor{};
+ }
  TyrePressure pressure[4]; // Setup survives placement and wheel state resets.
  Spec sp;TyreModel ty;V3 p,v,w,acc;Quat q;Wheel wh[4];Input in;WakeIn wk;int gear=1;double rpm=1200,shiftT=0,steer=0,thr=0,brk=0,boost=0,gripScale=1,ts0=70,gx=0,gy=0,gz=1,dfF=0,dfR=0,dragN=0,hF=0,hR=0;
  Loc loc;double hint[4]={};int wallHits=0;double wallT=-9,wallPower=0;
@@ -75,7 +82,9 @@ struct Car{
    auto tyre=[&](double om,double&fx,double&fy,double&S){double k=(om*r-ux)/vr,al=-uy/vr;S=std::sqrt(k*k/kp/kp+al*al/ap/ap);if(S<1e-9||fz<=0){fx=fy=0;return;}double c=mu*fz*ty.curve(S)/S;fx=c*k/kp;fy=c*al/ap;};
    double fx,fy,S,fx2,fy2,S2,de=.02*vr/r;tyre(a.om,fx,fy,S);tyre(a.om+de,fx2,fy2,S2);double dF=std::max((fx2-fx)/de,0.),sh=f?df*.5:(1-df)*.5,I=sp.mus*.55*r*r*.6+.4+(shiftT<=0?.16*R*R*sh*sh*2:0);
    a.om+=dt*(Ta[i]-r*fx-fz*.011*r*sgn(a.om)*clampd(std::fabs(a.om),0,1))/(I+dt*r*dF);
-   double Tb=Fb*(f?sp.brakeF:1-sp.brakeF)*.5*r,kn=(a.om*r-ux)/vr*sgn(ux);if(av>2.5&&kn<-.085)Tb*=clampd(1-(-kn-.085)/.05,.05,1);if(!f&&av>2.5&&S>.80)Tb*=clampd(1-(S-.80)/.35,.05,1);if(in.hand&&!f)Tb+=sR*1.6*r;double dw=dt*Tb/(I+dt*r*dF);if(std::fabs(a.om)<=dw)a.om=0;else a.om-=dw*sgn(a.om);
+   double Tb=Fb*(f?sp.brakeF:1-sp.brakeF)*.5*r,kn=(a.om*r-ux)/vr*sgn(ux);if(av>2.5&&kn<-.085)Tb*=clampd(1-(-kn-.085)/.05,.05,1);if(!f&&av>2.5&&S>.80)Tb*=clampd(1-(S-.80)/.35,.05,1);if(in.hand&&!f)Tb+=sR*1.6*r;
+   if(brakeThermalsEnabled) a.om=rotors[i].apply(a.om,Tb,I+dt*r*dF,av,dt);
+   else {double dw=dt*Tb/(I+dt*r*dF);if(std::fabs(a.om)<=dw)a.om=0;else a.om-=dw*sgn(a.om);}
    tyre(a.om,fx,fy,S);if(std::fabs(ux)<1.2)fy*=lerpd(.65,1,std::fabs(ux)/1.2);
    a.kap=(a.om*r-ux)/vr;a.alp=-uy/vr;a.use=S;a.fx=fx;a.fy=fy;a.slipP=fz>0?std::fabs(fx*(a.om*r-ux)-fy*uy):0;
    double qd=ty.Gsc*(a.ts-a.tc),rt=a.shade?ty.roadShade:ty.roadSun;a.ts+=dt*(a.slipP-qd-(ty.h0+ty.hv*av*(1-wk.cool))*(a.ts-ty.air)-ty.road*fz/4000*(a.ts-rt)-a.wetness*220*(a.ts-ty.air)*(fz>0))/ty.Cs;a.tc+=dt*(qd+.0075*fz*av-9*(a.tc-ty.air))/ty.Cc;a.ts=clampd(a.ts,10,260);a.wear=std::min(1.,a.wear+dt*a.slipP*ty.wearRate/ty.life*(1+clampd((a.ts-ty.highT)/40,0,2)));
