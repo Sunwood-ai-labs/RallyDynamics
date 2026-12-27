@@ -45,7 +45,9 @@ struct Car{
  double statF()const{return sp.mass*9.81*(.5+sp.cgx/sp.wb)*.5;}double statR()const{return sp.mass*9.81*(.5-sp.cgx/sp.wb)*.5;}
  double cda()const{return sp.area*sp.cd;}
  void place(const Track&t,double s,double lat){V3 f=t.dir(s),n=t.normal(s,lat);V3 l=n.cross(f).unit();f=l.cross(n);q=Quat::axes(f,l,n);V3 g=t.point(s,lat);p=g+q.rot({sp.cgx,0,sp.cgz});v=w=acc=V3();loc={s,lat};gear=1;rpm=1200;steer=thr=brk=boost=0;for(int i=0;i<4;i++){double wr=wh[i].wear;wh[i]=Wheel();wh[i].wear=wr;wh[i].ts=ts0;wh[i].tc=ts0-6;hint[i]=s;}}
- void step(const Track&t,double dt){
+ V3 airVelocity; // Last physics sample, world m/s relative to air.
+ double wakeShift=0; // Strongest contributing wake, metres to track left.
+ void step(const Track&t,double dt,V3 wind={}){
   V3 F,M,U=up(),FW=fwd(),LF=left();const double g=9.81,vx=speed(),av=std::fabs(vx);
   steer+=clampd(clampd(in.steer,-sp.maxSteer,sp.maxSteer)-steer,-3.2*dt,3.2*dt);thr+=clampd(in.throttle-thr,-9*dt,6*dt);brk+=clampd(in.brake-brk,-12*dt,9*dt);
   const double sF=statF(),sR=statR(),mF=sF/g-sp.mus,mR=sR/g-sp.mus,kF=mF*std::pow(6.2832*sp.hzF,2),kR=mR*std::pow(6.2832*sp.hzR,2);
@@ -92,9 +94,10 @@ struct Car{
    V3 X=fw*fx+sd*fy;F+=X;M+=(cp[i]-p).cross(X);}
   // --- 空力。車高は前後の車軸の下の床で測る
   {double xF=sp.wb/2-sp.cgx,xR=-sp.wb/2-sp.cgx;V3 cF=p+q.rot({xF,0,-sp.cgz}),cR=p+q.rot({xR,0,-sp.cgz});hF=sp.ride+(cF-(wh[0].cp+wh[1].cp)*.5).dot(U);hR=sp.ride+(cR-(wh[2].cp+wh[3].cp)*.5).dot(U);
-   double V2=v.dot(v),qs=.5*1.225*V2*sp.area,vy=v.dot(LF),sb=V2>4?vy*vy/V2:0,cb=1-sb;auto hs=[&](double h){return clampd(1+sp.hGain*(sp.ride-h)/sp.ride,.55,1.45);};
+   airVelocity=v-wind;
+   double V2=airVelocity.dot(airVelocity),qs=.5*1.225*V2*sp.area,vy=airVelocity.dot(LF),sb=V2>4?vy*vy/V2:0,cb=1-sb;auto hs=[&](double h){return clampd(1+sp.hGain*(sp.ride-h)/sp.ride,.55,1.45);};
    dragN=qs*sp.cd*(1+1.6*sb)*(1-wk.drag);dfF=qs*sp.clF*hs(hF)*cb*(1-wk.front);dfR=qs*sp.clR*hs(hR)*cb*(1-wk.rear);
-   if(V2>.01){V3 D=v.unit()*-dragN;F+=D;M+=q.rot({-.05,0,sp.hcp-sp.cgz}).cross(D);V3 S=LF*(-qs*1.1*std::sqrt(sb)*sgn(vy));F+=S;V3 a=U*-dfF,b=U*-dfR;F+=a+b;M+=q.rot({xF,0,0}).cross(a)+q.rot({xR,0,0}).cross(b);}}
+   if(V2>.01){V3 D=airVelocity.unit()*-dragN;F+=D;M+=q.rot({-.05,0,sp.hcp-sp.cgz}).cross(D);V3 S=LF*(-qs*1.1*std::sqrt(sb)*sgn(vy));F+=S;V3 a=U*-dfF,b=U*-dfR;F+=a+b;M+=q.rot({xF,0,0}).cross(a)+q.rot({xR,0,0}).cross(b);}}
   // --- 車体の角が路面へ入ったとき
   for(int i=0;i<8;i++){double x=(i&1?sp.front:-sp.rear)-sp.cgx,y=(i&2?1:-1)*sp.half*.92,z=(i&4?sp.top:std::min(.14,sp.ride*.75))-sp.cgz;V3 c=q.rot({x,y,z}),P0=p+c;Loc l=t.locate(P0.x,P0.y,loc.s+(i&1?1.8:-1.8));double e=t.height(l.s,l.lat)-P0.z;if(e>0){V3 vp=v+w.cross(c);double fn=clampd(sp.mass*(260*e-7*vp.z),0,sp.mass*90);V3 X(0,0,fn),h(vp.x,vp.y,0);double hl=h.len();if(hl>.05)X-=h*(1/hl)*fn*.35;F+=X;M+=c.cross(X);}}
   double trk=.5*(sp.trF+sp.trR),Iz=sp.Iz,Iy=sp.Iz*.93,Ix=sp.mass*(trk*trk*.15+sp.cgz*sp.cgz*.2);V3 Mb=q.inv(M),wb=q.inv(w),Lw(Ix*wb.x,Iy*wb.y,Iz*wb.z),gy0=wb.cross(Lw);wb+=V3((Mb.x-gy0.x)/Ix,(Mb.y-gy0.y)/Iy,(Mb.z-gy0.z)/Iz)*dt;w=q.rot(wb);

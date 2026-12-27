@@ -20,6 +20,11 @@ URallySim::FPose URallySim::Take(int32 i)const{const auto&c=R->c[i];FPose p;p.P=
 void URallySim::Snap(){for(int32 i=0;i<NumCars();i++)A[i]=Take(i);}
 void URallySim::Advance(float S){Acc+=S;int n=int(Acc/R->dt);for(int k=0;k<n&&!R->over;k++){if(k==n-1)Snap();R->step();}if(n>0){Acc-=n*R->dt;for(int32 i=0;i<NumCars();i++)B[i]=Take(i);}}
 void URallySim::SetPlayerInput(float T,float K,float S,bool H){R->human.throttle=T;R->human.brake=K;R->human.steer=S;R->human.hand=H;}
+bool URallySim::SetWindMps(FVector2D W){return R&&R->setWindMps(W.X,-W.Y);}
+FVector2D URallySim::GetWindMps()const{
+ const auto W=R?R->windMps():ag::V3{};
+ return FVector2D(W.x,-W.y);
+}
 bool URallySim::SetTyrePressure(int32 CarIndex,int32 WheelIndex,bool bEnabled,float ColdGaugeKPa,float ReferenceTempC){
  if(CarIndex<0 || CarIndex>=NumCars() || WheelIndex<0 || WheelIndex>=4) return false;
  return R->c[CarIndex].pressure[WheelIndex].configure(bEnabled,ColdGaugeKPa,ReferenceTempC);
@@ -36,7 +41,11 @@ FTransform URallySim::BodyPose(int32 i)const{double u=FMath::Clamp(Acc/R->dt,0.,
 FTransform URallySim::WheelPose(int32 i,int32 w,bool bSpin)const{double u=FMath::Clamp(Acc/R->dt,0.,1.);const FPose&a=A[i],&b=B[i];const auto&s=R->spec[i];double x=FMath::Lerp(a.x[w],b.x[w],u),ds=b.spin[w]-a.spin[w];if(FMath::Abs(ds)>100)ds=0;double sp=bSpin?a.spin[w]+ds*u:0,st=w<2?FMath::Lerp(a.steer,b.steer,u):0;
  FVector o((w<2?1:-1)*s.wb/2*100,-(w%2?-1:1)*(w<2?s.trF:s.trR)/2*100,((w<2?s.rF:s.rR)+x)*100);double cam=(s.cam0-s.camGain*x*.9)*(w%2?-1:1);
  return FTransform(FQuat(FVector(0,0,1),-st)*FQuat(FVector(1,0,0),-cam)*FQuat(FVector(0,1,0),-sp),o);}
-FRallyCar URallySim::GetCar(int32 i)const{const auto&c=R->c[i];FRallyCar o;o.Body=BodyPose(i);o.Name=UTF8_TO_TCHAR(c.sp.name.c_str());o.G=FVector(c.gx,c.gy,c.gz);o.SpeedKmh=c.speed()*3.6;o.Rpm=c.rpm;o.Gear=c.gear;o.Progress=c.loc.s;o.Place=int32(std::find(R->order.begin(),R->order.end(),i)-R->order.begin())+1;o.Throttle=c.thr;o.Brake=c.brk;o.Steer=c.steer;o.WakeDrag=c.wk.drag;o.WakeFront=c.wk.front;o.DownFront=c.dfF;o.DownRear=c.dfR;o.State=ag::StateName[R->d[i].state];
+FRallyCar URallySim::GetCar(int32 i)const{const auto&c=R->c[i];FRallyCar o;o.Body=BodyPose(i);
+ o.RelativeAirVelocityMps=D(c.airVelocity);
+ o.DragNewtons=c.dragN;
+ o.WakeShiftRightM=-c.wakeShift;
+ o.Name=UTF8_TO_TCHAR(c.sp.name.c_str());o.G=FVector(c.gx,c.gy,c.gz);o.SpeedKmh=c.speed()*3.6;o.Rpm=c.rpm;o.Gear=c.gear;o.Progress=c.loc.s;o.Place=int32(std::find(R->order.begin(),R->order.end(),i)-R->order.begin())+1;o.Throttle=c.thr;o.Brake=c.brk;o.Steer=c.steer;o.WakeDrag=c.wk.drag;o.WakeFront=c.wk.front;o.DownFront=c.dfF;o.DownRear=c.dfR;o.State=ag::StateName[R->d[i].state];
  for(int w=0;w<4;w++){const auto&a=c.wh[w];FRallyWheel q;
  q.BrakeTempC=static_cast<float>(c.rotors[w].tempC);
  q.BrakeTorqueScale=static_cast<float>(c.rotors[w].torqueScale());

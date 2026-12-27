@@ -17,6 +17,11 @@ USTRUCT(BlueprintType) struct FRallyWheel{GENERATED_BODY()
  UPROPERTY(BlueprintReadOnly,Category=Rally)float PressureGripScale=1;
  UPROPERTY(BlueprintReadOnly,Category=Rally)float Wear=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Compression=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Grip=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float SlipPower=0;UPROPERTY(BlueprintReadOnly,Category=Rally)FVector Contact=FVector::ZeroVector;UPROPERTY(BlueprintReadOnly,Category=Rally)FVector Normal=FVector::UpVector;UPROPERTY(BlueprintReadOnly,Category=Rally)bool bGrounded=false;};
 USTRUCT(BlueprintType) struct FRallyCar{GENERATED_BODY()
+ /** World velocity relative to air, in UE axes and metres per second. */
+ UPROPERTY(BlueprintReadOnly,Category=Rally)FVector RelativeAirVelocityMps=FVector::ZeroVector;
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float DragNewtons=0;
+ /** Positive towards track right, measured at the most recent wake update. */
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float WakeShiftRightM=0;
  UPROPERTY(BlueprintReadOnly,Category=Rally)FTransform Body;UPROPERTY(BlueprintReadOnly,Category=Rally)TArray<FRallyWheel> Wheels;UPROPERTY(BlueprintReadOnly,Category=Rally)FString Name;UPROPERTY(BlueprintReadOnly,Category=Rally)FVector G=FVector::ZeroVector;
  UPROPERTY(BlueprintReadOnly,Category=Rally)float SpeedKmh=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Rpm=0;UPROPERTY(BlueprintReadOnly,Category=Rally)int32 Gear=1;UPROPERTY(BlueprintReadOnly,Category=Rally)float Progress=0;UPROPERTY(BlueprintReadOnly,Category=Rally)int32 Place=0;
  UPROPERTY(BlueprintReadOnly,Category=Rally)float Throttle=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Brake=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Steer=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float WakeDrag=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float WakeFront=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float DownFront=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float DownRear=0;UPROPERTY(BlueprintReadOnly,Category=Rally)FString State;};
@@ -25,6 +30,9 @@ public:
  URallySim();virtual ~URallySim();
  UFUNCTION(BlueprintCallable,Category=Rally)bool Load(const FString&Directory);                 // cars.txt と track.bin のフォルダ
  UFUNCTION(BlueprintCallable,Category=Rally)void Start(int32 Seed,int32 PlayerCar=-1,float WearRate=4);
+ /** Horizontal wind towards world XY (m/s). Rejects nonfinite values and speeds over 100 m/s. */
+ UFUNCTION(BlueprintCallable,Category=Rally)bool SetWindMps(FVector2D WindMps);
+ UFUNCTION(BlueprintPure,Category=Rally)FVector2D GetWindMps()const;
  /** Off by default. Disabling resets all rotor temperatures to 20 degrees C. */
  UFUNCTION(BlueprintCallable,Category=Rally)void SetBrakeThermalsEnabled(bool bEnabled);
  /** Call after Start. Wheel indices are FL, FR, RL, RR. Invalid settings leave the wheel unchanged. */

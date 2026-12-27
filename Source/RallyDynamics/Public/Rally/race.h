@@ -19,17 +19,40 @@ struct Race{
   order=grid;stable=grid;cand.assign(n,-1);candT.assign(n,0);touch.assign(n,std::vector<double>(n,-9));}
  std::vector<int>gridFor(unsigned sd)const{std::vector<int>g(spec.size());for(size_t i=0;i<g.size();i++)g[i]=int(i);std::mt19937 r(sd*2654435761u+5u);for(size_t i=g.size();i>1;i--)std::swap(g[i-1],g[r()%i]);return g;}   // スタート順のくじ
  double gapTo(int a,int b)const{return c[b].loc.s-c[a].loc.s;}
+private:
+ V3 wind;
+public:
+ V3 windMps()const{return wind;}
+ bool setWindMps(double x,double y){
+  if(!std::isfinite(x)||!std::isfinite(y)||std::hypot(x,y)>100.)return false;
+  wind={x,y,0};
+  return true;
+ }
+ // Approximate convection along the local track tangent. No downstream
+ // wake below the original 6 m/s onset, including reversed airflow.
+ double windWake(double s,double gap,double offset,double half,double areaCd,double lead,double& shift)const{
+  shift=0;
+  if(wind.x==0 && wind.y==0)return wm.core(gap,offset,half,areaCd,lead);
+  V3 f=t.dir(s);
+  double along=lead-wind.dot(f);
+  if(along<=6)return 0;
+  shift=(wind.y*f.x-wind.x*f.y)*std::max(0.,gap)/along;
+  return wm.core(gap,offset-shift,half,areaCd,along);
+ }
  #include "plan.inl"
  // 運転している人の車をその場でコースへ戻す
  void resetPlayer(){if(player<0||player>=int(c.size()))return;double s=c[player].loc.s,la=0;for(int q=0;q<12;q++){la=q%3==0?0.:(q%3==1?1.8:-1.8);double ps=std::max(s-6.*(q/3),5.);bool clear=true;for(int j=0;j<int(c.size());j++)if(j!=player&&std::fabs(c[j].loc.s-ps)<5.&&std::fabs(c[j].loc.lat-la)<2.2)clear=false;if(clear){s=ps;break;}}c[player].place(t,s,la);d[player].rec=0;d[player].stuck=0;st[player].resets++;event("RESET",player,-1,"player");}
  void step(){time=tick*dt;int n=int(c.size());bool run=time>=go;
   if(tick%5==0)for(int i=0;i<n;i++)wake(i);
   for(int i=0;i<n;i++){if((tick+i*4)%25==0){lid[i].scan(t,c,i,time,lidarRange);for(auto&o:lid[i].obj){double b=36;o.truth=-1;for(int j=0;j<n;j++)if(j!=i){double a=c[j].loc.s-o.s,w=c[j].loc.lat-o.n,e=a*a+w*w;if(e<b){b=e;o.truth=j;}}}}if(run&&i!=player&&(tick+i*4)%25==0)think(i);if(!run){c[i].in=Input();c[i].in.brake=1;c[i].in.throttle=0;if(time>go-1.6)c[i].in.throttle=.0;}else if(i==player)drivePlayer(i);else if(tick%5==0)control(i);}
-  for(int i=0;i<n;i++)c[i].step(t,dt);
+  for(int i=0;i<n;i++)c[i].step(t,dt,wind);
   for(int i=0;i<n;i++){int w=c[i].wallHits;c[i].walls(t,time);if(c[i].wallHits>w){st[i].walls++;char b[48];snprintf(b,48,"%.1f m/s",c[i].wallPower);event("WALL",i,-1,b);c[i].wallPower=0;}}
   for(int i=0;i<n;i++)for(int j=i+1;j<n;j++){double p=collide(c[i],c[j]);if(p>0){if(time-touch[i][j]>.8&&p>.15){st[i].contacts++;st[j].contacts++;char b[48];snprintf(b,48,"%.1f m/s",p);event("CONTACT",i,j,b);touch[i][j]=time;}else if(time-touch[i][j]<=.8)touch[i][j]=time;}}
   if(tick%5==0)watch();tick++;}
- void wake(int i){double keep=1,off=0;bool in=false;for(int j=0;j<int(c.size());j++)if(j!=i){double x=c[j].loc.s-c[j].sp.rear-(c[i].loc.s+c[i].sp.front);if(x<-1.5||x>70||tr[j].head<0)continue;int k=int(clampd(c[i].loc.s+c[i].sp.front,0,t.n-1.));double a=wm.core(x,c[i].loc.lat-tr[j].lat[k],c[j].sp.half,c[j].cda(),tr[j].vel[k]>1?tr[j].vel[k]:c[j].speed());keep*=1-a;in=true;}(void)off;
+ void wake(int i){double keep=1,strongest=0;c[i].wakeShift=0;bool in=false;for(int j=0;j<int(c.size());j++)if(j!=i){double x=c[j].loc.s-c[j].sp.rear-(c[i].loc.s+c[i].sp.front);if(x<-1.5||x>70||tr[j].head<0)continue;int k=int(clampd(c[i].loc.s+c[i].sp.front,0,t.n-1.));double shift=0;
+   double a=windWake(c[i].loc.s+c[i].sp.front,x,c[i].loc.lat-tr[j].lat[k],c[j].sp.half,c[j].cda(),tr[j].vel[k]>1?tr[j].vel[k]:c[j].speed(),shift);
+   if(a>strongest){strongest=a;c[i].wakeShift=shift;}
+   keep*=1-a;in=true;}
   double push=0;for(int j=0;j<int(c.size());j++)if(j!=i){double x=c[i].loc.s-c[i].sp.rear-(c[j].loc.s+c[j].sp.front);if(x>-.5&&x<6&&std::fabs(c[i].loc.lat-c[j].loc.lat)<1.5)push=std::max(push,.035*(1-std::max(x,0.)/6));}   // すぐ後ろに付かれると後端の圧力が少し戻る
   WakeIn w=in?wm.from(1-keep):WakeIn();w.drag=1-(1-w.drag)*(1-push);c[i].wk=w;}
  void watch(){int n=int(c.size());double T=time-go;if(T<0)return;
