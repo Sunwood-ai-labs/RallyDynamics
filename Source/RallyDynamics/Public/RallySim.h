@@ -7,6 +7,7 @@ namespace ag{struct Race;}
 USTRUCT(BlueprintType) struct FRallyWheel{GENERATED_BODY()
  UPROPERTY(BlueprintReadOnly,Category=Rally)FTransform Pose;          // 車体からの相対
  UPROPERTY(BlueprintReadOnly,Category=Rally)float Load=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Slip=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float SurfaceTemp=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float CoreTemp=0;
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float Wetness=0;
  UPROPERTY(BlueprintReadOnly,Category=Rally)float Wear=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Compression=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Grip=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float SlipPower=0;UPROPERTY(BlueprintReadOnly,Category=Rally)FVector Contact=FVector::ZeroVector;UPROPERTY(BlueprintReadOnly,Category=Rally)FVector Normal=FVector::UpVector;UPROPERTY(BlueprintReadOnly,Category=Rally)bool bGrounded=false;};
 USTRUCT(BlueprintType) struct FRallyCar{GENERATED_BODY()
  UPROPERTY(BlueprintReadOnly,Category=Rally)FTransform Body;UPROPERTY(BlueprintReadOnly,Category=Rally)TArray<FRallyWheel> Wheels;UPROPERTY(BlueprintReadOnly,Category=Rally)FString Name;UPROPERTY(BlueprintReadOnly,Category=Rally)FVector G=FVector::ZeroVector;
@@ -20,6 +21,9 @@ public:
  UFUNCTION(BlueprintCallable,Category=Rally)void Advance(float Seconds);                         // 固定刻み。余りは次へ持ち越す
  UFUNCTION(BlueprintCallable,Category=Rally)void SetPlayerInput(float Throttle,float Brake,float Steer,bool bHand);
  UFUNCTION(BlueprintCallable,Category=Rally)void SetWetness(float FromM,float ToM,float Amount);
+ /** Road coordinates in metres, left positive. Amount ranges from 0 to 1. */
+ UFUNCTION(BlueprintCallable,Category=Rally)bool AddWetStrip(float FromM,float ToM,float CenterM,float HalfWidthM,float Amount);
+ UFUNCTION(BlueprintCallable,Category=Rally)void ClearWetness();
  UFUNCTION(BlueprintPure,Category=Rally)int32 NumCars()const;UFUNCTION(BlueprintPure,Category=Rally)FRallyCar GetCar(int32 Index)const;UFUNCTION(BlueprintPure,Category=Rally)bool IsOver()const;
  void Snap();              // 1刻み前の姿勢を残す（描画は2つの間をつなぐ）
  FTransform BodyPose(int32 i)const;FTransform WheelPose(int32 i,int32 w,bool bSpin=true)const;   // 描画用（補間済み、UEの単位）

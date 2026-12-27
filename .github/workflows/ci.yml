@@ -43,6 +43,14 @@ jobs:
           g++ -std=c++17 -O2 -Wall -Wextra -Wno-unused-parameter -I Source/RallyDynamics/Public /tmp/core_smoke.cpp -o /tmp/core_smoke
           /tmp/core_smoke
 
+      - name: Exercise C++17 physics and package the plugin source
+        run: |
+          for test in tests/*.cpp; do
+            g++ -std=c++17 -O2 -I Source/RallyDynamics/Public "$test" -o /tmp/physics_test
+            /tmp/physics_test
+          done
+          python3 scripts/package_source.py
+
       - name: Lint bilingual README polish
         run: python3 scripts/lint_readme_polish.py --repo .
 

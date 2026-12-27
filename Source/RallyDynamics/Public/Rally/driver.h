@@ -35,7 +35,7 @@ struct Driver{
   auto ax=[&](double N,double track,double m){double lt=.5*std::min(N*.85,N*1.15*s.cgz/(track/2)),o=N/2+lt,i=N/2-lt;return m*(c.ty.load(o)*o+c.ty.load(i)*i)/N;};g.muF=ax(F,s.trF,s.mu*s.muF)*tF;g.muR=ax(R,s.trR,s.mu*s.muR)*tR;double q=.5*1.225*s.area;g.df=q*(s.clF+s.clR)/s.mass;g.drag=q*s.cd/s.mass;g.pw=s.kW*1000*s.eff*.94/s.mass;g.mass=s.mass;g.roll=9.81*std::min(s.trF,s.trR)/(2*s.cgz)*.82;g.vmax=s.redline/9.5493/(s.gear.back()*s.fd)*s.rR*.985;g.tr=s.driveF>0?.92:(.5-s.cgx/s.wb+.12);(void)W;return g;}
  // 横に使える加速度（m/s2）。kv は路面の縦の曲がり
  static double alat(const Grip&g,double road,double v2,double kv,double dfk){return std::max(1.5,std::min(g.roll,std::min(g.muF,g.muR*1.04)*road*(9.81+clampd(kv,-.02,.02)*v2+g.df*dfk*v2)));}   // 横転しない範囲に抑える
- double roadAt(const Track&t,double s,double la)const{return std::min(t.grip(s,la-.7),t.grip(s,la+.7))*(1-.36*t.wetness(s,la))*(t.shaded(s,la)?.995:1);}
+ double roadAt(const Track&t,double s,double la)const{return std::min(t.surfaceGrip(s,la-.7),t.surfaceGrip(s,la+.7))*(t.shaded(s,la)?.995:1);}
  // 全コースの速さの上限（後ろから止まれる速さ）
  void profile(const Track&t,const Car&c,double margin){Grip g=feel(c);int N=t.n;auto&V=ln.v;static thread_local std::vector<double>gr;gr.resize(N);for(int i=0;i<N;i++){double r=roadAt(t,i,ln.n[i]);gr[i]=r;double k=std::fabs(ln.k[i]),v=70;for(int j=0;j<4;j++)v=std::min(g.vmax,std::sqrt(alat(g,r,v*v,t.Kv[i],1)*margin/std::max(k,1e-4)));V[i]=v;}
   for(int i=N-2;i>=0;i--){double gz=(t.P[i+1].z-t.P[i].z)*9.81,v2=V[i+1]*V[i+1],al=alat(g,gr[i],v2,t.Kv[i],1),u=clampd(v2*std::fabs(ln.k[i])/al,0,1),ab=al*.72*brakeTrust(g.mass)*std::sqrt(std::max(0.,1-u*u*.92))*margin+g.drag*v2+gz;V[i]=std::min(V[i],std::sqrt(v2+2*std::max(ab,.8)));}}

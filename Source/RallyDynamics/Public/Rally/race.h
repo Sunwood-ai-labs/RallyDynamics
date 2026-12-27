@@ -10,7 +10,7 @@ struct Race{
  Track t;std::vector<Spec>spec;std::vector<Persona>per;std::vector<Car>c;std::vector<Driver>d;std::vector<Stat>st;std::vector<Trail>tr;std::vector<Event>ev;WakeModel wm;std::vector<Lidar>lid;double lidarRange=100;   // 0 にすると目隠し（試験用）
 
  double time=0,go=4,dt=1/500.;long tick=0;unsigned seed=1;int player=-1;Input human;bool over=false;std::vector<int>order,stable,cand;std::vector<double>candT;std::vector<std::vector<double>>touch;std::vector<int>finishOrder;double wearRate=4;double humanSteer=0;
- bool load(const std::string&dir){if(!t.load(dir+"/track.bin"))return false;t.wet={{9775,9814,.8},{10862,10901,.8}};return loadCars(dir+"/cars.txt",spec,per);}   // 噴出点の周りは濡れ（仮定）。ゲームと試験で同じ
+ bool load(const std::string&dir){if(!t.load(dir+"/track.bin"))return false;t.wet.clear();return loadCars(dir+"/cars.txt",spec,per);}
  void event(const char*k,int a,int b,const std::string&n=""){ev.push_back({time-go,k,a,b,a>=0?c[a].loc.s:0,n});}
  void reset(unsigned sd,const std::vector<int>&grid){seed=sd;int n=int(spec.size());bool first=d.size()!=size_t(n);c.assign(n,Car());st.assign(n,Stat());lid.assign(n,Lidar());for(int i=0;i<n;i++)lid[i].reset(sd*15485863u+i*32452843u+7u);tr.assign(n,Trail());ev.clear();finishOrder.clear();time=0;tick=0;over=false;if(first)d.assign(n,Driver());
   for(int i=0;i<n;i++){c[i].sp=spec[i];c[i].ty.wearRate=wearRate;Line keep=std::move(d[i].ln);Driver nd;nd.ln=std::move(keep);bool has=!nd.ln.n.empty();nd.me=per[i];nd.id=i;d[i]=std::move(nd);if(!has)d[i].init(t,c[i],per[i],i,sd);else{Line q=std::move(d[i].ln);d[i]=Driver();d[i].ln=std::move(q);d[i].me=per[i];d[i].id=i;d[i].rg.seed(sd*7919u+i*104729u+17u);d[i].nextErr=15+d[i].uni()*50;d[i].est=1+d[i].nrm()*.016;for(int k=0;k<20;k++)d[i].rg();}

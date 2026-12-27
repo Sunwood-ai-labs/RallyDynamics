@@ -48,9 +48,33 @@ struct Track{
    if(in>=0&&in<m&&out>=0&&out<m&&std::fabs(p[out-j]-p[in-j])>.08&&std::fabs(q[out-j]-q[in-j])>.08){int k=la<=he?in:out;if((la<=he&&la>std::fabs(off0+in*doff))||(la>he&&la<std::fabs(off0+out*doff)))return lerpd(p[k-j],q[k-j],a);}}
   return lerpd(lerpd(p[0],p[1],b),lerpd(q[0],q[1],b),a);}
  // 1マスの値: 0-200 = 摩擦の倍率*200
- std::vector<uint8_t>Sh;struct Wet{double s0,s1,amount;};std::vector<Wet>wet;   // 日陰の地図、濡れた区間
+ std::vector<uint8_t>Sh;struct Wet{double s0,s1,amount; double center=0,halfWidth=0;};std::vector<Wet>wet;   // 日陰の地図、濡れた区間
  bool shaded(double s,double lat)const{if(Sh.empty())return false;int i=int(clampd(s+.5,0,n-1.)),j=int(clampd((lat-off0)/doff+.5,0,m-1.));return Sh[size_t(i)*m+j]>127;}
- double wetness(double s,double)const{double w=0;for(auto&a:wet)w=std::max(w,a.amount*smooth01((s-a.s0)/5)*smooth01((a.s1-s)/5));return w;}
+ // Positive lateral offsets point to the left. A zero half-width is reserved
+ // for full-width entries written by the original three-field API.
+ static bool validZone(double from,double to,double amount){
+  return std::isfinite(from)&&std::isfinite(to)&&from<to&&amount>=0&&amount<=1;
+ }
+ bool addWetStrip(double from,double to,double centerM,double halfWidthM,double amount){
+  if(!validZone(from,to,amount)||!std::isfinite(centerM)||
+     !std::isfinite(halfWidthM)||halfWidthM<=0)return false;
+  wet.push_back({from,to,amount,centerM,halfWidthM});
+  return true;
+ }
+ double wetness(double s,double lat)const{
+  double w=0;
+  for(const auto&a:wet){
+   if(s<=a.s0||s>=a.s1)continue;
+   double local=a.amount*smooth01((s-a.s0)/5)*smooth01((a.s1-s)/5);
+   if(a.halfWidth>0){
+    const double inside=a.halfWidth-std::fabs(lat-a.center);
+    local*=smooth01(inside/std::min(.25,a.halfWidth));
+   }
+   w=std::max(w,local);
+  }
+  return w;
+ }
+ double surfaceGrip(double s,double lat)const{return grip(s,lat)*(1-.36*wetness(s,lat));}
  double grip(double s,double lat)const{int i=int(clampd(s,0,n-1.)+.5),j=int(clampd((lat-off0)/doff+.5,0,m-1.));i=std::min(i,n-1);return G[size_t(i)*m+j]/200.;}
  V3 normal(double s,double lat)const{const double e=.35;double c=clampd(s,e,n-1.4-e),a=(height(c+e,lat)-height(c-e,lat))/(2*e),b=(height(s,lat+e)-height(s,lat-e))/(2*e);V3 t=dir(s);double q=1-at(K,s)*lat;a/=clampd(q,.3,3);return V3(-(t.x*a-t.y*b),-(t.y*a+t.x*b),1).unit();}
  double limit(double s,int side)const{return at(side>0?limL:limR,s);}

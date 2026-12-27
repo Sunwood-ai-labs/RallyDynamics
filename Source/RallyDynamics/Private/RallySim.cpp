@@ -16,11 +16,17 @@ URallySim::FPose URallySim::Take(int32 i)const{const auto&c=R->c[i];FPose p;p.P=
 void URallySim::Snap(){for(int32 i=0;i<NumCars();i++)A[i]=Take(i);}
 void URallySim::Advance(float S){Acc+=S;int n=int(Acc/R->dt);for(int k=0;k<n&&!R->over;k++){if(k==n-1)Snap();R->step();}if(n>0){Acc-=n*R->dt;for(int32 i=0;i<NumCars();i++)B[i]=Take(i);}}
 void URallySim::SetPlayerInput(float T,float K,float S,bool H){R->human.throttle=T;R->human.brake=K;R->human.steer=S;R->human.hand=H;}
-void URallySim::SetWetness(float a,float b,float w){R->t.wet.push_back({double(a),double(b),double(w)});}
+void URallySim::SetWetness(float a,float b,float w){
+ if(R&&ag::Track::validZone(a,b,w))R->t.wet.push_back({double(a),double(b),double(w)});
+}
+bool URallySim::AddWetStrip(float a,float b,float center,float halfWidth,float amount){
+ return R&&R->t.addWetStrip(a,b,center,halfWidth,amount);
+}
+void URallySim::ClearWetness(){if(R)R->t.wet.clear();}
 int32 URallySim::NumCars()const{return R?int32(R->c.size()):0;}bool URallySim::IsOver()const{return R->over;}
 FTransform URallySim::BodyPose(int32 i)const{double u=FMath::Clamp(Acc/R->dt,0.,1.);const FPose&a=A[i],&b=B[i];return FTransform(FQuat::Slerp(a.Q,b.Q,u),FMath::Lerp(a.P,b.P,u));}
 FTransform URallySim::WheelPose(int32 i,int32 w,bool bSpin)const{double u=FMath::Clamp(Acc/R->dt,0.,1.);const FPose&a=A[i],&b=B[i];const auto&s=R->spec[i];double x=FMath::Lerp(a.x[w],b.x[w],u),ds=b.spin[w]-a.spin[w];if(FMath::Abs(ds)>100)ds=0;double sp=bSpin?a.spin[w]+ds*u:0,st=w<2?FMath::Lerp(a.steer,b.steer,u):0;
  FVector o((w<2?1:-1)*s.wb/2*100,-(w%2?-1:1)*(w<2?s.trF:s.trR)/2*100,((w<2?s.rF:s.rR)+x)*100);double cam=(s.cam0-s.camGain*x*.9)*(w%2?-1:1);
  return FTransform(FQuat(FVector(0,0,1),-st)*FQuat(FVector(1,0,0),-cam)*FQuat(FVector(0,1,0),-sp),o);}
 FRallyCar URallySim::GetCar(int32 i)const{const auto&c=R->c[i];FRallyCar o;o.Body=BodyPose(i);o.Name=UTF8_TO_TCHAR(c.sp.name.c_str());o.G=FVector(c.gx,c.gy,c.gz);o.SpeedKmh=c.speed()*3.6;o.Rpm=c.rpm;o.Gear=c.gear;o.Progress=c.loc.s;o.Place=int32(std::find(R->order.begin(),R->order.end(),i)-R->order.begin())+1;o.Throttle=c.thr;o.Brake=c.brk;o.Steer=c.steer;o.WakeDrag=c.wk.drag;o.WakeFront=c.wk.front;o.DownFront=c.dfF;o.DownRear=c.dfR;o.State=ag::StateName[R->d[i].state];
- for(int w=0;w<4;w++){const auto&a=c.wh[w];FRallyWheel q;q.Pose=WheelPose(i,w);q.Load=a.fz;q.Slip=a.use;q.SurfaceTemp=a.ts;q.CoreTemp=a.tc;q.Wear=a.wear;q.Compression=a.x;q.Grip=a.grip;q.SlipPower=a.slipP;q.Contact=V(a.cp);q.Normal=D(a.nrm);q.bGrounded=a.hit;o.Wheels.Add(q);}return o;}
+ for(int w=0;w<4;w++){const auto&a=c.wh[w];FRallyWheel q;q.Pose=WheelPose(i,w);q.Load=a.fz;q.Slip=a.use;q.SurfaceTemp=a.ts;q.CoreTemp=a.tc;q.Wetness=a.wetness;q.Wear=a.wear;q.Compression=a.x;q.Grip=a.grip;q.SlipPower=a.slipP;q.Contact=V(a.cp);q.Normal=D(a.nrm);q.bGrounded=a.hit;o.Wheels.Add(q);}return o;}
