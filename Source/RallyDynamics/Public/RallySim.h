@@ -27,7 +27,16 @@ USTRUCT(BlueprintType) struct FRallyWheel{GENERATED_BODY()
  UPROPERTY(BlueprintReadOnly,Category=Rally)float ReferenceTempC=0;
  UPROPERTY(BlueprintReadOnly,Category=Rally)float GaugeKPa=0;
  UPROPERTY(BlueprintReadOnly,Category=Rally)float PressureGripScale=1;
- UPROPERTY(BlueprintReadOnly,Category=Rally)float Wear=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Compression=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Grip=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float SlipPower=0;UPROPERTY(BlueprintReadOnly,Category=Rally)FVector Contact=FVector::ZeroVector;UPROPERTY(BlueprintReadOnly,Category=Rally)FVector Normal=FVector::UpVector;UPROPERTY(BlueprintReadOnly,Category=Rally)bool bGrounded=false;};
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float Wear=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Compression=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float Grip=0;UPROPERTY(BlueprintReadOnly,Category=Rally)float SlipPower=0;UPROPERTY(BlueprintReadOnly,Category=Rally)FVector Contact=FVector::ZeroVector;UPROPERTY(BlueprintReadOnly,Category=Rally)FVector Normal=FVector::UpVector;UPROPERTY(BlueprintReadOnly,Category=Rally)bool bGrounded=false;
+ /** Effective tyre friction coefficient at the last physics step. All four force-budget outputs are zero without a valid loaded contact. */
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float FrictionCoefficient=0;
+ /** Available contact-plane force in newtons (effective coefficient times normal load). */
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float ForceLimitN=0;
+ /** Magnitude of the final longitudinal and lateral tyre forces in newtons. */
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float CombinedForceN=0;
+ /** Combined force divided by the limit. Unclamped. Zero if the limit is zero. */
+ UPROPERTY(BlueprintReadOnly,Category=Rally)float ForceUtilization=0;
+};
 USTRUCT(BlueprintType) struct FRallyCar{GENERATED_BODY()
  /** Optional per-car tyre response, in metres of contact travel. */
  UPROPERTY(BlueprintReadOnly,Category=Rally)bool bTyreRelaxationEnabled=false;

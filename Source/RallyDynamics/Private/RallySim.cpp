@@ -1,5 +1,7 @@
 #include "RallySim.h"
 #include "Modules/ModuleManager.h"
+#include <cfloat>
+#include <cmath>
 THIRD_PARTY_INCLUDES_START
 #pragma warning(push)
 #pragma warning(disable:4244 4267 4305 4456 4457 4458 4459 4996 4834 4702 4701 4703)
@@ -56,6 +58,19 @@ FRallyCar URallySim::GetCar(int32 i)const{const auto&c=R->c[i];FRallyCar o;o.Bod
  for(int w=0;w<4;w++){const auto&a=c.wh[w];FRallyWheel q;
  q.LongitudinalForceN=static_cast<float>(a.fx);
  q.LateralForceN=static_cast<float>(a.fy);
+ // Use the final physics sample, including relaxation and static hold.
+ if(a.hit && a.fz>0 && a.mu>=0 && FMath::IsFinite(a.fz) && FMath::IsFinite(a.mu) &&
+    FMath::IsFinite(a.fx) && FMath::IsFinite(a.fy)){
+  const double Limit=a.mu*a.fz;
+  const double Combined=std::hypot(a.fx,a.fy);
+  const double Utilization=Limit>0?Combined/Limit:0.;
+  if(a.mu<=FLT_MAX && Limit<=FLT_MAX && Combined<=FLT_MAX && Utilization<=FLT_MAX){
+   q.FrictionCoefficient=static_cast<float>(a.mu);
+   q.ForceLimitN=static_cast<float>(Limit);
+   q.CombinedForceN=static_cast<float>(Combined);
+   q.ForceUtilization=static_cast<float>(Utilization);
+  }
+ }
  q.LongitudinalSlipRatio=static_cast<float>(a.kap);
  q.LateralSlipRatio=static_cast<float>(a.alp);
  q.BrakeTempC=static_cast<float>(c.rotors[w].tempC);
