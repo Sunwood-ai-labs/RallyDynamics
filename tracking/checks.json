@@ -55,16 +55,6 @@
     "F123"
   ],
   "planned": {
-    "v1.6.0": {
-      "milestone": 6,
-      "implementation": 9,
-      "validation": 10,
-      "ids": [
-        "P01",
-        "P06",
-        "P08"
-      ]
-    },
     "v1.7.0": {
       "milestone": 7,
       "implementation": 11,
@@ -157,6 +147,51 @@
       "criterion_sha256": "296a424e6bd6d158bd61571662ff5ef2111e18f171969d8bb63ad2b77efc0683",
       "simulation_tag": "v1.4.0",
       "simulation_run": 52040180739
+    },
+    "P01": {
+      "state": "verified",
+      "result_ci": 52051919397,
+      "result_tag": "v1.6.0",
+      "zip_sha256": "8061bb6502612d509e9b86085f103df779790c42ad6585a2389ff9cdcf99595c",
+      "since": "v1.6.0",
+      "tests": 10,
+      "source": "tests/combined_slip.cpp",
+      "span": "0–12 s",
+      "ja": "合成6仕様の左右47組で横加速度差は最大0.000343%。舵角と限界を記録し、最高合格速度は5仕様で24 m/s、1仕様で22 m/s。",
+      "en": "Six synthetic setups, 47 pairs. Maximum lateral acceleration difference 0.000343%. Steering recorded. Five setups held 24 m/s and one held 22 m/s.",
+      "criterion_sha256": "d2fe374ab31bfbf0bdc319ffeed2d9342d93efed4a5e4638a250247c4d6a12e5",
+      "simulation_tag": "v1.6.0",
+      "simulation_run": 52051919397
+    },
+    "P06": {
+      "state": "verified",
+      "result_ci": 52051919397,
+      "result_tag": "v1.6.0",
+      "zip_sha256": "8061bb6502612d509e9b86085f103df779790c42ad6585a2389ff9cdcf99595c",
+      "since": "v1.6.0",
+      "tests": 10,
+      "source": "tests/combined_slip.cpp",
+      "span": "12–24 s",
+      "ja": "荷重4 / 8 kNで横力ピークは5,537.618 / 9,746.208 N（1.76倍）、初期勾配は61,527.986 / 108,289.256 N/rad。",
+      "en": "At 4 / 8 kN, lateral peaks were 5,537.618 / 9,746.208 N (1.76×) and initial slopes 61,527.986 / 108,289.256 N/rad.",
+      "criterion_sha256": "ee7541310bcf3fb651283620b774c6835d45fe2b1d457bac2e09ea131912f838",
+      "simulation_tag": "v1.6.0",
+      "simulation_run": 52051919397
+    },
+    "P08": {
+      "state": "verified",
+      "result_ci": 52051919397,
+      "result_tag": "v1.6.0",
+      "zip_sha256": "8061bb6502612d509e9b86085f103df779790c42ad6585a2389ff9cdcf99595c",
+      "since": "v1.6.0",
+      "tests": 10,
+      "source": "tests/combined_slip.cpp",
+      "span": "24–36 s",
+      "ja": "6仕様×縦滑り5段階で横力は単調非増加。仕様2は5,535.00 → 3,179.21 N。全輪の合力は摩擦上限以内。",
+      "en": "Five longitudinal slip levels per setup. Lateral magnitude never increased across the six setups. Setup 2 fell from 5,535.00 to 3,179.21 N. Resultants stayed within the friction limit.",
+      "criterion_sha256": "a0d2d4296c806798b7d808e8e0ee8d33a48dd956bcc569dcba2cba358969b7da",
+      "simulation_tag": "v1.6.0",
+      "simulation_run": 52051919397
     }
   }
 }

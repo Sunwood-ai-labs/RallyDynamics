@@ -5,15 +5,15 @@
 
 IDで検索すると、合格条件、試験予定の版、記録と未確認点を確認できます。対象版が決まっていない項目も分野別のIssueで追跡します。チェックはこの条件に限った判定です。未確認の項目にもすでに実装された機能があります。
 
-**条件確認済み** 1 · **一部確認** 3 · **関連記録のみ** 2 · **試験予定** 5 · **候補** 95
+**条件確認済み** 4 · **一部確認** 3 · **関連記録のみ** 2 · **試験予定** 2 · **候補** 95
 
-各記録の動画時刻はv1.4.0の配布ZIPから再計算した29秒のシミュレーションを指します。Lは左図、Rは右図です。動画は内部保管で、数値とグラフは公開しています。「関連記録のみ」は条件そのものを試していません。
+動画時刻は各記録に記した版の映像に対応します。v1.4.0は29秒、v1.6.0は36秒です。Lは左図、Rは右図です。動画は内部保管で、数値とグラフは公開しています。「関連記録のみ」は条件そのものを試していません。
 
 四輪の力と滑りの計測はv1.5.0の[#7](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/7) / [#8](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/8)で追跡します。
 
 | 分野 | 項目数 | 条件確認済み | Issue |
 |---|---:|---:|---|
-| [四輪計測と摩擦の基準](#group-1) | 12 | 1 | [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) |
+| [四輪計測と摩擦の基準](#group-1) | 12 | 4 | [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) |
 | [接地面とタイヤ構造](#group-2) | 9 | 0 | [#17](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/17) |
 | [熱・摩耗・損傷](#group-3) | 14 | 0 | [#18](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/18) |
 | [路面の水分と走行履歴](#group-4) | 16 | 0 | [#19](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/19) |
@@ -26,9 +26,15 @@ IDで検索すると、合格条件、試験予定の版、記録と未確認点
 
 ### P01 定常円旋回の左右差 {#p01}
 
-**試験予定** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [元の試験表](/ja/guide/physics-checks#group-1) · [v1.6.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/6) · 実装 [#9](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/9) · 検証 [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10)
+**条件確認済み** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [元の試験表](/ja/guide/physics-checks#group-1)
 
 **合格条件**　6台で50 m円を段階的に加速し、舵角・横加速度・限界速度を記録して左右の横加速度の絶対値の差が1%以内か確かめる。
+
+**記録**　合成6仕様の左右47組で横加速度差は最大0.000343%。舵角と限界を記録し、最高合格速度は5仕様で24 m/s、1仕様で22 m/s。
+
+v1.6.0 [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10) · [試験コード](https://github.com/Sunwood-ai-labs/RallyDynamics/blob/v1.6.0/tests/combined_slip.cpp) · [数値とグラフ](https://github.com/Sunwood-ai-labs/RallyDynamics/actions/runs/52051919397) · 動画 v1.6.0 0–12 s
+
+[v1.6.0](https://github.com/Sunwood-ai-labs/RallyDynamics/releases/tag/v1.6.0) · ZIP SHA-256 `8061bb6502612d509e9b86085f103df779790c42ad6585a2389ff9cdcf99595c`
 
 ### P05 滑り始めとグリップ回復 {#p05}
 
@@ -38,9 +44,15 @@ IDで検索すると、合格条件、試験予定の版、記録と未確認点
 
 ### P06 荷重別の最大力と横剛性 {#p06}
 
-**試験予定** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [元の試験表](/ja/guide/physics-checks#group-1) · [v1.6.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/6) · 実装 [#9](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/9) · 検証 [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10)
+**条件確認済み** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [元の試験表](/ja/guide/physics-checks#group-1)
 
 **合格条件**　基準荷重4 kN、荷重感度0.12で他条件を固定する。荷重8 kNでの最大力が4 kNの1.76倍になるか確認し、微小舵角域の横力勾配は別に測る。
+
+**記録**　荷重4 / 8 kNで横力ピークは5,537.618 / 9,746.208 N（1.76倍）、初期勾配は61,527.986 / 108,289.256 N/rad。
+
+v1.6.0 [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10) · [試験コード](https://github.com/Sunwood-ai-labs/RallyDynamics/blob/v1.6.0/tests/combined_slip.cpp) · [数値とグラフ](https://github.com/Sunwood-ai-labs/RallyDynamics/actions/runs/52051919397) · 動画 v1.6.0 12–24 s
+
+[v1.6.0](https://github.com/Sunwood-ai-labs/RallyDynamics/releases/tag/v1.6.0) · ZIP SHA-256 `8061bb6502612d509e9b86085f103df779790c42ad6585a2389ff9cdcf99595c`
 
 ### P07 縦横の緩和長 {#p07}
 
@@ -50,9 +62,15 @@ IDで検索すると、合格条件、試験予定の版、記録と未確認点
 
 ### P08 制動と操舵の複合滑り {#p08}
 
-**試験予定** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [元の試験表](/ja/guide/physics-checks#group-1) · [v1.6.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/6) · 実装 [#9](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/9) · 検証 [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10)
+**条件確認済み** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [元の試験表](/ja/guide/physics-checks#group-1)
 
 **合格条件**　6台各5条件で左前輪の荷重と横滑りを固定し、飽和域で制動を強めても横力の絶対値が増えず、合力が上限以内か確認する。
+
+**記録**　6仕様×縦滑り5段階で横力は単調非増加。仕様2は5,535.00 → 3,179.21 N。全輪の合力は摩擦上限以内。
+
+v1.6.0 [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10) · [試験コード](https://github.com/Sunwood-ai-labs/RallyDynamics/blob/v1.6.0/tests/combined_slip.cpp) · [数値とグラフ](https://github.com/Sunwood-ai-labs/RallyDynamics/actions/runs/52051919397) · 動画 v1.6.0 24–36 s
+
+[v1.6.0](https://github.com/Sunwood-ai-labs/RallyDynamics/releases/tag/v1.6.0) · ZIP SHA-256 `8061bb6502612d509e9b86085f103df779790c42ad6585a2389ff9cdcf99595c`
 
 ### P09 停止と後退時の滑り {#p09}
 

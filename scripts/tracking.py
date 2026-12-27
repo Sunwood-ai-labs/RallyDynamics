@@ -221,10 +221,10 @@ def make_page(lang, chart, cfg, states):
         "",
         " · ".join(f"**{labels[s]}** {counts[s]}" for s in ("verified", "partial", "related", "scheduled", "candidate")),
         "",
-        tr("各記録の動画時刻はv1.4.0の配布ZIPから再計算した29秒のシミュレーションを指します。"
+        tr("動画時刻は各記録に記した版の映像に対応します。v1.4.0は29秒、v1.6.0は36秒です。"
            "Lは左図、Rは右図です。動画は内部保管で、数値とグラフは公開しています。"
            "「関連記録のみ」は条件そのものを試していません。",
-           "Time ranges refer to an internal 29-second simulation from the v1.4.0 distribution ZIP. "
+           "Time ranges are relative to each internal recording (29 s for v1.4.0, 36 s for v1.6.0). "
            "L and R identify the left and right plots. Values and charts are public. "
            "Related records test a different behaviour and do not count as passes."),
         "",

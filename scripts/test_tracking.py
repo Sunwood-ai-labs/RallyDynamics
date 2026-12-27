@@ -38,8 +38,8 @@ class TestTracking(unittest.TestCase):
             self.build()
 
     def test_duplicate_milestone_assignment(self):
-        self.cfg["planned"]["v1.7.0"]["ids"].append("P06")
-        with self.assertRaisesRegex(ValueError, "Duplicate plan P06"):
+        self.cfg["planned"]["v1.7.0"]["ids"].append("P07")
+        with self.assertRaisesRegex(ValueError, "Duplicate plan P07"):
             self.build()
 
     def test_cannot_promote_a_partial_result(self):

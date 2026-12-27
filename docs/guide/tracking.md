@@ -5,15 +5,15 @@
 
 Search for an ID to find its criterion, target, results and gaps. The area issues also track checks without a target version. A check mark applies only to the stated criterion. Unchecked entries may have working code.
 
-**Criterion met** 1 · **Partial** 3 · **Related test only** 2 · **Test planned** 5 · **Proposed** 95
+**Criterion met** 4 · **Partial** 3 · **Related test only** 2 · **Test planned** 2 · **Proposed** 95
 
-Time ranges refer to an internal 29-second simulation from the v1.4.0 distribution ZIP. L and R identify the left and right plots. Values and charts are public. Related records test a different behaviour and do not count as passes.
+Time ranges are relative to each internal recording (29 s for v1.4.0, 36 s for v1.6.0). L and R identify the left and right plots. Values and charts are public. Related records test a different behaviour and do not count as passes.
 
 Follow wheel telemetry for v1.5.0 in [#7](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/7) / [#8](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/8).
 
 | Area | Checks | Criterion met | Issue |
 |---|---:|---:|---|
-| [Wheel telemetry and friction](#group-1) | 12 | 1 | [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) |
+| [Wheel telemetry and friction](#group-1) | 12 | 4 | [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) |
 | [Contact patch and tyre structure](#group-2) | 9 | 0 | [#17](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/17) |
 | [Tyre heat, wear and damage](#group-3) | 14 | 0 | [#18](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/18) |
 | [Water and surface evolution](#group-4) | 16 | 0 | [#19](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/19) |
@@ -26,9 +26,15 @@ Follow wheel telemetry for v1.5.0 in [#7](https://github.com/Sunwood-ai-labs/Ral
 
 ### P01 Steady-state cornering symmetry {#p01}
 
-**Test planned** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [Test table](/guide/physics-checks#group-1) · [v1.6.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/6) · Implementation [#9](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/9) · Validation [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10)
+**Criterion met** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [Test table](/guide/physics-checks#group-1)
 
 **Criterion** Increase speed in steps for 6 vehicles on a 50 m circle, log steering angle, lateral acceleration and limit speed, and verify lateral acceleration magnitudes agree within 1% across directions.
+
+**Record** Six synthetic setups, 47 pairs. Maximum lateral acceleration difference 0.000343%. Steering recorded. Five setups held 24 m/s and one held 22 m/s.
+
+v1.6.0 [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10) · [Source](https://github.com/Sunwood-ai-labs/RallyDynamics/blob/v1.6.0/tests/combined_slip.cpp) · [CI charts](https://github.com/Sunwood-ai-labs/RallyDynamics/actions/runs/52051919397) · Video v1.6.0 0–12 s
+
+[v1.6.0](https://github.com/Sunwood-ai-labs/RallyDynamics/releases/tag/v1.6.0) · ZIP SHA-256 `8061bb6502612d509e9b86085f103df779790c42ad6585a2389ff9cdcf99595c`
 
 ### P05 Slip onset and grip recovery {#p05}
 
@@ -38,9 +44,15 @@ Follow wheel telemetry for v1.5.0 in [#7](https://github.com/Sunwood-ai-labs/Ral
 
 ### P06 Peak force and cornering stiffness by load {#p06}
 
-**Test planned** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [Test table](/guide/physics-checks#group-1) · [v1.6.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/6) · Implementation [#9](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/9) · Validation [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10)
+**Criterion met** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [Test table](/guide/physics-checks#group-1)
 
 **Criterion** With a 4 kN reference load and sensitivity 0.12, isolate load effects and verify that peak force at 8 kN is 1.76 times that at 4 kN. Measure the small-angle lateral slope separately.
+
+**Record** At 4 / 8 kN, lateral peaks were 5,537.618 / 9,746.208 N (1.76×) and initial slopes 61,527.986 / 108,289.256 N/rad.
+
+v1.6.0 [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10) · [Source](https://github.com/Sunwood-ai-labs/RallyDynamics/blob/v1.6.0/tests/combined_slip.cpp) · [CI charts](https://github.com/Sunwood-ai-labs/RallyDynamics/actions/runs/52051919397) · Video v1.6.0 12–24 s
+
+[v1.6.0](https://github.com/Sunwood-ai-labs/RallyDynamics/releases/tag/v1.6.0) · ZIP SHA-256 `8061bb6502612d509e9b86085f103df779790c42ad6585a2389ff9cdcf99595c`
 
 ### P07 Longitudinal and lateral relaxation lengths {#p07}
 
@@ -50,9 +62,15 @@ Follow wheel telemetry for v1.5.0 in [#7](https://github.com/Sunwood-ai-labs/Ral
 
 ### P08 Combined braking and steering slip {#p08}
 
-**Test planned** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [Test table](/guide/physics-checks#group-1) · [v1.6.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/6) · Implementation [#9](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/9) · Validation [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10)
+**Criterion met** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [Test table](/guide/physics-checks#group-1)
 
 **Criterion** In 5 cases per vehicle for 6 vehicles, fix front-left load and lateral slip. In saturation, increase braking and check that lateral force magnitude does not increase and resultant force stays within the limit.
+
+**Record** Five longitudinal slip levels per setup. Lateral magnitude never increased across the six setups. Setup 2 fell from 5,535.00 to 3,179.21 N. Resultants stayed within the friction limit.
+
+v1.6.0 [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10) · [Source](https://github.com/Sunwood-ai-labs/RallyDynamics/blob/v1.6.0/tests/combined_slip.cpp) · [CI charts](https://github.com/Sunwood-ai-labs/RallyDynamics/actions/runs/52051919397) · Video v1.6.0 24–36 s
+
+[v1.6.0](https://github.com/Sunwood-ai-labs/RallyDynamics/releases/tag/v1.6.0) · ZIP SHA-256 `8061bb6502612d509e9b86085f103df779790c42ad6585a2389ff9cdcf99595c`
 
 ### P09 Slip through zero speed {#p09}
 
