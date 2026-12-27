@@ -24,6 +24,10 @@ def report(text, commit):
     tyre = series(text, r"^gauge kPa at 0/20/80 C = {} / {} / {}$")
     brake = series(text, r"^cooling 10s idle={} moving={}$")
     wind = series(text, r"^PASS drag N \(head/calm/tail\) {} {} {}; .*?shift m {} {};")
+    wheel = series(text, r"^PASS 120 steps @ 2 ms, wheel sums N: straight Fx/Fy/Fz {}/{}/{}, "
+                         r"brake Fx {}, turn Fy L/R {}/{}; airborne 4x50 zero; read/control 1000 identical$")
+    if not (wheel[0] > 0 > wheel[3] and wheel[2] > 0 and wheel[4] > 0 > wheel[5]):
+        raise ValueError("Wheel forces have the wrong sign")
     groups = [
         ("Braking · 制動距離", "90 → 1.8 km/h", "m",
          ["Dry 乾燥", "Wet left 左濡れ", "Wet right 右濡れ", "Fully wet 全面濡れ"], wet[:4]),
@@ -47,7 +51,12 @@ def report(text, commit):
             count = round(18 * value / max(values))
             out.append(f"| {name} | {value:.3f} | `{'█' * count}{'░' * (18 - count)}` |")
         out.append("")
-    out += [f"- Drift / 左右の濡れによる横ずれ　{wet[4]:+.3f} m / {wet[5]:+.3f} m",
+    out += ["**Four wheels / 四輪の接地力** · 15 m/s · 0.240 s", "",
+            f"- Forward force / 直進・制動の縦力　{wheel[0]:+.2f} N / {wheel[3]:+.2f} N",
+            f"- Lateral force / 左旋回・右旋回の横力　{wheel[4]:+.2f} N / {wheel[5]:+.2f} N",
+            "- Airborne / 非接地時の縦横力　0 N × 4 wheels × 50 steps",
+            "- Read vs control / 読み出し有無で一致　1,000 steps", "",
+            f"- Drift / 左右の濡れによる横ずれ　{wet[4]:+.3f} m / {wet[5]:+.3f} m",
             f"- Wake shift / 横風による後流のずれ　{wind[3]:+.3f} m / {wind[4]:+.3f} m",
             "", "These results cover the standalone core. UE integration and the downloaded ZIP are checked separately.",
             "UE実行と公開ZIPの照合は各版の検証Issueに記録します。", ""]
