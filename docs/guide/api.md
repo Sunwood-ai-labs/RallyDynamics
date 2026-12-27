@@ -17,6 +17,7 @@ All Unreal-facing symbols are declared in `Source/RallyDynamics/Public/RallySim.
 | `void SetBrakeThermalsEnabled(bool bEnabled)` | `BlueprintCallable` | All cars, off by default. Call before or after Start. Restart retains the switch. Disabling or restarting resets rotors to 20°C. |
 | `bool SetWindMps(FVector2D WindMps)` | `BlueprintCallable` | Wind towards UE world XY, m/s. Rejects nonfinite values and magnitudes over 100 m/s. Defaults to zero and persists across Start. |
 | `FVector2D GetWindMps() const` | `BlueprintPure` | Returns the configured horizontal wind in the same axes and units. |
+| `bool SetTyreRelaxation(int32 CarIndex, bool bEnabled, float LongitudinalM = 0.35, float LateralM = 0.60)` | `BlueprintCallable` | Configure one car after `Start`. Invalid car indices, nonpositive lengths and nonfinite lengths return `false` and leave the previous configuration intact. |
 | `int32 NumCars() const` | `BlueprintPure` | Returns total number of loaded cars. |
 | `FRallyCar GetCar(int32 Index) const` | `BlueprintPure` | Returns interpolated pose and full telemetry for car `Index`. |
 | `bool IsOver() const` | `BlueprintPure` | Returns `true` when the race has finished. |
@@ -32,6 +33,9 @@ All Unreal-facing symbols are declared in `Source/RallyDynamics/Public/RallySim.
 | `RelativeAirVelocityMps` | `FVector` | Last physics sample of ground velocity minus wind, world axes, m/s. |
 | `DragNewtons` | `float` | Drag magnitude in N at the last physics step. |
 | `WakeShiftRightM` | `float` | Offset of the strongest contributing wake at the last wake update, positive to track right in m. Zero if none. |
+| `bTyreRelaxationEnabled` | `bool` | Whether this car uses distance-based tyre response in the current race |
+| `LongitudinalRelaxationM` | `float` | Longitudinal relaxation length (m) |
+| `LateralRelaxationM` | `float` | Lateral relaxation length (m) |
 | `Name` | `FString` | Car identifier from `cars.txt` |
 | `G` | `FVector` | Longitudinal, lateral, and vertical acceleration in G |
 | `SpeedKmh` | `float` | Vehicle speed in km/h |

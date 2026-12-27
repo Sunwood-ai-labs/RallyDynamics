@@ -2,6 +2,8 @@
 
 All screenshots below are captured from the **Atami Ghost 6-Car AI Rally** Unreal Engine 5.9 project running `RallyDynamics` on a 13.44 km public-road circuit.
 
+The screenshots show roads adapted from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL), terrain and distant scenery derived from [elevation data and aerial photographs by the Geospatial Information Authority of Japan](https://maps.gsi.go.jp/development/ichiran.html), and buildings and some road widths adapted from [2023 3D City Model of Atami (City of Atami, MLIT Project PLATEAU)](https://www.geospatial.jp/ckan/dataset/plateau-22205-atami-shi-2023). See the [PLATEAU terms of use](https://www.mlit.go.jp/plateau/site-policy/). The plugin release ZIP excludes the game and geographic data.
+
 ## 6-Car AI Battle & Live Telemetry HUD
 
 ![6-car AI rally chase camera with live telemetry HUD](/screenshots/showcase-chase-hud.jpg)

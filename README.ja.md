@@ -16,6 +16,7 @@
 
 GitHub Releases の `RallyDynamics-vX.Y.Z.zip` をプロジェクトの `Plugins/` に展開し、C++プロジェクトを再ビルドします。車両とコースの入力データは別途用意します。 [GitHub Releases](https://github.com/Sunwood-ai-labs/RallyDynamics/releases)
 
+- [v1.8.0 · タイヤの力が立ち上がる距離](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/releases/v1.8.0) — [速度を倍にして、同じ距離でタイヤの力が立ち上がるかを測る](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/articles/v1.8.0-tyre-response-distance)
 - [v1.7.0 · 坂道での停止保持と後退](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/releases/v1.7.0) — [停止中の滑りとブレーキ解除後の動きを分けて測る](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/articles/v1.7.0-braking-to-rest)
 - [v1.6.0 · 旋回と制動の回帰試験](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/releases/v1.6.0) — [旋回中の制動でタイヤの横力を測る](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/articles/v1.6.0-combined-grip)
 - [v1.5.0 · 四輪の力と滑り](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/releases/v1.5.0) — [制動と旋回で四輪の力を読み分ける](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/articles/v1.5.0-wheel-forces)
@@ -50,6 +51,8 @@ GitHub Releases の `RallyDynamics-vX.Y.Z.zip` をプロジェクトの `Plugins
     </td>
   </tr>
 </table>
+
+掲載画面の道路は [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright?locale=ja)（ODbL）、地形と遠景は[国土地理院の標高データ・航空写真](https://maps.gsi.go.jp/development/ichiran.html)、建物と一部の道路幅は[3D都市モデル「熱海市・2023年度」（熱海市、国土交通省 Project PLATEAU）](https://www.geospatial.jp/ckan/dataset/plateau-22205-atami-shi-2023)を加工して作成しました。[PLATEAUの利用条件](https://www.mlit.go.jp/plateau/site-policy/)をご覧ください。プラグインの配布ZIPにはゲーム本体や地理データを含みません。
 
 ## ✨ 主な機能
 

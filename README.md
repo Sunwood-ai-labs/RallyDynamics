@@ -16,6 +16,7 @@
 
 Extract the source ZIP named `RallyDynamics-vX.Y.Z.zip` from GitHub Releases into `Plugins/` and rebuild the C++ project. Supply your own vehicle and track inputs. [GitHub Releases](https://github.com/Sunwood-ai-labs/RallyDynamics/releases)
 
+- [v1.8.0 · Tyre response by distance](https://sunwood-ai-labs.github.io/RallyDynamics/guide/releases/v1.8.0) — [Measure the distance that tyre force takes to build at two speeds](https://sunwood-ai-labs.github.io/RallyDynamics/guide/articles/v1.8.0-tyre-response-distance)
 - [v1.7.0 · Stopping and reversing on slopes](https://sunwood-ai-labs.github.io/RallyDynamics/guide/releases/v1.7.0) — [Measuring slip at rest and movement after brake release](https://sunwood-ai-labs.github.io/RallyDynamics/guide/articles/v1.7.0-braking-to-rest)
 - [v1.6.0 · Cornering and braking tests](https://sunwood-ai-labs.github.io/RallyDynamics/guide/releases/v1.6.0) — [Measure lateral force under braking](https://sunwood-ai-labs.github.io/RallyDynamics/guide/articles/v1.6.0-combined-grip)
 - [v1.5.0 · Wheel forces and slip](https://sunwood-ai-labs.github.io/RallyDynamics/guide/releases/v1.5.0) — [Read individual tyre forces under braking and steering](https://sunwood-ai-labs.github.io/RallyDynamics/guide/articles/v1.5.0-wheel-forces)
@@ -50,6 +51,8 @@ Extracted from the **Atami Ghost 6-Car AI Rally** project (13.44 km public-road 
     </td>
   </tr>
 </table>
+
+The screenshots show roads adapted from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL), terrain and distant scenery derived from [elevation data and aerial photographs by the Geospatial Information Authority of Japan](https://maps.gsi.go.jp/development/ichiran.html), and buildings and some road widths adapted from [2023 3D City Model of Atami (City of Atami, MLIT Project PLATEAU)](https://www.geospatial.jp/ckan/dataset/plateau-22205-atami-shi-2023). See the [PLATEAU terms of use](https://www.mlit.go.jp/plateau/site-policy/). The plugin release ZIP excludes the game and geographic data.
 
 ## ✨ Features
 

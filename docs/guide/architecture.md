@@ -64,3 +64,9 @@ The standalone test drives six synthetic setups on a flat surface and separately
 Below 0.5 m/s under braking the solver progressively discounts pitch and roll in the longitudinal contact velocity. Below 0.1 m/s it estimates the spare capacity of each grounded, locked wheel and blends a longitudinal reaction within grip and brake limits to balance gravity along the slope.
 
 [Measuring slip at rest and movement after brake release](/guide/articles/v1.7.0-braking-to-rest)
+
+## Tyre response by distance
+
+Each wheel retains its previous longitudinal and lateral forces in wheel coordinates. For contact travel Δs and relaxation length L, each component closes the fraction `1 − exp(−Δs/L)` of its gap to the steady target. Distance is positive in both directions. The resultant is capped at the current friction budget. Intermediate torque evaluations do not advance the saved state. Losing contact, reaching an absolute body speed of 0.5 m/s or less along the forward axis, re-placement, changing settings or disabling relaxation clears history. A new `Start` restores the disabled default.
+
+[Measure the distance that tyre force takes to build at two speeds](/guide/articles/v1.8.0-tyre-response-distance)

@@ -51,6 +51,8 @@ export default defineConfig({
           {
             text: 'Releases & Articles',
             items: [
+              { text: 'v1.8.0 Tyre response by distance', link: '/guide/releases/v1.8.0' },
+              { text: 'Measure the distance that tyre force takes to build at two speeds', link: '/guide/articles/v1.8.0-tyre-response-distance' },
               { text: 'v1.7.0 Stopping and reversing on slopes', link: '/guide/releases/v1.7.0' },
               { text: 'Measuring slip at rest and movement after brake release', link: '/guide/articles/v1.7.0-braking-to-rest' },
               { text: 'v1.6.0 Cornering and braking tests', link: '/guide/releases/v1.6.0' },
@@ -107,6 +109,8 @@ export default defineConfig({
           {
             text: 'リリース・解説記事',
             items: [
+              { text: 'v1.8.0 タイヤの力が立ち上がる距離', link: '/ja/guide/releases/v1.8.0' },
+              { text: '速度を倍にして、同じ距離でタイヤの力が立ち上がるかを測る', link: '/ja/guide/articles/v1.8.0-tyre-response-distance' },
               { text: 'v1.7.0 坂道での停止保持と後退', link: '/ja/guide/releases/v1.7.0' },
               { text: '停止中の滑りとブレーキ解除後の動きを分けて測る', link: '/ja/guide/articles/v1.7.0-braking-to-rest' },
               { text: 'v1.6.0 旋回と制動の回帰試験', link: '/ja/guide/releases/v1.6.0' },
