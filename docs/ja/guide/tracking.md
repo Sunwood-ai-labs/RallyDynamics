@@ -5,15 +5,15 @@
 
 IDで検索すると、合格条件、試験予定の版、記録と未確認点を確認できます。対象版が決まっていない項目も分野別のIssueで追跡します。チェックはこの条件に限った判定です。未確認の項目にもすでに実装された機能があります。
 
-**条件確認済み** 6 · **一部確認** 3 · **関連記録のみ** 2 · **試験予定** 1 · **候補** 94
+**条件確認済み** 7 · **一部確認** 3 · **関連記録のみ** 2 · **試験予定** 0 · **候補** 94
 
-動画時刻は各記録に記した版の映像に対応します。v1.4.0は29秒、v1.6.0は36秒、v1.7.0は51秒、v1.8.0は28秒です。Lは左図、Rは右図です。動画は内部保管で、数値とグラフは公開しています。「関連記録のみ」は条件そのものを試していません。
+動画時刻は各記録に記した版の映像に対応します。v1.4.0は29秒、v1.6.0は36秒、v1.7.0は51秒、v1.8.0は28秒、v1.9.0は40秒です。Lは左図、Rは右図です。動画は内部保管で、数値とグラフは公開しています。「関連記録のみ」は条件そのものを試していません。
 
 四輪の力と滑りの計測はv1.5.0の[#7](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/7) / [#8](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/8)で追跡します。
 
 | 分野 | 項目数 | 条件確認済み | Issue |
 |---|---:|---:|---|
-| [四輪計測と摩擦の基準](#group-1) | 12 | 6 | [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) |
+| [四輪計測と摩擦の基準](#group-1) | 12 | 7 | [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) |
 | [接地面とタイヤ構造](#group-2) | 9 | 0 | [#17](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/17) |
 | [熱・摩耗・損傷](#group-3) | 14 | 0 | [#18](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/18) |
 | [路面の水分と走行履歴](#group-4) | 16 | 0 | [#19](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/19) |
@@ -38,9 +38,15 @@ v1.6.0 [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10) · [試
 
 ### P05 滑り始めとグリップ回復 {#p05}
 
-**試験予定** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [元の試験表](/ja/guide/physics-checks#group-1) · [v1.9.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/10) · 実装 [#24](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/24) · 検証 [#25](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/25)
+**条件確認済み** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [元の試験表](/ja/guide/physics-checks#group-1)
 
 **合格条件**　滑り率を上げてから戻し、各輪で最大力、限界後の低下、滑り解消後の回復を測定できるか確認する。
+
+**記録**　4輪、8方向、20・90℃、応答遅れの有無で128条件。滑りをピークの5倍にすると力は約16%低下。解除後の残留力は0.022 N未満、再負荷の誤差は0.1%未満。
+
+v1.9.0 [#25](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/25) · [試験コード](https://github.com/Sunwood-ai-labs/RallyDynamics/blob/v1.9.0/tests/grip.cpp) · [数値とグラフ](https://github.com/Sunwood-ai-labs/RallyDynamics/actions/runs/52072045736) · 動画 v1.9.0 0–40 s
+
+[v1.9.0](https://github.com/Sunwood-ai-labs/RallyDynamics/releases/tag/v1.9.0) · ZIP SHA-256 `c142464519ba0d8747478f17a1458864d476ece27d94617728cda5f985f7ee35`
 
 ### P06 荷重別の最大力と横剛性 {#p06}
 

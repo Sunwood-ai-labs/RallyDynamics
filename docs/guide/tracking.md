@@ -5,15 +5,15 @@
 
 Search for an ID to find its criterion, target, results and gaps. The area issues also track checks without a target version. A check mark applies only to the stated criterion. Unchecked entries may have working code.
 
-**Criterion met** 6 · **Partial** 3 · **Related test only** 2 · **Test planned** 1 · **Proposed** 94
+**Criterion met** 7 · **Partial** 3 · **Related test only** 2 · **Test planned** 0 · **Proposed** 94
 
-Time ranges are relative to each internal recording (29 s for v1.4.0, 36 s for v1.6.0, 51 s for v1.7.0, 28 s for v1.8.0). L and R identify the left and right plots. Values and charts are public. Related records test a different behaviour and do not count as passes.
+Time ranges are relative to each internal recording (29 s for v1.4.0, 36 s for v1.6.0, 51 s for v1.7.0, 28 s for v1.8.0, 40 s for v1.9.0). L and R identify the left and right plots. Values and charts are public. Related records test a different behaviour and do not count as passes.
 
 Follow wheel telemetry for v1.5.0 in [#7](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/7) / [#8](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/8).
 
 | Area | Checks | Criterion met | Issue |
 |---|---:|---:|---|
-| [Wheel telemetry and friction](#group-1) | 12 | 6 | [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) |
+| [Wheel telemetry and friction](#group-1) | 12 | 7 | [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) |
 | [Contact patch and tyre structure](#group-2) | 9 | 0 | [#17](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/17) |
 | [Tyre heat, wear and damage](#group-3) | 14 | 0 | [#18](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/18) |
 | [Water and surface evolution](#group-4) | 16 | 0 | [#19](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/19) |
@@ -38,9 +38,15 @@ v1.6.0 [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10) · [Sou
 
 ### P05 Slip onset and grip recovery {#p05}
 
-**Test planned** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [Test table](/guide/physics-checks#group-1) · [v1.9.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/10) · Implementation [#24](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/24) · Validation [#25](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/25)
+**Criterion met** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [Test table](/guide/physics-checks#group-1)
 
 **Criterion** Sweep slip ratio up and down and verify that each wheel reports peak force, post-peak decline and recovery after slip ends.
+
+**Record** 128 cases spanning four wheels, eight directions, 20 and 90 °C and both lag settings. Force fell about 16% at five times peak slip. Residual force stayed below 0.022 N and reapplication error below 0.1%.
+
+v1.9.0 [#25](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/25) · [Source](https://github.com/Sunwood-ai-labs/RallyDynamics/blob/v1.9.0/tests/grip.cpp) · [CI charts](https://github.com/Sunwood-ai-labs/RallyDynamics/actions/runs/52072045736) · Video v1.9.0 0–40 s
+
+[v1.9.0](https://github.com/Sunwood-ai-labs/RallyDynamics/releases/tag/v1.9.0) · ZIP SHA-256 `c142464519ba0d8747478f17a1458864d476ece27d94617728cda5f985f7ee35`
 
 ### P06 Peak force and cornering stiffness by load {#p06}
 

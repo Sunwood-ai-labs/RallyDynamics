@@ -54,16 +54,7 @@
     "F122",
     "F123"
   ],
-  "planned": {
-    "v1.9.0": {
-      "ids": [
-        "P05"
-      ],
-      "implementation": 24,
-      "validation": 25,
-      "milestone": 10
-    }
-  },
+  "planned": {},
   "evidence": {
     "F26": {
       "state": "verified",
@@ -214,6 +205,21 @@
       "criterion_sha256": "f28916372b9132a7c4344740bed88d124af74e6655a5df7ae194fcf663e5e13f",
       "simulation_tag": "v1.8.0",
       "simulation_run": 52061124715
+    },
+    "P05": {
+      "state": "verified",
+      "result_ci": 52072045736,
+      "result_tag": "v1.9.0",
+      "zip_sha256": "c142464519ba0d8747478f17a1458864d476ece27d94617728cda5f985f7ee35",
+      "since": "v1.9.0",
+      "tests": 25,
+      "source": "tests/grip.cpp",
+      "span": "0–40 s",
+      "ja": "4輪、8方向、20・90℃、応答遅れの有無で128条件。滑りをピークの5倍にすると力は約16%低下。解除後の残留力は0.022 N未満、再負荷の誤差は0.1%未満。",
+      "en": "128 cases spanning four wheels, eight directions, 20 and 90 °C and both lag settings. Force fell about 16% at five times peak slip. Residual force stayed below 0.022 N and reapplication error below 0.1%.",
+      "criterion_sha256": "2736c5cdd16985c449743077b7c4826a37d9f1213df14c426b92c3e90b7b5b32",
+      "simulation_tag": "v1.9.0",
+      "simulation_run": 52072045736
     }
   }
 }
