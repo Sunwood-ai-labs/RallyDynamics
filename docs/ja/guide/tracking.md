@@ -5,15 +5,15 @@
 
 IDで検索すると、合格条件、試験予定の版、記録と未確認点を確認できます。対象版が決まっていない項目も分野別のIssueで追跡します。チェックはこの条件に限った判定です。未確認の項目にもすでに実装された機能があります。
 
-**条件確認済み** 4 · **一部確認** 3 · **関連記録のみ** 2 · **試験予定** 2 · **候補** 95
+**条件確認済み** 5 · **一部確認** 3 · **関連記録のみ** 2 · **試験予定** 1 · **候補** 95
 
-動画時刻は各記録に記した版の映像に対応します。v1.4.0は29秒、v1.6.0は36秒です。Lは左図、Rは右図です。動画は内部保管で、数値とグラフは公開しています。「関連記録のみ」は条件そのものを試していません。
+動画時刻は各記録に記した版の映像に対応します。v1.4.0は29秒、v1.6.0は36秒、v1.7.0は51秒です。Lは左図、Rは右図です。動画は内部保管で、数値とグラフは公開しています。「関連記録のみ」は条件そのものを試していません。
 
 四輪の力と滑りの計測はv1.5.0の[#7](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/7) / [#8](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/8)で追跡します。
 
 | 分野 | 項目数 | 条件確認済み | Issue |
 |---|---:|---:|---|
-| [四輪計測と摩擦の基準](#group-1) | 12 | 4 | [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) |
+| [四輪計測と摩擦の基準](#group-1) | 12 | 5 | [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) |
 | [接地面とタイヤ構造](#group-2) | 9 | 0 | [#17](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/17) |
 | [熱・摩耗・損傷](#group-3) | 14 | 0 | [#18](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/18) |
 | [路面の水分と走行履歴](#group-4) | 16 | 0 | [#19](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/19) |
@@ -74,9 +74,15 @@ v1.6.0 [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10) · [試
 
 ### P09 停止と後退時の滑り {#p09}
 
-**試験予定** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [元の試験表](/ja/guide/physics-checks#group-1) · [v1.7.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/7) · 実装 [#11](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/11) · 検証 [#12](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/12)
+**条件確認済み** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [元の試験表](/ja/guide/physics-checks#group-1)
 
 **合格条件**　上り坂と下り坂での停止、前進から後退への切り替えで滑りが発散せず、意図しない符号反転がないか確認する。
+
+**記録**　平地と勾配±5%の6条件で停止時の不要な反転なし。上りで1.5秒間の移動量9.19 mmから0.001 mm未満。後退時の縦力の振れは416.68から443.37 Nへ増加。
+
+v1.7.0 [#12](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/12) · [試験コード](https://github.com/Sunwood-ai-labs/RallyDynamics/blob/v1.7.0/tests/low_speed.cpp) · [数値とグラフ](https://github.com/Sunwood-ai-labs/RallyDynamics/actions/runs/52056717138) · 動画 v1.7.0 0–51 s
+
+[v1.7.0](https://github.com/Sunwood-ai-labs/RallyDynamics/releases/tag/v1.7.0) · ZIP SHA-256 `23ecd5967b58342591f6dc7ce30e5270302a2e5756636f4768366b0d7b0ab732`
 
 ### P10 左右で異なる路面摩擦 {#p10}
 

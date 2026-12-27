@@ -38,7 +38,11 @@ class TestTracking(unittest.TestCase):
             self.build()
 
     def test_duplicate_milestone_assignment(self):
-        self.cfg["planned"]["v1.7.0"]["ids"].append("P07")
+        # The fixture must still check for duplicates after all scheduled IDs ship.
+        self.cfg["planned"] = {
+            "v9.0.0": dict(milestone=11, implementation=99, validation=100, ids=["P07"]),
+            "v9.1.0": dict(milestone=12, implementation=101, validation=102, ids=["P07"]),
+        }
         with self.assertRaisesRegex(ValueError, "Duplicate plan P07"):
             self.build()
 

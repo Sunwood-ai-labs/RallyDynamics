@@ -5,15 +5,15 @@
 
 Search for an ID to find its criterion, target, results and gaps. The area issues also track checks without a target version. A check mark applies only to the stated criterion. Unchecked entries may have working code.
 
-**Criterion met** 4 · **Partial** 3 · **Related test only** 2 · **Test planned** 2 · **Proposed** 95
+**Criterion met** 5 · **Partial** 3 · **Related test only** 2 · **Test planned** 1 · **Proposed** 95
 
-Time ranges are relative to each internal recording (29 s for v1.4.0, 36 s for v1.6.0). L and R identify the left and right plots. Values and charts are public. Related records test a different behaviour and do not count as passes.
+Time ranges are relative to each internal recording (29 s for v1.4.0, 36 s for v1.6.0, 51 s for v1.7.0). L and R identify the left and right plots. Values and charts are public. Related records test a different behaviour and do not count as passes.
 
 Follow wheel telemetry for v1.5.0 in [#7](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/7) / [#8](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/8).
 
 | Area | Checks | Criterion met | Issue |
 |---|---:|---:|---|
-| [Wheel telemetry and friction](#group-1) | 12 | 4 | [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) |
+| [Wheel telemetry and friction](#group-1) | 12 | 5 | [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) |
 | [Contact patch and tyre structure](#group-2) | 9 | 0 | [#17](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/17) |
 | [Tyre heat, wear and damage](#group-3) | 14 | 0 | [#18](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/18) |
 | [Water and surface evolution](#group-4) | 16 | 0 | [#19](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/19) |
@@ -74,9 +74,15 @@ v1.6.0 [#10](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/10) · [Sou
 
 ### P09 Slip through zero speed {#p09}
 
-**Test planned** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [Test table](/guide/physics-checks#group-1) · [v1.7.0](https://github.com/Sunwood-ai-labs/RallyDynamics/milestone/7) · Implementation [#11](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/11) · Validation [#12](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/12)
+**Criterion met** · [#16](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/16) · [Test table](/guide/physics-checks#group-1)
 
 **Criterion** Stop uphill and downhill and transition from forward to reverse, checking slip for divergence and unintended sign changes.
+
+**Record** No unwanted reversals during the hold in six cases on level and ±5% grades. Uphill hold travel fell from 9.19 mm to below 0.001 mm in 1.5 s. Reverse-start force excursions grew from 416.68 to 443.37 N uphill.
+
+v1.7.0 [#12](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/12) · [Source](https://github.com/Sunwood-ai-labs/RallyDynamics/blob/v1.7.0/tests/low_speed.cpp) · [CI charts](https://github.com/Sunwood-ai-labs/RallyDynamics/actions/runs/52056717138) · Video v1.7.0 0–51 s
+
+[v1.7.0](https://github.com/Sunwood-ai-labs/RallyDynamics/releases/tag/v1.7.0) · ZIP SHA-256 `23ecd5967b58342591f6dc7ce30e5270302a2e5756636f4768366b0d7b0ab732`
 
 ### P10 Split-friction braking {#p10}
 

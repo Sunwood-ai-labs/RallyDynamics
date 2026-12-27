@@ -55,14 +55,6 @@
     "F123"
   ],
   "planned": {
-    "v1.7.0": {
-      "milestone": 7,
-      "implementation": 11,
-      "validation": 12,
-      "ids": [
-        "P09"
-      ]
-    },
     "v1.8.0": {
       "milestone": 8,
       "implementation": 13,
@@ -192,6 +184,21 @@
       "criterion_sha256": "a0d2d4296c806798b7d808e8e0ee8d33a48dd956bcc569dcba2cba358969b7da",
       "simulation_tag": "v1.6.0",
       "simulation_run": 52051919397
+    },
+    "P09": {
+      "state": "verified",
+      "result_ci": 52056717138,
+      "result_tag": "v1.7.0",
+      "zip_sha256": "23ecd5967b58342591f6dc7ce30e5270302a2e5756636f4768366b0d7b0ab732",
+      "since": "v1.7.0",
+      "tests": 12,
+      "source": "tests/low_speed.cpp",
+      "span": "0–51 s",
+      "ja": "平地と勾配±5%の6条件で停止時の不要な反転なし。上りで1.5秒間の移動量9.19 mmから0.001 mm未満。後退時の縦力の振れは416.68から443.37 Nへ増加。",
+      "en": "No unwanted reversals during the hold in six cases on level and ±5% grades. Uphill hold travel fell from 9.19 mm to below 0.001 mm in 1.5 s. Reverse-start force excursions grew from 416.68 to 443.37 N uphill.",
+      "criterion_sha256": "0d2446214d7fff6233c2922997ea75820037ff2f9532bc7d0cf19568f4915083",
+      "simulation_tag": "v1.7.0",
+      "simulation_run": 52056717138
     }
   }
 }
