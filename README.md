@@ -14,6 +14,7 @@
 
 Extract the source ZIP named `RallyDynamics-vX.Y.Z.zip` from GitHub Releases into `Plugins/` and rebuild the C++ project. Supply your own vehicle and track inputs. [GitHub Releases](https://github.com/Sunwood-ai-labs/RallyDynamics/releases)
 
+- [v1.2.0 · Tyre pressure](https://sunwood-ai-labs.github.io/RallyDynamics/guide/releases/v1.2.0) — [Separate temperature effects from pressure effects](https://sunwood-ai-labs.github.io/RallyDynamics/guide/articles/v1.2.0-tyre-pressure)
 - [v1.1.0 · Split-grip braking](https://sunwood-ai-labs.github.io/RallyDynamics/guide/releases/v1.1.0) — [Measure braking on a half-wet straight](https://sunwood-ai-labs.github.io/RallyDynamics/guide/articles/v1.1.0-split-grip)
 
 ## 📸 Showcase (Unreal Engine 5.9)

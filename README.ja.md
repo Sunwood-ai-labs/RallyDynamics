@@ -14,6 +14,7 @@
 
 GitHub Releases の `RallyDynamics-vX.Y.Z.zip` をプロジェクトの `Plugins/` に展開し、C++プロジェクトを再ビルドします。車両とコースの入力データは別途用意します。 [GitHub Releases](https://github.com/Sunwood-ai-labs/RallyDynamics/releases)
 
+- [v1.2.0 · タイヤ内圧とグリップ](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/releases/v1.2.0) — [温度と空気圧の影響を分けて調べる](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/articles/v1.2.0-tyre-pressure)
 - [v1.1.0 · 左右で異なる路面グリップ](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/releases/v1.1.0) — [片側だけ濡れた路面で制動距離を比較する](https://sunwood-ai-labs.github.io/RallyDynamics/ja/guide/articles/v1.1.0-split-grip)
 
 ## 📸 ショーケース（Unreal Engine 5.9 実機画面）

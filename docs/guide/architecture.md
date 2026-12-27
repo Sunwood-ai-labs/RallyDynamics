@@ -28,3 +28,9 @@ The C++17 core operates in meters (`+Z` up, left-positive lateral). `RallySim.cp
 Local road grip is multiplied by `1 − 0.36 × Wetness` at each tyre. AI speed planning uses the lower grip at offsets of ±0.7 m from each candidate line.
 
 [Measure braking on a half-wet straight](/guide/articles/v1.1.0-split-grip)
+
+## Tyre pressure
+
+The constant-volume gas estimate uses 101.325 kPa atmospheric pressure. Core temperature is bounded to −60 to 200°C and the result to 20–600 kPa. The assumed friction multiplier is `max(0.75, 1 − 0.15 × ((GaugeKPa − 240) / 100)²)`. Forces use the core temperature before each step’s thermal update, while telemetry uses the updated value.
+
+[Separate temperature effects from pressure effects](/guide/articles/v1.2.0-tyre-pressure)
