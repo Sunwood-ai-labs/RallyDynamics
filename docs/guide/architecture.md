@@ -34,3 +34,9 @@ Local road grip is multiplied by `1 − 0.36 × Wetness` at each tyre. AI speed 
 The constant-volume gas estimate uses 101.325 kPa atmospheric pressure. Core temperature is bounded to −60 to 200°C and the result to 20–600 kPa. The assumed friction multiplier is `max(0.75, 1 − 0.15 × ((GaugeKPa − 240) / 100)²)`. Forces use the core temperature before each step’s thermal update, while telemetry uses the updated value.
 
 [Separate temperature effects from pressure effects](/guide/articles/v1.2.0-tyre-pressure)
+
+## Brake heat and fade
+
+Braking work uses the torque and angular displacement until lock. Assumptions include 4,000 J/K per rotor, 20°C ambient and cooling conductance `18 + 2 × min(|forward speed|, 100)` W/K for speed in m/s. The torque multiplier drops linearly from 1 to 0.5 between 450 and 750°C.
+
+[Test brake heating and cooling independently](/guide/articles/v1.3.0-brake-heat)

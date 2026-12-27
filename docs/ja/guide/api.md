@@ -14,6 +14,7 @@ Unreal Engine 向けの公開シンボルはすべて `Source/RallyDynamics/Publ
 | `bool AddWetStrip(float FromM, float ToM, float CenterM, float HalfWidthM, float Amount)` | `BlueprintCallable` | 左を正とする横位置と半幅（m）を使います。有限値、始点 < 終点、半幅 > 0、濡れ具合0〜1が条件です。不正なら変更せずに false を返します。 |
 | `void ClearWetness()` | `BlueprintCallable` | 全幅と部分幅の両方の設定を消します。接地点の値は次の物理計算で更新されます。 |
 | `bool SetTyrePressure(int32 CarIndex, int32 WheelIndex, bool bEnabled, float ColdGaugeKPa = 200, float ReferenceTempC = 20)` | `BlueprintCallable` | Start後に1輪を選択。左前、右前、左後、右後の順に0〜3。オンにする場合は80〜350 kPa、−40〜80°C。オフにしても値を保持。再スタートでリセット。 |
+| `void SetBrakeThermalsEnabled(bool bEnabled)` | `BlueprintCallable` | 全車に適用。既定はオフ。Startの前後で変更でき、再スタート時も有効状態を維持します。オフにするか再スタートすると20°Cに戻ります。 |
 | `int32 NumCars() const` | `BlueprintPure` | 読み込まれている車両台数を返します。 |
 | `FRallyCar GetCar(int32 Index) const` | `BlueprintPure` | 指定車両の補間済み姿勢と全テレメトリを返します。 |
 | `bool IsOver() const` | `BlueprintPure` | レース終了時に `true` を返します。 |
@@ -50,6 +51,8 @@ Unreal Engine 向けの公開シンボルはすべて `Source/RallyDynamics/Publ
 | `ReferenceTempC` | `float` | 冷間内圧の基準温度（°C）。 |
 | `GaugeKPa` | `float` | コア温度に基づく推定ゲージ圧（kPa）。 |
 | `PressureGripScale` | `float` | タイヤ摩擦係数の補正倍率。無効時は1。 |
+| `BrakeTempC` | `float` | 各ローターの温度（°C）。 |
+| `BrakeTorqueScale` | `float` | 次の制動計算に使うトルク倍率。0.5〜1、無効時は1。 |
 | `Wear` | `float` | タイヤ摩耗状態 |
 | `Compression` | `float` | サスペンション伸縮量（m） |
 | `Grip` / `SlipPower` | `float` | 実効路面グリップ・スリップ発熱仕事率 |

@@ -50,6 +50,8 @@ export default defineConfig({
           {
             text: 'Releases & Articles',
             items: [
+              { text: 'v1.3.0 Brake heat and fade', link: '/guide/releases/v1.3.0' },
+              { text: 'Test brake heating and cooling independently', link: '/guide/articles/v1.3.0-brake-heat' },
               { text: 'v1.2.0 Tyre pressure', link: '/guide/releases/v1.2.0' },
               { text: 'Separate temperature effects from pressure effects', link: '/guide/articles/v1.2.0-tyre-pressure' },
               { text: 'v1.1.0 Split-grip braking', link: '/guide/releases/v1.1.0' },
@@ -95,6 +97,8 @@ export default defineConfig({
           {
             text: 'リリース・解説記事',
             items: [
+              { text: 'v1.3.0 制動熱とブレーキフェード', link: '/ja/guide/releases/v1.3.0' },
+              { text: 'ブレーキの発熱と冷却を切り分ける', link: '/ja/guide/articles/v1.3.0-brake-heat' },
               { text: 'v1.2.0 タイヤ内圧とグリップ', link: '/ja/guide/releases/v1.2.0' },
               { text: '温度と空気圧の影響を分けて調べる', link: '/ja/guide/articles/v1.2.0-tyre-pressure' },
               { text: 'v1.1.0 左右で異なる路面グリップ', link: '/ja/guide/releases/v1.1.0' },

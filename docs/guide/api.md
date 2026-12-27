@@ -14,6 +14,7 @@ All Unreal-facing symbols are declared in `Source/RallyDynamics/Public/RallySim.
 | `bool AddWetStrip(float FromM, float ToM, float CenterM, float HalfWidthM, float Amount)` | `BlueprintCallable` | Left-positive centre and half-width in metres. Requires finite inputs, increasing distances, positive half-width and an amount in 0–1. Returns false without changes for invalid input. |
 | `void ClearWetness()` | `BlueprintCallable` | Clears full-width and partial zones. Wheel readings update on the next physics step. |
 | `bool SetTyrePressure(int32 CarIndex, int32 WheelIndex, bool bEnabled, float ColdGaugeKPa = 200, float ReferenceTempC = 20)` | `BlueprintCallable` | Call after Start. Wheels 0–3 are FL, FR, RL, RR. Enable with 80–350 kPa and −40 to 80°C. Disabling preserves settings until restart. |
+| `void SetBrakeThermalsEnabled(bool bEnabled)` | `BlueprintCallable` | All cars, off by default. Call before or after Start. Restart retains the switch. Disabling or restarting resets rotors to 20°C. |
 | `int32 NumCars() const` | `BlueprintPure` | Returns total number of loaded cars. |
 | `FRallyCar GetCar(int32 Index) const` | `BlueprintPure` | Returns interpolated pose and full telemetry for car `Index`. |
 | `bool IsOver() const` | `BlueprintPure` | Returns `true` when the race has finished. |
@@ -50,6 +51,8 @@ All Unreal-facing symbols are declared in `Source/RallyDynamics/Public/RallySim.
 | `ReferenceTempC` | `float` | Reference temperature in °C. |
 | `GaugeKPa` | `float` | Gauge pressure estimate at the current core temperature in kPa. |
 | `PressureGripScale` | `float` | Tyre friction multiplier. Equals 1 when disabled. |
+| `BrakeTempC` | `float` | Rotor temperature in °C. |
+| `BrakeTorqueScale` | `float` | Next-step brake torque multiplier, 0.5–1. Equals 1 when off. |
 | `Wear` | `float` | Tyre wear state |
 | `Compression` | `float` | Suspension compression (m) |
 | `Grip` / `SlipPower` | `float` | Effective surface grip and slip heat generation |
