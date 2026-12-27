@@ -6,6 +6,12 @@
 
 [現在の進捗 #15](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/15) · [Milestones](https://github.com/Sunwood-ai-labs/RallyDynamics/milestones) · [検証待ち](https://github.com/Sunwood-ai-labs/RallyDynamics/issues?q=is%3Aissue+is%3Aopen+label%3Avalidation) · [公開版とZIP](https://github.com/Sunwood-ai-labs/RallyDynamics/releases)
 
+## 試験の数値を見る
+
+[GitHub Actions のCI](https://github.com/Sunwood-ai-labs/RallyDynamics/actions/workflows/ci.yml) で対象のコミットを開くと、Summary に制動距離、タイヤ内圧、ディスク温度、空気抵抗の比較が出ます。棒の長さは試験ごとの最大値を基準にしています。横ずれと後流の移動量は符号付きで記録します。
+
+この集計はC++17の物理試験が対象です。各版の検証Issueには、同じ条件での前版との比較、UEでの結果、配布ZIPの照合結果を残します。新しい試験では入力条件、単位、比較したい値、誤差の範囲を決め、グラフと元の数値を一緒に記録します。
+
 ## 版ごとの判定
 
 [v1.0.0](https://github.com/Sunwood-ai-labs/RallyDynamics/releases/tag/v1.0.0) が比較の出発点です。v1.1.0とv1.2.0には試験の記録を付け、v1.3.0からは実装と受け入れ試験を別々に追跡します。版番号は開発順を表します。公開の有無はリリース一覧、合格状況は各Issueで確認できます。

@@ -45,10 +45,14 @@ jobs:
 
       - name: Exercise C++17 physics and package the plugin source
         run: |
+          set -euo pipefail
+          python3 -B scripts/test_physics_summary.py
+          results="$(mktemp)"
           for test in tests/*.cpp; do
             g++ -std=c++17 -O2 -I Source/RallyDynamics/Public "$test" -o /tmp/physics_test
-            /tmp/physics_test
+            /tmp/physics_test 2>&1 | tee -a "$results"
           done
+          python3 scripts/physics_summary.py "$results" "$GITHUB_SHA" "$GITHUB_STEP_SUMMARY"
           python3 scripts/package_source.py
 
       - name: Lint bilingual README polish

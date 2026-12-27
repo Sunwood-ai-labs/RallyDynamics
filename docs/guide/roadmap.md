@@ -4,6 +4,12 @@ Each release isolates one change in behaviour and compares it with the previous 
 
 [Live progress #15](https://github.com/Sunwood-ai-labs/RallyDynamics/issues/15) · [Milestones](https://github.com/Sunwood-ai-labs/RallyDynamics/milestones) · [Open acceptance tests](https://github.com/Sunwood-ai-labs/RallyDynamics/issues?q=is%3Aissue+is%3Aopen+label%3Avalidation) · [Releases and ZIPs](https://github.com/Sunwood-ai-labs/RallyDynamics/releases)
 
+## Read the measurements
+
+Select a commit in the [CI runs](https://github.com/Sunwood-ai-labs/RallyDynamics/actions/workflows/ci.yml). The Summary shows braking distance, tyre pressure, rotor temperature and drag. Each group uses its own maximum to scale the bars. Signed values show which way the car drifted and how far the wake moved.
+
+These values come from the standalone C++17 simulation. The acceptance issue for each version records the UE run and the downloaded ZIP check separately.
+
 ## Release sequence
 
 [v1.0.0](https://github.com/Sunwood-ai-labs/RallyDynamics/releases/tag/v1.0.0) is the baseline. The first two increments have retrospective test records. From v1.3.0 onward, implementation and acceptance each have a dedicated issue. Version numbers show intended order. Check Releases for availability and the linked issues for evidence.
